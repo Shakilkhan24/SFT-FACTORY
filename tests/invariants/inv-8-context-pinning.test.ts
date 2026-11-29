@@ -11,7 +11,7 @@
  * > **INV-8** — every run record has `resolvedContextSha256`; the envelope
  * > object retrieves and re-hashes to the same value.
  *
- * The plan's own summary of the invariant (`visualizer/data/03-plan.js`,
+ * The plan's own summary of the invariant (`docs/blueprint/visualizer/data/03-plan.js`,
  * `I-8`) names the two things that enforce it:
  *
  * > `enforced: "context_envelopes row + object; resolvedContextSha256 on
@@ -71,7 +71,7 @@
  *
  * The envelope *writer* — the thing that puts the `context_envelopes` row
  * and the envelope object in place — belongs to ticket **T-2.01** ("Context
- * assembler | … context_envelopes persistence", `visualizer/data/03-plan.js`),
+ * assembler | … context_envelopes persistence", `docs/blueprint/visualizer/data/03-plan.js`),
  * and **T-2.01 has not been built**: `packages/context` is an empty
  * scaffold with no `src/`, and nothing in the repository writes the
  * `context_envelopes` table.

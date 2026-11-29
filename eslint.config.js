@@ -8,9 +8,7 @@ export default tseslint.config(
       '**/node_modules/**',
       '**/coverage/**',
       'build/extract/**',
-      'visualizer/**',
-      'software-factory-pack/**',
-      'checklists/**',
+      'docs/**',
     ],
   },
   js.configs.recommended,
@@ -39,7 +37,6 @@ export default tseslint.config(
     files: [
       'tools/scope-guard.ts',
       'tools/oracle-guard.ts',
-      'tools/context-bundle',
       'tools/export-schemas.ts',
       'tools/extract-pack-ddl.ts',
       'tools/hello-run.ts',

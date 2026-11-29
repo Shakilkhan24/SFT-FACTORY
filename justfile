@@ -72,25 +72,12 @@ test-concurrency:
 test-e2e:
     pnpm test:e2e
 
-# The mutation runner: apply each entry of tests/invariants/mutations.md in a
-# scratch worktree and expect the matching INV test to fail.
-mutation:
-    pnpm test:mutation
-
 # The requirement-coverage gate: every blueprint requirement is mapped in the
 # pack's Part C, and Part C's tally is current.
 coverage-check:
     node tools/coverage-check.mjs
 
 # --- The repo's own tooling ---------------------------------------------
-
-# Create a worktree for a ticket: just worktree T-1.02
-worktree ticket:
-    tools/worktree.sh {{ ticket }}
-
-# Build the agent's context bundle: just context-bundle T-1.02
-context-bundle ticket:
-    node tools/context-bundle {{ ticket }}
 
 # The two CI guards, runnable locally.
 scope-guard:

@@ -6,8 +6,8 @@ implementation, every consequential action is policy-checked and recorded
 in an append-only hash-chained event log, and **a human merges every change**
 (autonomy L2).
 
-The full design lives in `software-factory-pack/` (read-only reference) and
-the mission summary in `01_MISSION_SCOPE_AND_DECISIONS.md`.
+The original design pack lives in `docs/blueprint/` (read-only reference;
+start with `docs/blueprint/01_MISSION_SCOPE_AND_DECISIONS.md`).
 
 ## Status
 

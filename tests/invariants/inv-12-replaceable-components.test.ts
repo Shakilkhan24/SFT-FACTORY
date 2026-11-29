@@ -74,6 +74,7 @@
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
@@ -1379,7 +1380,7 @@ describe('INV-12 · the gaps — the named ports without a pair', () => {
         markers: ['implements ScmAdapter', 'class ScmAdapter'],
         implementations: 0,
         reason:
-          '`packages/scm-github` is still the scaffold checklist 01 (T-0.02) left behind — it exports only `packageName`',
+          'the GitHub SCM adapter does not exist yet (revival plan RV-4)',
       },
       {
         port: 'CredentialBroker',
@@ -1393,7 +1394,7 @@ describe('INV-12 · the gaps — the named ports without a pair', () => {
         markers: ['implements ApprovalService', 'class ApprovalService'],
         implementations: 0,
         reason:
-          '`packages/approvals` is still the scaffold checklist 01 (T-0.02) left behind — it exports only `packageName`',
+          'the approval service does not exist yet (revival plan RV-7)',
       },
     ];
 
@@ -1456,16 +1457,11 @@ describe('INV-12 · the gaps — the named ports without a pair', () => {
       ).toBe(0);
     }
 
-    // And two of the three are **scaffolds**: the package's `index.ts`
-    // exports only the package's name. That is what "not implemented"
-    // looks like in this repository, and the assertion proves the fact
-    // rather than trusting a hand-written list.
+    // The empty scaffold packages were deleted (revival plan RV-2) rather
+    // than left as placeholders, so "not implemented" now means the package
+    // does not exist. Assert that, so a half-created package is noticed.
     for (const packageName of ['scm-github', 'approvals']) {
-      const source = await readFile(
-        join(root, 'packages', packageName, 'src', 'index.ts'),
-        'utf8',
-      );
-      expect(source).toContain(`packageName = '${packageName}'`);
+      expect(existsSync(join(root, 'packages', packageName))).toBe(false);
     }
   });
 });

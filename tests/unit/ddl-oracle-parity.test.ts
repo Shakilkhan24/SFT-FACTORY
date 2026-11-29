@@ -26,8 +26,8 @@ import { describe, expect, it } from 'vitest';
 const repoRoot = resolve(import.meta.dirname, '..', '..');
 const packOraclePath = join(
   repoRoot,
-  'software-factory-pack',
-  'software-factory-pack',
+  'docs',
+  'blueprint',
   'reference',
   'validate_ddl.sh',
 );

@@ -21,9 +21,6 @@
       "path": "../state"
     },
     {
-      "path": "../context"
-    },
-    {
       "path": "../broker"
     },
     {
@@ -39,27 +36,6 @@
       "path": "../isolation"
     },
     {
-      "path": "../harness"
-    },
-    {
-      "path": "../oracle"
-    },
-    {
-      "path": "../verify"
-    },
-    {
-      "path": "../review"
-    },
-    {
-      "path": "../approvals"
-    },
-    {
-      "path": "../merge"
-    },
-    {
-      "path": "../scm-github"
-    },
-    {
       "path": "../db"
     },
     {
@@ -67,9 +43,6 @@
     },
     {
       "path": "../definition"
-    },
-    {
-      "path": "../calibration"
     }
   ]
 }

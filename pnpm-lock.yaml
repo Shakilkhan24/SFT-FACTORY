@@ -11,9 +11,6 @@ importers:
       '@eslint/js':
         specifier: 9.15.0
         version: 9.15.0
-      '@factory/approvals':
-        specifier: workspace:*
-        version: link:packages/approvals
       '@factory/artefacts':
         specifier: workspace:*
         version: link:packages/artefacts
@@ -166,10 +163,6 @@ importers:
         specifier: 6.0.5
         version: 6.0.5(@types/node@22.9.0)
 
-  apps/worker: {}
-
-  packages/approvals: {}
-
   packages/artefacts:
     dependencies:
       '@factory/contracts':
@@ -205,10 +198,6 @@ importers:
       '@factory/policy':
         specifier: workspace:*
         version: link:../policy
-
-  packages/calibration: {}
-
-  packages/context: {}
 
   packages/contracts:
     dependencies:
@@ -303,8 +292,6 @@ importers:
         specifier: 3.23.8
         version: 3.23.8
 
-  packages/harness: {}
-
   packages/isolation:
     dependencies:
       '@factory/contracts':
@@ -313,10 +300,6 @@ importers:
       '@factory/core':
         specifier: workspace:*
         version: link:../core
-
-  packages/merge: {}
-
-  packages/oracle: {}
 
   packages/orchestrator:
     dependencies:
@@ -363,17 +346,11 @@ importers:
         specifier: workspace:*
         version: link:../eventlog
 
-  packages/review: {}
-
-  packages/scm-github: {}
-
   packages/state:
     dependencies:
       '@factory/contracts':
         specifier: workspace:*
         version: link:../contracts
-
-  packages/verify: {}
 
 packages:
 

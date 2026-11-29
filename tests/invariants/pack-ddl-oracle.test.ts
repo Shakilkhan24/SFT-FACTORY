@@ -68,7 +68,7 @@ describe('T-1.02 · the pack’s own DDL oracle', () => {
     // have been weakened at the source — which no test in this repository
     // could detect from the inside.
     const script = readFileSync(
-      `${repoRoot}software-factory-pack/software-factory-pack/reference/validate_ddl.sh`,
+      `${repoRoot}docs/blueprint/reference/validate_ddl.sh`,
       'utf8',
     );
     expect(script).toContain('may EXTEND this file but may not weaken or delete a check');

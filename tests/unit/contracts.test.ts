@@ -71,7 +71,7 @@ import { prefixedUlid, uuidv7 } from '../../packages/core/src/ids.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, '../..');
-const PACK_03 = join(REPO_ROOT, 'software-factory-pack/software-factory-pack/03_CONTRACTS_AND_DATA_MODEL.md');
+const PACK_03 = join(REPO_ROOT, 'docs/blueprint/03_CONTRACTS_AND_DATA_MODEL.md');
 
 // ---------------------------------------------------------------------------
 // helpers

@@ -9,7 +9,7 @@ set -u
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$HERE/.." && pwd)"
-PACK_ROOT="$REPO_ROOT/software-factory-pack/software-factory-pack"
+PACK_ROOT="$REPO_ROOT/docs/blueprint"
 
 URL="${FACTORY_TEST_PG_URL:-postgresql://factory:factory@127.0.0.1:5432/factory}"
 DB="${DB:-factory_ddl_test}"

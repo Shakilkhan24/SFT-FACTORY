@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, '..');
 const PACK =
-  'software-factory-pack/software-factory-pack/03_CONTRACTS_AND_DATA_MODEL.md';
+  'docs/blueprint/03_CONTRACTS_AND_DATA_MODEL.md';
 const DEFAULT_OUT = join(REPO_ROOT, 'migrations');
 
 const USAGE = `usage: tools/extract-pack-ddl [--check] [--out <dir>]`;
