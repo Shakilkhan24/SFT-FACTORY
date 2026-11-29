@@ -56,7 +56,7 @@ import {
   type RunRecord,
 } from '../../../packages/artefacts/src/index.ts';
 
-import { containerRunning, insertTask, migrationsDir } from '../../helpers/eventlog.ts';
+import { postgresAvailable, insertTask, migrationsDir } from '../../helpers/eventlog.ts';
 import { createPostgres, type Postgres } from '../../helpers/postgres.ts';
 import { THE_INDEX, THE_PARTS } from '../../helpers/artefacts.ts';
 
@@ -71,7 +71,7 @@ const THE_SEEDED_SECRET = 'seeded-secret-value-4b7c1e9a';
 /**
  * Whether the dev Postgres container is up.
  */
-const running = await containerRunning();
+const running = await postgresAvailable();
 
 describe('T-1.11 · the run-artefact store against Postgres', () => {
   let postgres: Postgres;

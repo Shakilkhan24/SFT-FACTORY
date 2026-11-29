@@ -35,7 +35,7 @@ import {
 } from '../../packages/eventlog/src/index.ts';
 import type { NewEvent } from '../../packages/contracts/src/index.ts';
 import {
-  containerRunning,
+  postgresAvailable,
   createEventLogHarness,
   eventCount,
   eventSeqs,
@@ -44,7 +44,7 @@ import {
   type EventLogHarness,
 } from '../helpers/eventlog.ts';
 
-const running = await containerRunning();
+const running = await postgresAvailable();
 
 /**
  * A minimal, valid event.

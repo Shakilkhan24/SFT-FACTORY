@@ -34,6 +34,7 @@ import {
   isPermissionDenied,
   type Postgres,
 } from '../helpers/postgres.ts';
+import { postgresAvailable } from '../helpers/integration.ts';
 
 const repoRoot = resolve(import.meta.dirname, '..', '..');
 const migrationsDir = join(repoRoot, 'migrations');
@@ -52,7 +53,9 @@ const EVC =
 const EV = (seq: number, occurredAt = 'now()'): string =>
   `INSERT INTO events ${EVC} VALUES (${seq},gen_random_uuid(),${occurredAt},'t','system','x',0,'c','system','s','{}','{}','\\x00');`;
 
-describe('T-1.02 · database schema and migrations', () => {
+const available = await postgresAvailable();
+
+describe.skipIf(!available)('T-1.02 · database schema and migrations', () => {
   let pg: Postgres;
 
   beforeAll(async () => {

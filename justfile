@@ -30,6 +30,13 @@ default:
 ci:
     pnpm run ci
 
+# Start the local Postgres the integration suites use, and wait for it.
+dev-up:
+    docker compose -f docker-compose.dev.yml up -d --wait postgres
+
+dev-down:
+    docker compose -f docker-compose.dev.yml down
+
 lint:
     pnpm lint
 

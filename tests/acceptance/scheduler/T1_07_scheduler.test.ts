@@ -33,7 +33,7 @@ import {
   type FactoryDatabase,
   type Kysely,
 } from '../../../packages/db/src/index.ts';
-import { containerRunning } from '../../helpers/eventlog.ts';
+import { postgresAvailable } from '../../helpers/eventlog.ts';
 import { createPostgres, isError, type Postgres } from '../../helpers/postgres.ts';
 import {
   type CapProvider,
@@ -148,7 +148,7 @@ INSERT INTO factory.kill_switch (id) VALUES (1) ON CONFLICT DO NOTHING;
  * suite runs in CI, where the daemon exists, and that is where the Postgres
  * path is proved.
  */
-const running = await containerRunning();
+const running = await postgresAvailable();
 
 describe('T-1.07 · the scheduler against Postgres', () => {
   let postgres: Postgres;

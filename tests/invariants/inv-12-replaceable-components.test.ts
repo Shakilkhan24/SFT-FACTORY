@@ -118,7 +118,7 @@ import type { InvocationRecord } from '../../packages/broker/src/index.ts';
 import type { ModelCallRecord } from '../../packages/gateway/src/index.ts';
 import type { RunIndexEntry } from '../../packages/artefacts/src/index.ts';
 
-import { containerRunning, migrationsDir } from '../helpers/eventlog.ts';
+import { postgresAvailable, migrationsDir } from '../helpers/eventlog.ts';
 import { createPostgres, type Postgres } from '../helpers/postgres.ts';
 
 /**
@@ -128,7 +128,7 @@ import { createPostgres, type Postgres } from '../helpers/postgres.ts';
  * absence of a Docker daemon is an environment limit, not a defect in the
  * product. The suite runs in CI, where the daemon exists.
  */
-const running = await containerRunning();
+const running = await postgresAvailable();
 
 /**
  * The database the Postgres halves share.

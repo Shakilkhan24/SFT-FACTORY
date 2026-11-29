@@ -1,23 +1,14 @@
 /**
- * A throwaway PostgreSQL for the DDL tests.
+ * A throwaway PostgreSQL database per test file, on whatever cluster
+ * `FACTORY_TEST_PG_URL` points at (compose, a CI service container, or a
+ * native install). A mocked database would prove nothing about privileges or
+ * triggers, so these suites need a real server.
  *
- * checklist 02 T-1.02: the oracle "applies on an empty DB" and "as
- * `factory_app`, UPDATE/DELETE/TRUNCATE on `events` fail". Proving those
- * needs a real server — a mocked database would prove nothing about
- * privileges or triggers.
+ * The harness never touches a database it did not create: names must start
+ * with `factory_t1_`.
  *
- * The server is the one from `docker-compose.dev.yml` (`postgres:16-alpine`,
- * the same major version the pack validated against). Each test file gets its
- * OWN database, dropped and recreated, so the tests do not interfere with
- * each other and each one starts from an empty database — the pack's own
- * requirement.
- *
- * The harness never touches a database it did not create: the name is
- * prefixed `factory_t1_` and the harness refuses to drop anything else.
- *
- * SQL is delivered by `docker cp` + `psql -f`, not by piping to stdin. A
- * piped stdin through `docker exec -i` does not terminate reliably from
- * Node's `execFile`, and a harness that hangs is worse than no harness.
+ * SQL is delivered with `psql -f` from a temp file so multi-statement
+ * scripts and dollar-quoting behave exactly as they do in migrations.
  */
 
 import { execFile } from 'node:child_process';
@@ -26,22 +17,32 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 
+import { TEST_PG_URL } from './integration.ts';
+
 const execFileAsync = promisify(execFile);
 
-/** The container that runs the dev Postgres. */
-const CONTAINER = process.env['FACTORY_PG_CONTAINER'] ?? 'factory-postgres-dev';
+const base = new URL(TEST_PG_URL);
 
-/** The superuser inside the container. */
-const SUPERUSER = process.env['FACTORY_PG_SUPERUSER'] ?? 'factory';
+/** The superuser the harness connects as. */
+const SUPERUSER = decodeURIComponent(base.username || 'factory');
 
-/** The password for the dev cluster. It is a fixed, non-secret dev password. */
-const PASSWORD = process.env['FACTORY_PG_PASSWORD'] ?? 'factory';
+/** The password of the dev/test cluster (fixed, non-secret). */
+const PASSWORD = decodeURIComponent(base.password || 'factory');
 
-/** The database the container exposes. */
-const HOST_DB = process.env['FACTORY_PG_DATABASE'] ?? 'factory';
+/** The maintenance database used to create and drop test databases. */
+const HOST_DB = base.pathname.replace(/^\//, '') || 'postgres';
 
 /** The prefix for every database this harness creates. */
 const DB_PREFIX = 'factory_t1_';
+
+/** A connection URL for `user` on `database`, same host and port as the base. */
+const urlOf = (user: string, database: string): string => {
+  const url = new URL(TEST_PG_URL);
+  url.username = encodeURIComponent(user);
+  url.password = encodeURIComponent(PASSWORD);
+  url.pathname = `/${database}`;
+  return url.toString();
+};
 
 /**
  * Every role the DDL expects. The pack names them normatively; the harness
@@ -74,45 +75,30 @@ export interface Postgres {
 }
 
 /**
- * Run `psql` inside the container against a SQL file that was copied in.
+ * Run `psql` as the superuser against `database` and return stdout+stderr.
+ * A SQL error is returned as text (psql prints `ERROR:`), not thrown —
+ * several tests assert on the error message.
  */
-const containerPsql = async (
+const runPsql = async (
   database: string,
   sql: string,
   options: { readonly onErrorStop?: boolean } = {},
 ): Promise<string> => {
   const dir = mkdtempSync(join(tmpdir(), 'factory-ddl-'));
-  const local = join(dir, 'statement.sql');
-  const remote = `/tmp/factory-ddl-${process.pid}-${Date.now()}.sql`;
-  writeFileSync(local, sql, 'utf8');
-
+  const file = join(dir, 'statement.sql');
+  writeFileSync(file, sql, 'utf8');
+  const args = [urlOf(SUPERUSER, database), '-tA', '-q'];
+  if (options.onErrorStop === true) {
+    args.push('-v', 'ON_ERROR_STOP=1');
+  }
+  args.push('-f', file);
   try {
-    await execFileAsync('docker', ['cp', local, `${CONTAINER}:${remote}`]);
-    const args = [
-      'exec',
-      CONTAINER,
-      'psql',
-      '-U',
-      SUPERUSER,
-      '-d',
-      database,
-      '-tA',
-      '-q',
-      '-f',
-      remote,
-    ];
-    if (options.onErrorStop === true) {
-      args.splice(args.length - 2, 0, '-v', 'ON_ERROR_STOP=1');
-    }
-    const { stdout, stderr } = await execFileAsync('docker', args, { encoding: 'utf8' });
+    const { stdout, stderr } = await execFileAsync('psql', args, { encoding: 'utf8' });
     return `${stdout}${stderr}`.trim();
   } catch (error) {
-    // `psql` exits non-zero on a SQL error; the message is on stderr and is
-    // the interesting part of the result.
     const failure = error as { stdout?: string; stderr?: string; message?: string };
     return `${failure.stdout ?? ''}${failure.stderr ?? ''}${failure.message ?? ''}`.trim();
   } finally {
-    await execFileAsync('docker', ['exec', CONTAINER, 'rm', '-f', remote]).catch(() => undefined);
     rmSync(dir, { recursive: true, force: true });
   }
 };
@@ -128,7 +114,7 @@ export const createPostgres = async (name: string): Promise<Postgres> => {
   }
 
   // Roles are cluster-wide, so they are created once and reused.
-  await containerPsql(
+  await runPsql(
     HOST_DB,
     `DO $$
      DECLARE r text;
@@ -142,29 +128,29 @@ export const createPostgres = async (name: string): Promise<Postgres> => {
      END $$;`,
   );
 
-  await containerPsql(HOST_DB, `DROP DATABASE IF EXISTS ${name}`);
-  await containerPsql(HOST_DB, `CREATE DATABASE ${name} OWNER factory_owner`);
+  await runPsql(HOST_DB, `DROP DATABASE IF EXISTS ${name}`);
+  await runPsql(HOST_DB, `CREATE DATABASE ${name} OWNER factory_owner`);
 
-  const superuserUrl = `postgresql://${SUPERUSER}:${PASSWORD}@127.0.0.1:5432/${name}`;
+  const superuserUrl = urlOf(SUPERUSER, name);
 
   return {
     database: name,
     superuserUrl,
-    urlFor: (role: string) => `postgresql://${role}:${PASSWORD}@127.0.0.1:5432/${name}`,
+    urlFor: (role: string) => urlOf(role, name),
     psql: (sql: string) =>
-      containerPsql(name, `SET search_path TO factory, public;\n${sql}`),
+      runPsql(name, `SET search_path TO factory, public;\n${sql}`),
     psqlAsOwner: (sql: string) =>
-      containerPsql(
+      runPsql(
         name,
         `SET search_path TO factory, public;\nSET ROLE factory_owner;\n${sql}`,
       ),
     psqlAs: (role: string, sql: string) =>
-      containerPsql(
+      runPsql(
         name,
         `SET search_path TO factory, public;\nSET ROLE ${role};\n${sql}`,
       ),
     destroy: async () => {
-      await containerPsql(HOST_DB, `DROP DATABASE IF EXISTS ${name}`);
+      await runPsql(HOST_DB, `DROP DATABASE IF EXISTS ${name}`);
     },
   };
 };

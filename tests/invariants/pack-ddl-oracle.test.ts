@@ -24,26 +24,12 @@ import { promisify } from 'node:util';
 
 import { describe, expect, it } from 'vitest';
 
+import { postgresAvailable } from '../helpers/integration.ts';
+
 const execFileAsync = promisify(execFile);
 
 const repoRoot = new URL('../..', import.meta.url).pathname;
-const container = process.env['FACTORY_PG_CONTAINER'] ?? 'factory-postgres-dev';
-
-/**
- * Whether the dev Postgres container is running.
- */
-const containerRunning = async (): Promise<boolean> => {
-  try {
-    const { stdout } = await execFileAsync('docker', ['ps', '--format', '{{.Names}}'], {
-      encoding: 'utf8',
-    });
-    return stdout.split('\n').some((name) => name.trim() === container);
-  } catch {
-    return false;
-  }
-};
-
-const running = await containerRunning();
+const running = await postgresAvailable();
 
 describe('T-1.02 · the pack’s own DDL oracle', () => {
   it.skipIf(!running)(

@@ -112,7 +112,7 @@ import {
 } from '../../packages/artefacts/src/index.ts';
 import { sql } from '../../packages/db/src/index.ts';
 import {
-  containerRunning,
+  postgresAvailable,
   createEventLogHarness,
   insertTask,
   type EventLogHarness,
@@ -126,7 +126,7 @@ import { THE_INDEX, THE_PARTS, parts } from '../helpers/artefacts.ts';
  * the absence of a Docker daemon is an environment limit, not a defect in
  * the artefacts package. The in-memory half always runs.
  */
-const running = await containerRunning();
+const running = await postgresAvailable();
 
 // ---------------------------------------------------------------------------
 // Fixtures

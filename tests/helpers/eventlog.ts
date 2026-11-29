@@ -47,27 +47,8 @@ export interface EventLogHarness {
   readonly destroy: () => Promise<void>;
 }
 
-/**
- * Whether the dev Postgres container is running.
- *
- * The container is the only place the schema can exist. When it is not
- * running the tests skip — loudly, because a silently-skipped oracle is a
- * weakened oracle.
- */
-export const containerRunning = async (): Promise<boolean> => {
-  const { execFile } = await import('node:child_process');
-  const { promisify } = await import('node:util');
-  const execFileAsync = promisify(execFile);
-  const container = process.env['FACTORY_PG_CONTAINER'] ?? 'factory-postgres-dev';
-  try {
-    const { stdout } = await execFileAsync('docker', ['ps', '--format', '{{.Names}}'], {
-      encoding: 'utf8',
-    });
-    return stdout.split('\n').some((name) => name.trim() === container);
-  } catch {
-    return false;
-  }
-};
+/** Whether the test Postgres is reachable — see `integration.ts` for the skip/fail policy. */
+export { postgresAvailable } from './integration.ts';
 
 /**
  * Stand up a throwaway database with the schema applied.

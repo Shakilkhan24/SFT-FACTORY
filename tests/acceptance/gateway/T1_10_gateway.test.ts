@@ -43,7 +43,7 @@ import {
   type FactoryDatabase,
   type Kysely,
 } from '../../../packages/db/src/index.ts';
-import { containerRunning, migrationsDir } from '../../helpers/eventlog.ts';
+import { postgresAvailable, migrationsDir } from '../../helpers/eventlog.ts';
 import { createPostgres, type Postgres } from '../../helpers/postgres.ts';
 import { PostgresEventLog } from '../../../packages/eventlog/src/index.ts';
 import {
@@ -107,7 +107,7 @@ const POLICY: RoutingPolicy = {
  * gateway. The suite runs in CI, where the daemon exists, and that is
  * where the Postgres path is proved.
  */
-const running = await containerRunning();
+const running = await postgresAvailable();
 
 describe('T-1.10 · the gateway against Postgres', () => {
   let postgres: Postgres;

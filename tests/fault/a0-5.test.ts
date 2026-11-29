@@ -99,7 +99,7 @@ import {
   sql,
 } from '../../packages/db/src/index.ts';
 import { PostgresRunRecordStore } from '../../packages/artefacts/src/index.ts';
-import { containerRunning, migrationsDir } from '../helpers/eventlog.ts';
+import { postgresAvailable, migrationsDir } from '../helpers/eventlog.ts';
 import { createPostgres, type Postgres } from '../helpers/postgres.ts';
 
 /**
@@ -109,7 +109,7 @@ import { createPostgres, type Postgres } from '../helpers/postgres.ts';
  * Docker daemon is an environment limit, not a defect in the factory. The
  * rule half still runs, so the suite is never silently empty.
  */
-const running = await containerRunning();
+const running = await postgresAvailable();
 
 const repoRoot = resolve(import.meta.dirname, '..', '..');
 

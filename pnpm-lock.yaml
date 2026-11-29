@@ -320,9 +320,15 @@ importers:
 
   packages/orchestrator:
     dependencies:
+      '@factory/artefacts':
+        specifier: workspace:*
+        version: link:../artefacts
       '@factory/contracts':
         specifier: workspace:*
         version: link:../contracts
+      '@factory/core':
+        specifier: workspace:*
+        version: link:../core
       '@factory/db':
         specifier: workspace:*
         version: link:../db

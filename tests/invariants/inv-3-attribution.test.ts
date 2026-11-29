@@ -90,7 +90,7 @@ import {
   anEntry,
 } from '../helpers/broker.ts';
 import {
-  containerRunning,
+  postgresAvailable,
   createEventLogHarness,
   insertTask,
   type EventLogHarness,
@@ -122,7 +122,7 @@ import {
  * the absence of a Docker daemon is an environment limit, not a defect in
  * the broker. The in-memory half always runs.
  */
-const running = await containerRunning();
+const running = await postgresAvailable();
 
 // ---------------------------------------------------------------------------
 // Fixtures

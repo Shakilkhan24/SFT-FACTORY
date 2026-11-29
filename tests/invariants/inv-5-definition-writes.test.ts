@@ -92,7 +92,7 @@ import {
   mutatingHeaders,
 } from '../../apps/api/src/harness.ts';
 import {
-  containerRunning,
+  postgresAvailable,
   createEventLogHarness,
   type EventLogHarness,
 } from '../helpers/eventlog.ts';
@@ -105,7 +105,7 @@ import { isError, isPermissionDenied, type Postgres } from '../helpers/postgres.
  * absence of a Docker daemon is an environment limit, not a defect in the
  * factory.
  */
-const running = await containerRunning();
+const running = await postgresAvailable();
 
 /**
  * The repository root — the grants migration and the source tree live here.

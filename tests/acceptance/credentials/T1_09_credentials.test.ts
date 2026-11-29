@@ -46,7 +46,7 @@ import {
   PostgresCredentialLeaseStore,
   type CredentialLease,
 } from '../../../packages/credentials/src/index.ts';
-import { containerRunning, migrationsDir } from '../../helpers/eventlog.ts';
+import { postgresAvailable, migrationsDir } from '../../helpers/eventlog.ts';
 import { createPostgres, type Postgres } from '../../helpers/postgres.ts';
 import { THE_CLOCK } from '../../helpers/credentials.ts';
 
@@ -58,7 +58,7 @@ import { THE_CLOCK } from '../../helpers/credentials.ts';
  * suite runs in CI, where the daemon exists, and that is where the Postgres
  * path is proved.
  */
-const running = await containerRunning();
+const running = await postgresAvailable();
 
 /**
  * The lease the tests write.

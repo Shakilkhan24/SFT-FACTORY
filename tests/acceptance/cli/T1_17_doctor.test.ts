@@ -55,13 +55,13 @@ import {
 } from '../../../packages/db/src/index.ts';
 import { PostgresEventLog } from '../../../packages/eventlog/src/index.ts';
 
-import { containerRunning, insertTask, migrationsDir } from '../../helpers/eventlog.ts';
+import { postgresAvailable, insertTask, migrationsDir } from '../../helpers/eventlog.ts';
 import { createPostgres, type Postgres } from '../../helpers/postgres.ts';
 
 /**
  * Whether the dev Postgres container is up.
  */
-const running = await containerRunning();
+const running = await postgresAvailable();
 
 /**
  * The repository root — three levels up from `tests/acceptance/cli/`.

@@ -24,14 +24,14 @@ import {
   type TaskState,
 } from '../../packages/state/src/index.ts';
 import {
-  containerRunning,
+  postgresAvailable,
   createEventLogHarness,
   insertTask,
   taskVersion,
   type EventLogHarness,
 } from '../helpers/eventlog.ts';
 
-const running = await containerRunning();
+const running = await postgresAvailable();
 
 const ACTOR = { kind: 'agent' as const, id: 'agent_test' };
 const AUTHORITY = { basis: 'system-rule' as const };
