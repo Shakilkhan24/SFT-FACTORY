@@ -9,7 +9,7 @@
     "node": ">=22.0.0"
   },
   "scripts": {
-    "ci": "pnpm lint && pnpm typecheck && pnpm lint:deps && pnpm schemas:check && pnpm capabilities:check && pnpm ddl:check && pnpm test && pnpm test:acceptance && pnpm test:invariants && pnpm test:redteam",
+    "ci": "pnpm lint && pnpm typecheck && pnpm lint:deps && pnpm schemas:check && pnpm capabilities:check && pnpm ddl:check && pnpm ddl:oracle && pnpm test && pnpm test:acceptance && pnpm test:invariants && pnpm test:redteam && pnpm test:fault && pnpm test:concurrency && pnpm coverage-check",
     "lint": "eslint .",
     "lint:deps": "depcruise --config .dependency-cruiser.json .",
     "typecheck": "tsc --build --verbose",
