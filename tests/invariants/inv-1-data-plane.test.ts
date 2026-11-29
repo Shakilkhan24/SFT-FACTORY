@@ -29,7 +29,7 @@
  * control — the grants, the policy, the applier role, the event log — is
  * advisory.
  *
- * `packages/db/src/connection.ts` says the same thing from the other
+ * `packages/store/src/db/connection.ts` says the same thing from the other
  * side: *"so a process can hold exactly the credentials its role needs and
  * no others (**the data plane has no database role; I-1**)"*.
  *
@@ -144,7 +144,7 @@ const repoRoot = resolve(import.meta.dirname, '..', '..');
  * `Environment`, `HarnessAdapter` and `IsolationProvider` are declared
  * here (pack 03 §3), and the whole point of the static half is that
  * they are declared in a package which **cannot import the database** at
- * all — `packages/contracts` imports nothing internal, and `packages/db`
+ * all — `packages/contracts` imports nothing internal, and `packages/store/src/db`
  * is banned from the pure packages by `pure-packages-have-no-db-client`.
  * So the walk starts at a type that is *structurally* incapable of
  * naming a database handle, and proves it.
@@ -154,8 +154,8 @@ const CONTRACTS_SERVICES = resolve(repoRoot, 'packages/contracts/src/services.ts
 /**
  * The names a database handle travels under.
  *
- * These are the names the `db` package exports (`packages/db/src/index.ts`
- * re-exports `Kysely` and `Transaction`; `packages/db/src/connection.ts`
+ * These are the names the `db` package exports (`packages/store/src/db/index.ts`
+ * re-exports `Kysely` and `Transaction`; `packages/store/src/db/connection.ts`
  * imports `Pool`, `PoolClient` and `PoolConfig` from `pg`), plus the
  * schema type the handle is parameterised by.
  *
@@ -589,7 +589,7 @@ describe('INV-1 — the data plane cannot mutate control-plane state', () => {
       // removed in a `finally`, so the repository is left as it was.
       const scratch = resolve(repoRoot, 'packages/contracts/src/__inv1_polluted__.ts');
       const imports = [
-        "import type { Kysely, FactoryDatabase } from '@factory/db';",
+        "import type { Kysely, FactoryDatabase } from '@factory/store';",
       ].join('\n');
       writeFileSync(scratch, `${imports}\n${polluted}`, 'utf8');
       try {

@@ -76,9 +76,9 @@
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { evaluate } from '../../packages/policy/src/index.ts';
+import { evaluate } from '../../packages/domain/src/policy/index.ts';
 import { PolicyBundle } from '../../packages/contracts/src/index.ts';
-import { sql, type FactoryDatabase, type Kysely } from '../../packages/db/src/index.ts';
+import { sql, type FactoryDatabase, type Kysely } from '../../packages/store/src/db/index.ts';
 import {
   CountingIdSource,
   FixedBrokerClock,
@@ -105,7 +105,7 @@ import {
   type InvocationStore,
   type RegistryEntry,
 } from '../../packages/broker/src/index.ts';
-import { PostgresEventLog } from '../../packages/eventlog/src/index.ts';
+import { PostgresEventLog } from '../../packages/store/src/eventlog/index.ts';
 import {
   PostgresStateMachineStore,
 } from '../../packages/orchestrator/src/index.ts';
@@ -113,7 +113,7 @@ import {
   StateMachine,
   type GuardFacts,
   type TaskState,
-} from '../../packages/state/src/index.ts';
+} from '../../packages/domain/src/state/index.ts';
 
 /**
  * Whether the dev Postgres container is up.

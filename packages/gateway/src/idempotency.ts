@@ -35,7 +35,7 @@
  * read for reconciliation.
  */
 
-import { sha256 } from '@factory/core';
+import { sha256 } from '@factory/contracts';
 
 /**
  * The separator between the key's parts.

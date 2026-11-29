@@ -97,7 +97,7 @@ import {
   type FactoryDatabase,
   type Kysely,
   sql,
-} from '../../packages/db/src/index.ts';
+} from '../../packages/store/src/db/index.ts';
 import { PostgresRunRecordStore } from '../../packages/artefacts/src/index.ts';
 import { postgresAvailable, migrationsDir } from '../helpers/eventlog.ts';
 import { createPostgres, type Postgres } from '../helpers/postgres.ts';
@@ -128,7 +128,7 @@ const workerPath = join(repoRoot, 'tools', 'fault-worker.ts');
 /**
  * The resolver hook.
  *
- * Without it, `@factory/db` resolves to `packages/db/src/index.ts`, whose
+ * Without it, `@factory/store` resolves to `packages/store/src/db/index.ts`, whose
  * own `./connection.js` specifiers Node does not rewrite — so the worker
  * would die before it started, and the kill would be measuring nothing.
  */

@@ -41,7 +41,7 @@ import { emit } from './events.js';
 import { IDEMPOTENCY_HEADER_NAME, type IdempotencyStore } from './idempotency.js';
 import { refusal, toProblemDocument, unauthenticated } from './problem.js';
 import type { Refusal } from './problem.js';
-import type { ApiDeps, HandlerResult } from './ports.js';
+import type { ApiDeps } from './ports.js';
 import { handled, refused } from './ports.js';
 import type { RateLimiter } from './rate-limit.js';
 import type { RouteSpec } from './routes.js';
@@ -61,41 +61,8 @@ export interface AppDeps {
   readonly nextRequestId: () => string;
 }
 
-/**
- * The request context the handlers receive.
- */
-export interface RequestContext {
-  /** The caller. */
-  readonly login: string;
-  /** How the caller authenticated. */
-  readonly via: 'session' | 'token';
-  /** The request id. */
-  readonly requestId: string;
-  /** The route's path parameters. */
-  readonly params: Readonly<Record<string, string>>;
-  /** The validated body, for the routes that take one. */
-  readonly body: unknown;
-  /** The query parameters. */
-  readonly query: Readonly<Record<string, unknown>>;
-  /** The raw request, for the SSE route. */
-  readonly request: FastifyRequest;
-  /** The reply, for the SSE route. */
-  readonly reply: FastifyReply;
-}
-
-/**
- * A route handler.
- */
-export type RouteHandler = (
-  ctx: RequestContext,
-) => Promise<HandlerResult<unknown>> | HandlerResult<unknown>;
-
-/**
- * The registered route, with its handler.
- */
-export interface RegisteredRoute extends RouteSpec {
-  readonly handler: RouteHandler;
-}
+export type { RegisteredRoute, RequestContext, RouteHandler } from './route-types.js';
+import type { RegisteredRoute } from './route-types.js';
 
 /**
  * The app's options.

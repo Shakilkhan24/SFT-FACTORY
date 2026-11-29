@@ -8,7 +8,7 @@
  * state machine's storage interface — the row lock, and the one transaction
  * that carries the state change and its event.
  *
- * The *machine* itself is in `@factory/state`, which is a **pure** package
+ * The *machine* itself is in `@factory/domain`, which is a **pure** package
  * (pack 02 §3): no `pg`, no network, no clock. The separation is what makes
  * the guards testable without a database.
  *

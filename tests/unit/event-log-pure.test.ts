@@ -20,7 +20,7 @@ import {
   redactorFor,
   verifyChainLinks,
   type ChainLink,
-} from '../../packages/eventlog/src/index.ts';
+} from '../../packages/store/src/eventlog/index.ts';
 
 /**
  * Build a chain link from an envelope, chaining it onto `prev`.

@@ -35,7 +35,7 @@
  * names is the SHA the approval must be bound to.
  */
 
-import type { RouteHandler } from '../app.js';
+import type { RouteHandler } from '../route-types.js';
 import type { ApiDeps } from '../ports.js';
 import { handled, refused } from '../ports.js';
 import { emitFor, hashMismatch, notFound } from './shared.js';

@@ -20,39 +20,24 @@ importers:
       '@factory/contracts':
         specifier: workspace:*
         version: link:packages/contracts
-      '@factory/core':
-        specifier: workspace:*
-        version: link:packages/core
-      '@factory/credentials':
-        specifier: workspace:*
-        version: link:packages/credentials
-      '@factory/db':
-        specifier: workspace:*
-        version: link:packages/db
       '@factory/definition':
         specifier: workspace:*
         version: link:packages/definition
-      '@factory/eventlog':
+      '@factory/domain':
         specifier: workspace:*
-        version: link:packages/eventlog
+        version: link:packages/domain
       '@factory/gateway':
         specifier: workspace:*
         version: link:packages/gateway
-      '@factory/isolation':
-        specifier: workspace:*
-        version: link:packages/isolation
       '@factory/orchestrator':
         specifier: workspace:*
         version: link:packages/orchestrator
-      '@factory/policy':
+      '@factory/sandbox':
         specifier: workspace:*
-        version: link:packages/policy
-      '@factory/projections':
+        version: link:packages/sandbox
+      '@factory/store':
         specifier: workspace:*
-        version: link:packages/projections
-      '@factory/state':
-        specifier: workspace:*
-        version: link:packages/state
+        version: link:packages/store
       '@playwright/test':
         specifier: 1.63.0
         version: 1.63.0
@@ -90,26 +75,11 @@ importers:
   apps/api:
     dependencies:
       '@factory/contracts':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../../packages/contracts
-      '@factory/core':
-        specifier: workspace:^
-        version: link:../../packages/core
-      '@factory/db':
-        specifier: workspace:^
-        version: link:../../packages/db
-      '@factory/definition':
-        specifier: workspace:^
-        version: link:../../packages/definition
-      '@factory/eventlog':
-        specifier: workspace:^
-        version: link:../../packages/eventlog
       '@fastify/cookie':
         specifier: ^11.1.5
         version: 11.1.5
-      '@fastify/rate-limit':
-        specifier: ^11.2.2
-        version: 11.2.2
       fastify:
         specifier: 5.12.8
         version: 5.12.8
@@ -120,23 +90,14 @@ importers:
   apps/cli:
     dependencies:
       '@factory/contracts':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../../packages/contracts
-      '@factory/core':
-        specifier: workspace:^
-        version: link:../../packages/core
-      '@factory/db':
-        specifier: workspace:^
-        version: link:../../packages/db
       '@factory/definition':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../../packages/definition
-      '@factory/eventlog':
-        specifier: workspace:^
-        version: link:../../packages/eventlog
-      '@factory/projections':
-        specifier: workspace:^
-        version: link:../../packages/projections
+      '@factory/store':
+        specifier: workspace:*
+        version: link:../../packages/store
       kysely:
         specifier: 0.27.4
         version: 0.27.4
@@ -165,39 +126,27 @@ importers:
 
   packages/artefacts:
     dependencies:
+      '@factory/broker':
+        specifier: workspace:*
+        version: link:../broker
       '@factory/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@factory/core':
+      '@factory/store':
         specifier: workspace:*
-        version: link:../core
-      '@factory/credentials':
-        specifier: workspace:*
-        version: link:../credentials
-      '@factory/db':
-        specifier: workspace:*
-        version: link:../db
-      '@factory/eventlog':
-        specifier: workspace:*
-        version: link:../eventlog
+        version: link:../store
 
   packages/broker:
     dependencies:
       '@factory/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@factory/core':
+      '@factory/domain':
         specifier: workspace:*
-        version: link:../core
-      '@factory/db':
+        version: link:../domain
+      '@factory/store':
         specifier: workspace:*
-        version: link:../db
-      '@factory/eventlog':
-        specifier: workspace:*
-        version: link:../eventlog
-      '@factory/policy':
-        specifier: workspace:*
-        version: link:../policy
+        version: link:../store
 
   packages/contracts:
     dependencies:
@@ -205,28 +154,71 @@ importers:
         specifier: 3.23.8
         version: 3.23.8
 
-  packages/core: {}
-
-  packages/credentials:
+  packages/definition:
     dependencies:
       '@factory/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@factory/core':
+      '@factory/domain':
         specifier: workspace:*
-        version: link:../core
-      '@factory/db':
+        version: link:../domain
+      '@factory/store':
         specifier: workspace:*
-        version: link:../db
+        version: link:../store
+      js-yaml:
+        specifier: 4.1.0
+        version: 4.1.0
+      kysely:
+        specifier: 0.27.4
+        version: 0.27.4
 
-  packages/db:
+  packages/domain:
     dependencies:
       '@factory/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@factory/core':
+
+  packages/gateway:
+    dependencies:
+      '@factory/contracts':
         specifier: workspace:*
-        version: link:../core
+        version: link:../contracts
+      '@factory/store':
+        specifier: workspace:*
+        version: link:../store
+      js-yaml:
+        specifier: 4.1.0
+        version: 4.1.0
+      zod:
+        specifier: 3.23.8
+        version: 3.23.8
+
+  packages/orchestrator:
+    dependencies:
+      '@factory/artefacts':
+        specifier: workspace:*
+        version: link:../artefacts
+      '@factory/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@factory/domain':
+        specifier: workspace:*
+        version: link:../domain
+      '@factory/store':
+        specifier: workspace:*
+        version: link:../store
+
+  packages/sandbox:
+    dependencies:
+      '@factory/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+
+  packages/store:
+    dependencies:
+      '@factory/contracts':
+        specifier: workspace:*
+        version: link:../contracts
       kysely:
         specifier: 0.27.4
         version: 0.27.4
@@ -237,120 +229,6 @@ importers:
       '@types/pg':
         specifier: 8.11.10
         version: 8.11.10
-
-  packages/definition:
-    dependencies:
-      '@factory/contracts':
-        specifier: workspace:*
-        version: link:../contracts
-      '@factory/core':
-        specifier: workspace:*
-        version: link:../core
-      '@factory/db':
-        specifier: workspace:*
-        version: link:../db
-      '@factory/policy':
-        specifier: workspace:*
-        version: link:../policy
-      js-yaml:
-        specifier: 4.1.0
-        version: 4.1.0
-      kysely:
-        specifier: 0.27.4
-        version: 0.27.4
-
-  packages/eventlog:
-    dependencies:
-      '@factory/contracts':
-        specifier: workspace:*
-        version: link:../contracts
-      '@factory/core':
-        specifier: workspace:*
-        version: link:../core
-      '@factory/db':
-        specifier: workspace:*
-        version: link:../db
-
-  packages/gateway:
-    dependencies:
-      '@factory/contracts':
-        specifier: workspace:*
-        version: link:../contracts
-      '@factory/core':
-        specifier: workspace:*
-        version: link:../core
-      '@factory/db':
-        specifier: workspace:*
-        version: link:../db
-      '@factory/eventlog':
-        specifier: workspace:*
-        version: link:../eventlog
-      js-yaml:
-        specifier: 4.1.0
-        version: 4.1.0
-      zod:
-        specifier: 3.23.8
-        version: 3.23.8
-
-  packages/isolation:
-    dependencies:
-      '@factory/contracts':
-        specifier: workspace:*
-        version: link:../contracts
-      '@factory/core':
-        specifier: workspace:*
-        version: link:../core
-
-  packages/orchestrator:
-    dependencies:
-      '@factory/artefacts':
-        specifier: workspace:*
-        version: link:../artefacts
-      '@factory/contracts':
-        specifier: workspace:*
-        version: link:../contracts
-      '@factory/core':
-        specifier: workspace:*
-        version: link:../core
-      '@factory/db':
-        specifier: workspace:*
-        version: link:../db
-      '@factory/eventlog':
-        specifier: workspace:*
-        version: link:../eventlog
-      '@factory/state':
-        specifier: workspace:*
-        version: link:../state
-
-  packages/policy:
-    dependencies:
-      '@factory/contracts':
-        specifier: workspace:*
-        version: link:../contracts
-      '@factory/core':
-        specifier: workspace:*
-        version: link:../core
-
-  packages/projections:
-    dependencies:
-      '@factory/contracts':
-        specifier: workspace:*
-        version: link:../contracts
-      '@factory/core':
-        specifier: workspace:*
-        version: link:../core
-      '@factory/db':
-        specifier: workspace:*
-        version: link:../db
-      '@factory/eventlog':
-        specifier: workspace:*
-        version: link:../eventlog
-
-  packages/state:
-    dependencies:
-      '@factory/contracts':
-        specifier: workspace:*
-        version: link:../contracts
 
 packages:
 
@@ -781,9 +659,6 @@ packages:
   '@fastify/proxy-addr@5.1.2':
     resolution: {integrity: sha512-uqB4QsgVoro0XDC+DIftIMGXHdBPn+lK6Ek3xXAIxPMCJfqxnbtyEoMCm2KPUVOuIosd7Cyw9HawEqMFM/UA+g==}
 
-  '@fastify/rate-limit@11.2.2':
-    resolution: {integrity: sha512-Ynxk9BU82Y5Ux7NOk9NqyZpTMdFes8EY8quXrN6ePDsbtG4G9Afb3l9mD8Vw2nv0hXg0iFjV+gkdABReFPlShw==}
-
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
     engines: {node: '>=18.18.0'}
@@ -819,10 +694,6 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
-
-  '@lukeed/ms@2.0.2':
-    resolution: {integrity: sha512-9I2Zn6+NJLfaGoz9jN3lpwDgAYvfGeNYdbAIjJOqzs4Tpc+VU3Jqq4IofSUBKajiDS8k9fZIg18/z13mpk1bsA==}
-    engines: {node: '>=8'}
 
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
@@ -1479,10 +1350,6 @@ packages:
   interpret@3.1.1:
     resolution: {integrity: sha512-6xwYfHbajpoF0xLW+iwLkhwgvLoZDfjYfoFNu8ftMoXINzwuymNLd9u/KmwtdT2GbR+/Cz66otEGEVVUHX9QLQ==}
     engines: {node: '>=10.13.0'}
-
-  ip-address@10.7.6:
-    resolution: {integrity: sha512-00LYkM6byILa9eQIx6qoaXCM40xTLd56AZ4vyaPW3YTyb49VZYPo5xsiAq4tuQ54GH4R7gVdYScJ1B7B77PuTg==}
-    engines: {node: '>= 12'}
 
   ipaddr.js@2.5.0:
     resolution: {integrity: sha512-aq+t5NAc+cS6rZQQVWC2x98CPqGtKKTMDd4Gaodv0wShnItdKg/51djkGJ1hqH+Oy0ivDftCbSLCQob8zso01w==}
@@ -2471,13 +2338,6 @@ snapshots:
       '@fastify/forwarded': 3.1.2
       ipaddr.js: 2.5.0
 
-  '@fastify/rate-limit@11.2.2':
-    dependencies:
-      '@lukeed/ms': 2.0.2
-      fastify-plugin: 6.0.1
-      ip-address: 10.7.6
-      toad-cache: 3.7.4
-
   '@humanfs/core@0.19.2':
     dependencies:
       '@humanfs/types': 0.15.0
@@ -2512,8 +2372,6 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
-
-  '@lukeed/ms@2.0.2': {}
 
   '@nodelib/fs.scandir@2.1.5':
     dependencies:
@@ -3220,8 +3078,6 @@ snapshots:
   ini@4.1.1: {}
 
   interpret@3.1.1: {}
-
-  ip-address@10.7.6: {}
 
   ipaddr.js@2.5.0: {}
 

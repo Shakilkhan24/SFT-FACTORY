@@ -40,7 +40,7 @@ import {
   type GuardFacts,
   type NodeState,
   type TaskState,
-} from '../../packages/state/src/index.ts';
+} from '../../packages/domain/src/state/index.ts';
 import { MemoryStateMachineStore } from '../helpers/state.ts';
 
 const ACTOR = { kind: 'agent' as const, id: 'agent_test' };

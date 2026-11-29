@@ -67,7 +67,7 @@ import {
   StateMachine,
   evaluateGuard,
   type GuardFacts,
-} from '@factory/state';
+} from '@factory/domain';
 
 import { MemoryStateMachineStore } from '../helpers/state.ts';
 import {

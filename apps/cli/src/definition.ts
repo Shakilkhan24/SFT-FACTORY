@@ -40,10 +40,8 @@ import {
   type DefinitionVersionStore,
 } from '@factory/definition';
 
-export interface CliResult {
-  readonly lines: readonly string[];
-  readonly exitCode: number;
-}
+export type { CliResult } from './result.js';
+import type { CliResult } from './result.js';
 
 /**
  * What the definition commands need from the outside world.

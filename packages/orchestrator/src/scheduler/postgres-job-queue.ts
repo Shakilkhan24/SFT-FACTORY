@@ -52,7 +52,7 @@
  * cap — never zero.)
  */
 
-import { type FactoryDatabase, type Kysely, sql, type Transaction } from '@factory/db';
+import { type FactoryDatabase, type Kysely, sql, type Transaction } from '@factory/store';
 
 import type { JobQueue } from './ports.js';
 import {

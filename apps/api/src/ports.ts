@@ -18,14 +18,14 @@
  * ## The port that is not a port
  *
  * `EventSink` is the exception: the event log **is** the factory's single
- * source of truth (blueprint `09` §5.2), and `packages/eventlog` ships the
+ * source of truth (blueprint `09` §5.2), and `packages/store/src/eventlog` ships the
  * implementation. So the port is a thin shape the real `EventLog` already
  * satisfies — which is exactly how a port should be written when the
  * implementation exists.
  */
 
 import type { Actor, Authority, EventType, NewEvent } from '@factory/contracts';
-import type { Clock } from '@factory/core';
+import type { Clock } from '@factory/contracts';
 
 import type { Refusal } from './problem.js';
 import type { StreamClass } from './stream.js';

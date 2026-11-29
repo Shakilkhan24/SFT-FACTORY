@@ -44,7 +44,7 @@
  * check, but it does need a reason.
  */
 
-import type { RouteHandler } from '../app.js';
+import type { RouteHandler } from '../route-types.js';
 import type { ApiDeps } from '../ports.js';
 import { handled, refused } from '../ports.js';
 import {

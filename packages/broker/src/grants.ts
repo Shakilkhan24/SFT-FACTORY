@@ -9,7 +9,7 @@
  * * The **definition's** `CapabilityGrant` document (pack 03 §4.5) — what a
  *   workflow declares. Its `allow` is a list of **scopes**, and it carries
  *   a `resourceScope`.
- * * The **policy engine's** `EffectiveGrant` (`@factory/policy`) — what the
+ * * The **policy engine's** `EffectiveGrant` (`@factory/domain`) — what the
  *   engine evaluates against. Its `allow` is a list of **scopes** too, but
  *   it has no `resourceScope` object: the repo and the globs are flat
  *   fields.
@@ -26,7 +26,7 @@
  */
 
 import type { CapabilityGrant } from '@factory/contracts';
-import type { EffectiveGrant } from '@factory/policy';
+import type { EffectiveGrant } from '@factory/domain';
 
 import type { BrokerGrant } from './types.js';
 

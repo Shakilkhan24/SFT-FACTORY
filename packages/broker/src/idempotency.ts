@@ -30,7 +30,7 @@
  * reading the invocation row must be able to see what the call was.
  */
 
-import { canonicalJsonOfUnknown, sha256 } from '@factory/core';
+import { canonicalJsonOfUnknown, sha256 } from '@factory/contracts';
 
 /**
  * The digest of an argument value.
@@ -43,7 +43,7 @@ export const argsDigest = (args: unknown): string => sha256(canonical(args));
 /**
  * The canonical JSON of an arbitrary value.
  *
- * `packages/core` exports `canonicalJsonOfUnknown`, which sorts object keys
+ * `packages/contracts/src/core` exports `canonicalJsonOfUnknown`, which sorts object keys
  * and drops `undefined`. It is used here so that the digest is stable
  * across argument ordering — the same arguments spelled two ways are the
  * same call.

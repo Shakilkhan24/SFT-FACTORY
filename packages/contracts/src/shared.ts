@@ -100,7 +100,7 @@ export type Autonomy = z.infer<typeof Autonomy>;
  * `system`, `policy` (pack 03 §2 `events.actor_kind` CHECK constraint). The
  * pack's SQL column list is the normative one for the database; the pack's
  * TypeScript block is normative for the contracts. This module follows the
- * **TypeScript** block, and `packages/db` maps `policy` → `integration`
+ * **TypeScript** block, and `packages/store/src/db` maps `policy` → `integration`
  * where the two meet. The discrepancy is recorded in `docs/evidence/G0.md`.
  */
 export const ActorKind = z.enum(['human', 'agent', 'system', 'integration']);

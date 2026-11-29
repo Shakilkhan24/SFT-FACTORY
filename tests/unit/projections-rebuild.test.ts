@@ -26,7 +26,7 @@ import {
   Projector,
   rebuild,
   rowsDigest,
-} from '@factory/projections';
+} from '@factory/store';
 
 /**
  * A log with a task's life, an approval and a model call in it.

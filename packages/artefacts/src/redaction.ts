@@ -24,11 +24,11 @@
  *    near `key|token|secret|password`);
  * 3. deny-listed env names.
  *
- * The **first and third** are `packages/credentials`' `RedactionRegistry`'s
+ * The **first and third** are `packages/broker/src/credentials`' `RedactionRegistry`'s
  * job — it is a *textual* pass over a string, and it knows the task's
  * minted secrets exactly.
  *
- * The **second** is `packages/eventlog`'s `redactorFor`'s job — it is a
+ * The **second** is `packages/store/src/eventlog`'s `redactorFor`'s job — it is a
  * *structural* pass over a JSON value: it replaces the values of sensitive
  * **key names** wholesale and reports the **paths** it touched.
  *
@@ -57,8 +57,8 @@
  * a second copy of the secret, stored beside the record it protects.
  */
 
-import type { RedactionRegistry } from '@factory/credentials';
-import { redactorFor, type RedactionPolicy } from '@factory/eventlog';
+import type { RedactionRegistry } from '@factory/broker';
+import { redactorFor, type RedactionPolicy } from '@factory/store';
 
 import type { AppliedRedaction, RedactionReceipt } from './types.js';
 
@@ -87,7 +87,7 @@ export const STRUCTURAL_RULE = 'structure.sensitive-key';
 /**
  * The policy the structural pass runs under when the caller gives none.
  *
- * `packages/eventlog`'s `defaultRedactionPolicy()` supplies the sensitive
+ * `packages/store/src/eventlog`'s `defaultRedactionPolicy()` supplies the sensitive
  * key names and the deny-listed env names; this is the same default with
  * the policy's own reference, so the receipt names the policy that ran.
  */
@@ -259,7 +259,7 @@ const collectPaths = (
  * Used when a caller has no registry — but the receipt is still written,
  * with an empty `applied` list, so a reader can tell "nothing was
  * redacted" from "redaction was never attempted". That distinction is
- * `packages/eventlog`'s `noopRedactor`'s point, and it applies here too.
+ * `packages/store/src/eventlog`'s `noopRedactor`'s point, and it applies here too.
  */
 export const emptyReceipt = (
   policyRef: string = DEFAULT_CAPTURE_POLICY_REF,

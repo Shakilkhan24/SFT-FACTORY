@@ -36,9 +36,9 @@ import {
   Projector,
   rebuild,
   rowsDigest,
-} from '@factory/projections';
+} from '@factory/store';
 
-import type { CursorStore, ProjectionStore } from '@factory/projections';
+import type { CursorStore, ProjectionStore } from '@factory/store';
 
 import { createEventLogHarness, postgresAvailable } from '../helpers/eventlog.ts';
 

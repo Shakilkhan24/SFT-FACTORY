@@ -41,7 +41,7 @@
  * entry — the answers would not be interchangeable.
  */
 
-import { sha256 } from '@factory/core';
+import { sha256 } from '@factory/contracts';
 
 import type { ModelRequest, SystemBlock } from '@factory/contracts';
 

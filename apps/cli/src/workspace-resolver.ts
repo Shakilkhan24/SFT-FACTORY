@@ -13,9 +13,9 @@
  * That is right for **TypeScript** and for **Vitest** — both understand a
  * `.ts` entry, and the source is what the compiler checks. But it means a
  * **built** artifact can never be run: `node apps/cli/dist/bin.js`
- * resolves `@factory/db` to `packages/db/src/index.ts`, whose own imports
+ * resolves `@factory/store` to `packages/store/src/db/index.ts`, whose own imports
  * are `./connection.js` — specifiers Node does **not** rewrite. The result
- * is `ERR_MODULE_NOT_FOUND` on `packages/db/src/connection.js`.
+ * is `ERR_MODULE_NOT_FOUND` on `packages/store/src/db/connection.js`.
  *
  * So the compiled tree is present and correct, and it is nevertheless
  * unreachable at runtime. That is a gap, not a design: pack `04` §"Command

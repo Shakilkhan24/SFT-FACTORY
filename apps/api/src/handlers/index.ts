@@ -35,7 +35,7 @@
  * accept a delivery.
  */
 
-import type { RegisteredRoute } from '../app.js';
+import type { RegisteredRoute } from '../route-types.js';
 import type { ApiDeps } from '../ports.js';
 import { handled, refused } from '../ports.js';
 import { ROUTES, type RouteSpec } from '../routes.js';

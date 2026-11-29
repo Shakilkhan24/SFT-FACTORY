@@ -33,7 +33,7 @@ import {
   REDACTION_PLACEHOLDER,
   RedactionRegistry,
   type CredentialLease,
-} from '../../packages/credentials/src/index.ts';
+} from '../../packages/broker/src/credentials/index.ts';
 import {
   aCredentialCapability,
   anInvocationContext,

@@ -73,7 +73,7 @@ import {
   chainHash,
   verifyChainLinks,
   type ChainLink,
-} from '@factory/eventlog';
+} from '@factory/store';
 
 import { harness as artefactHarness } from '../helpers/artefacts.ts';
 import { THE_POLICY, buildGateway } from '../helpers/gateway.ts';
@@ -324,7 +324,7 @@ describe('the H.hello workflow (Phase-0 exit)', () => {
     // The digest is the artefact's identity in the record, so it must be
     // the digest of the bytes that are actually in the store — not of
     // some other rendering of the same text.
-    const { toSha256Digest } = await import('@factory/core');
+    const { toSha256Digest } = await import('@factory/contracts');
     expect(artefact?.sha256).toBe(toSha256Digest(bytes as Uint8Array));
     expect(artefact?.bytes).toBe((bytes as Uint8Array).byteLength);
   });

@@ -61,13 +61,13 @@ import {
   canonicalJson,
   canonicalJsonOfUnknown,
   CanonicalJsonError,
-} from '../../packages/core/src/canonical-json.ts';
+} from '../../packages/contracts/src/core/canonical-json.ts';
 import {
   sha256,
   sha256Json,
   toSha256Digest,
-} from '../../packages/core/src/hash.ts';
-import { prefixedUlid, uuidv7 } from '../../packages/core/src/ids.ts';
+} from '../../packages/contracts/src/core/hash.ts';
+import { prefixedUlid, uuidv7 } from '../../packages/contracts/src/core/ids.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, '../..');

@@ -39,7 +39,7 @@ import {
   ReplayingEventSource,
   rebuild,
   rowsDigest,
-} from '@factory/projections';
+} from '@factory/store';
 
 /**
  * A log with enough in it to exercise every projection.

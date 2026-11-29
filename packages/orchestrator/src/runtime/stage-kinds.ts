@@ -162,7 +162,7 @@ export const harnessAllowedFor = (kind: StageKind): boolean =>
  *
  * A discriminated union rather than a boolean, so a caller cannot forget to
  * report the refusal. This is the repo's convention (`tools/guards/*.ts`,
- * `packages/isolation/src/t1/paths.ts`): an expected refusal is a **return**,
+ * `packages/sandbox/src/t1/paths.ts`): an expected refusal is a **return**,
  * never a throw.
  */
 export type ExecutorResolution =

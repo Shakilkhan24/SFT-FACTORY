@@ -44,10 +44,10 @@ import {
   rowsDigest,
   thresholdFor,
   type ProjectionName,
-} from '@factory/projections';
-import { PostgresEventLog } from '@factory/eventlog';
+} from '@factory/store';
+import { PostgresEventLog } from '@factory/store';
 
-import { createDatabase, destroyDatabase } from '@factory/db';
+import { createDatabase, destroyDatabase } from '@factory/store';
 
 /**
  * The options for the `projections` command group.

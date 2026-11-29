@@ -55,16 +55,16 @@
  *
  * The `--import` flag installs the workspace resolution hook, which maps
  * `@factory/<name>` onto the **compiled** `packages/<name>/dist/index.js`.
- * Without it Node resolves `@factory/db` to the package's TypeScript
+ * Without it Node resolves `@factory/store` to the package's TypeScript
  * source, whose own `.js` specifiers it does not rewrite — and the run
- * dies with `ERR_MODULE_NOT_FOUND` on `packages/db/src/connection.js`. See
+ * dies with `ERR_MODULE_NOT_FOUND` on `packages/store/src/db/connection.js`. See
  * `tools/compiled-resolver.mjs` for why the packages point at source.
  *
  * The database must already be migrated (`factory db migrate`).
  */
 
-import { createDatabase, destroyDatabase, sql } from '@factory/db';
-import { PostgresEventLog } from '@factory/eventlog';
+import { createDatabase, destroyDatabase, sql } from '@factory/store';
+import { PostgresEventLog } from '@factory/store';
 import {
   InMemoryObjectStore,
   InMemoryRunRecordStore,

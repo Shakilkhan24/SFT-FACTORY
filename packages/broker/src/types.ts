@@ -156,7 +156,7 @@ export interface InvocationRequest {
  * * The **definition's** `CapabilityGrant` document — what the workflow
  *   declares (pack 03 §4.5).
  * * The **policy engine's** `EffectiveGrant` — what the policy engine
- *   evaluates against (`@factory/policy`).
+ *   evaluates against (`@factory/domain`).
  *
  * The broker needs both: the definition's grant says *which capabilities*
  * and *which scopes*; the policy's grant says *what is allowed and what is

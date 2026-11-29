@@ -20,7 +20,7 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { readTar } from '../../packages/isolation/src/index.ts';
+import { readTar } from '../../packages/sandbox/src/index.ts';
 
 /**
  * Is git on the PATH?
@@ -152,7 +152,7 @@ describe('the tar reader, against a real git archive', () => {
 describe('the tar builder’s hard link', () => {
   it('produces a member the reader reports as a hard link', async () => {
     const { buildTar } = await import(
-      '../../packages/isolation/src/t1/fakes/tar-builder.ts'
+      '../../packages/sandbox/src/t1/fakes/tar-builder.ts'
     );
     const archive = buildTar([
       { name: 'hard', type: '1', target: '/etc/passwd' },

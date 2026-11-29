@@ -32,7 +32,7 @@ import {
   noopRedactor,
   redactorFor,
   versionKey,
-} from '../../packages/eventlog/src/index.ts';
+} from '../../packages/store/src/eventlog/index.ts';
 import type { NewEvent } from '../../packages/contracts/src/index.ts';
 import {
   postgresAvailable,
@@ -326,7 +326,7 @@ describe('T-1.03 · the event log', () => {
       anEvent({ aggregate: { kind: 'system', id: 'covered', version: 0 } }),
     ]);
 
-    const { chainHash } = await import('../../packages/eventlog/src/index.ts');
+    const { chainHash } = await import('../../packages/store/src/eventlog/index.ts');
     const withoutHash: Record<string, unknown> = { ...(envelope as unknown as Record<string, unknown>) };
     delete withoutHash['hash'];
     const original = chainHash(withoutHash, null);

@@ -25,7 +25,7 @@ import type {
   ResolvedCredential,
   ToolCapability,
 } from '../../packages/contracts/src/index.ts';
-import { evaluate } from '../../packages/policy/src/index.ts';
+import { evaluate } from '../../packages/domain/src/policy/index.ts';
 import {
   InMemoryCapabilityRegistry,
   InMemoryInvocationStore,

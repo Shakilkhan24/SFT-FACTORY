@@ -55,8 +55,8 @@ import {
   WorkflowEnvironment,
   type DefinitionKind,
 } from '@factory/contracts';
-import { canonicalJsonOfUnknown, sha256 } from '@factory/core';
-import { loadPolicyBundle, type LoadedPolicyBundle } from '@factory/policy';
+import { canonicalJsonOfUnknown, sha256 } from '@factory/contracts';
+import { loadPolicyBundle, type LoadedPolicyBundle } from '@factory/domain';
 
 /**
  * The schema for each definition kind.

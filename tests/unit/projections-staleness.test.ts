@@ -24,7 +24,7 @@ import {
   isWedged,
   measureStaleness,
   thresholdFor,
-} from '@factory/projections';
+} from '@factory/store';
 
 describe('projections · staleness', () => {
   it('carries the pack’s thresholds', () => {

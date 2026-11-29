@@ -65,7 +65,7 @@
  *   `deny-factory-write` rule (`when: { capability: factory.write }`) and
  *   its sibling `deny-secret-read-agent`
  *   (`when: { capability: secret.read, actorKind: agent }`). These are
- *   matched by `packages/policy`'s deny-rule matcher and produce a `DENY`
+ *   matched by `packages/domain/src/policy`'s deny-rule matcher and produce a `DENY`
  *   **before** the grant check, so no grant can reach them.
  * * **the API half** — the route's scope requirement. An agent's token
  *   carries no `intervene` and no `amend-factory` scope, so
@@ -105,8 +105,8 @@ import {
   type PolicyInput,
 } from '@factory/contracts';
 import { readPolicyBundle } from '@factory/definition';
-import { evaluate } from '@factory/policy';
-import { StateMachine, type GuardFacts } from '@factory/state';
+import { evaluate } from '@factory/domain';
+import { StateMachine, type GuardFacts } from '@factory/domain';
 
 import {
   buildHarness,
@@ -793,7 +793,7 @@ describe('INV-2 — no agent can widen its scope, autonomy or credentials', () =
     it('INV-2 pins the known gap — the guard’s autonomy input is the caller’s fact, not the task’s level', async () => {
       // A **tripwire**, not an endorsement.
       //
-      // `packages/state/src/transition.ts` resolves the guard's autonomy
+      // `packages/domain/src/state/transition.ts` resolves the guard's autonomy
       // input as `request.facts?.autonomyLevel ?? context.autonomyLevel`
       // — the **caller's** value wins over the task's stored level. So a
       // caller that asserts L3 in the facts gets the guard's L3 route even

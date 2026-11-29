@@ -35,7 +35,7 @@ import {
   buildTar,
   type TaskState,
   type Workspace,
-} from '../../packages/isolation/src/index.ts';
+} from '../../packages/sandbox/src/index.ts';
 
 const SHA = 'a'.repeat(40);
 

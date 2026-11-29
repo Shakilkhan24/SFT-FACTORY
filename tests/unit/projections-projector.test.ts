@@ -23,7 +23,7 @@ import {
   Projector,
   ReplayingEventSource,
   rowsDigest,
-} from '@factory/projections';
+} from '@factory/store';
 
 /**
  * A log with a task's life in it.

@@ -29,7 +29,7 @@ import {
   CredentialBroker,
   InMemoryCredentialLeaseStore,
   RedactionRegistry,
-} from '../../packages/credentials/src/index.ts';
+} from '../../packages/broker/src/credentials/index.ts';
 import {
   InMemoryCapabilityRegistry,
   InMemoryInvocationStore,

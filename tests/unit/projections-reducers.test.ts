@@ -30,9 +30,9 @@ import {
   taskIdOf,
   totalsOf,
   urgencyOf,
-} from '@factory/projections';
+} from '@factory/store';
 
-import { InMemoryEventSource, envelopeOf } from '@factory/projections';
+import { InMemoryEventSource, envelopeOf } from '@factory/store';
 
 /**
  * Build an event envelope the reducers can read.
@@ -84,7 +84,7 @@ describe('projections · task_current', () => {
 
   it('takes the state from a transition payload, not from an event type', () => {
     // The vocabulary has no `task.stateChanged`, so the transition is
-    // identified by its payload shape — exactly as packages/state does it.
+    // identified by its payload shape — exactly as packages/domain/src/state does it.
     const row = reduceTaskCurrent(
       undefined,
       event({

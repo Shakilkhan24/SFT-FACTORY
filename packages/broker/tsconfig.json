@@ -12,16 +12,10 @@
       "path": "../contracts"
     },
     {
-      "path": "../core"
+      "path": "../domain"
     },
     {
-      "path": "../db"
-    },
-    {
-      "path": "../eventlog"
-    },
-    {
-      "path": "../policy"
+      "path": "../store"
     }
   ]
 }

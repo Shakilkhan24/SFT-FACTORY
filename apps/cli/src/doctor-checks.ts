@@ -28,7 +28,7 @@ import {
   checkEventLogHealth,
   PostgresEventLog,
   type EventLogHealth,
-} from '@factory/eventlog';
+} from '@factory/store';
 import {
   createDatabase,
   destroyDatabase,
@@ -36,7 +36,7 @@ import {
   status,
   type FactoryDatabase,
   type Kysely,
-} from '@factory/db';
+} from '@factory/store';
 
 import type { CheckOutcome, DoctorCheck } from './doctor.js';
 

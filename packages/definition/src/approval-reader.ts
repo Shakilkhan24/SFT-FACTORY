@@ -27,7 +27,7 @@
 import type { Approval } from '@factory/contracts';
 import { sql, type Kysely } from 'kysely';
 
-import type { ApprovalsTable, FactoryDatabase } from '@factory/db';
+import type { ApprovalsTable, FactoryDatabase } from '@factory/store';
 
 /**
  * The port the applier reads an approval through.

@@ -52,8 +52,8 @@ import {
   migrate,
   type FactoryDatabase,
   type Kysely,
-} from '../../../packages/db/src/index.ts';
-import { PostgresEventLog } from '../../../packages/eventlog/src/index.ts';
+} from '../../../packages/store/src/db/index.ts';
+import { PostgresEventLog } from '../../../packages/store/src/eventlog/index.ts';
 
 import { postgresAvailable, insertTask, migrationsDir } from '../../helpers/eventlog.ts';
 import { createPostgres, type Postgres } from '../../helpers/postgres.ts';

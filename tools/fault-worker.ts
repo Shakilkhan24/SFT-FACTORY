@@ -57,7 +57,7 @@
  * type-stripping (it does not rewrite `./dep.js` to `./dep.ts`).
  *
  * And the workspace packages declare `"exports": { ".": "./src/index.ts" }`,
- * so a bare `@factory/db` resolves to the **source** — which then fails on
+ * so a bare `@factory/store` resolves to the **source** — which then fails on
  * its own `.js` specifiers. `tools/compiled-resolver.mjs` is the hook that
  * maps `@factory/<name>` to `packages/<name>/dist/index.js`, and the
  * worker is launched through it:
@@ -71,7 +71,7 @@
  * the CI chain runs it before the suites).
  */
 
-import { createDatabase, type FactoryDatabase, type Kysely, sql } from '@factory/db';
+import { createDatabase, type FactoryDatabase, type Kysely, sql } from '@factory/store';
 import { PostgresRunRecordStore } from '@factory/artefacts';
 
 /**

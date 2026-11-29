@@ -52,7 +52,7 @@
  * is the rule, and the ordering is what enforces it.
  */
 
-import { factoryError, type FactoryError } from '@factory/core';
+import { factoryError, type FactoryError } from '@factory/contracts';
 
 import type { BudgetScope } from './types.js';
 

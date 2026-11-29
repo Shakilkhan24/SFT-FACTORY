@@ -41,7 +41,7 @@ import {
   matchesGlob,
   type EffectiveGrant,
   type PolicyEvaluationContext,
-} from '../../packages/policy/src/index.ts';
+} from '../../packages/domain/src/policy/index.ts';
 
 const repoRoot = resolve(import.meta.dirname, '..', '..');
 
@@ -645,9 +645,9 @@ describe('T-1.05 · the engine is deterministic', () => {
 /* -------------------------------------------------------------------------- */
 
 describe('T-1.05 · the package is pure', () => {
-  it('A1.39 no module in packages/policy imports an I/O module', async () => {
+  it('A1.39 no module in packages/domain/src/policy imports an I/O module', async () => {
     const { readdir } = await import('node:fs/promises');
-    const dir = resolve(repoRoot, 'packages', 'policy', 'src');
+    const dir = resolve(repoRoot, 'packages', 'domain', 'src', 'policy');
     const files = (await readdir(dir)).filter((name) => name.endsWith('.ts'));
 
     expect(files.length).toBeGreaterThan(0);
@@ -951,7 +951,7 @@ describe('T-1.05 · the protected-path matcher', () => {
       '.factory/policy-bundle.yaml',
       'tests/acceptance/health/health.test.ts',
       'db/migrations/0001_core.sql',
-      'packages/db/migrations/0001_core.sql',
+      'packages/store/src/db/migrations/0001_core.sql',
       'Dockerfile',
       'Dockerfile.dev',
       'docker-compose.yml',
@@ -968,7 +968,7 @@ describe('T-1.05 · the protected-path matcher', () => {
 
     const shouldNotMatch = [
       'src/index.ts',
-      'packages/core/src/hash.ts',
+      'packages/contracts/src/core/hash.ts',
       'docs/readme.md',
       'tests/unit/policy-engine.test.ts',
       'src/Dockerfile.ts',

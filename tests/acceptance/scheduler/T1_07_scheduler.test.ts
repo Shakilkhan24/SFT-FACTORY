@@ -32,7 +32,7 @@ import {
   createDatabase,
   type FactoryDatabase,
   type Kysely,
-} from '../../../packages/db/src/index.ts';
+} from '../../../packages/store/src/db/index.ts';
 import { postgresAvailable } from '../../helpers/eventlog.ts';
 import { createPostgres, isError, type Postgres } from '../../helpers/postgres.ts';
 import {

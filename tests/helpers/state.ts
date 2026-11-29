@@ -16,7 +16,7 @@ import type { EventEnvelope, NewEvent, TaskState } from '../../packages/contract
 import type {
   LockedTaskContext,
   StateMachineStore,
-} from '../../packages/state/src/index.ts';
+} from '../../packages/domain/src/state/index.ts';
 
 /**
  * A task in the in-memory store.

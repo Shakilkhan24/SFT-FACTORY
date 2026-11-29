@@ -23,7 +23,7 @@
 
 import type { Kysely, Transaction } from 'kysely';
 
-import type { FactoryDatabase } from '@factory/db';
+import type { FactoryDatabase } from '@factory/store';
 
 import {
   definitionBundleSha256,

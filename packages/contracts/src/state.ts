@@ -172,7 +172,7 @@ export const NODE_TRANSITIONS: readonly (readonly [NodeState, NodeState])[] = [
  * The named guards (pack 03 §6, third element of each row).
  *
  * The guard *names* are normative; their implementations live in
- * `packages/state` (T-1.04).
+ * `packages/domain/src/state` (T-1.04).
  */
 export const TASK_GUARDS = [
   'specHasCheckableCriterionAndOracleRef',

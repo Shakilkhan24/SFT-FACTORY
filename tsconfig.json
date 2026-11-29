@@ -2,43 +2,31 @@
   "files": [],
   "references": [
     {
-      "path": "packages/contracts"
-    },
-    {
-      "path": "packages/core"
-    },
-    {
-      "path": "packages/policy"
-    },
-    {
-      "path": "packages/state"
-    },
-    {
-      "path": "packages/eventlog"
-    },
-    {
-      "path": "packages/db"
-    },
-    {
-      "path": "packages/definition"
+      "path": "packages/artefacts"
     },
     {
       "path": "packages/broker"
     },
     {
-      "path": "packages/credentials"
+      "path": "packages/contracts"
+    },
+    {
+      "path": "packages/definition"
+    },
+    {
+      "path": "packages/domain"
     },
     {
       "path": "packages/gateway"
     },
     {
-      "path": "packages/artefacts"
-    },
-    {
-      "path": "packages/isolation"
-    },
-    {
       "path": "packages/orchestrator"
+    },
+    {
+      "path": "packages/sandbox"
+    },
+    {
+      "path": "packages/store"
     },
     {
       "path": "apps/api"

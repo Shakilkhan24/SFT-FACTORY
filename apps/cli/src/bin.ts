@@ -34,7 +34,7 @@
  * A hook must be installed **before** the specifiers it redirects are
  * resolved, and ES module *static* imports are resolved before the
  * importing module's body runs. So a static `import { main } from
- * './index.js'` would resolve `@factory/db` too early — the hook would be
+ * './index.js'` would resolve `@factory/store` too early — the hook would be
  * installed after the damage. The dynamic `await import('./index.js')`
  * below is therefore **load-bearing**, not a style choice.
  *

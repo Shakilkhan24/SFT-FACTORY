@@ -54,7 +54,7 @@ import {
   type ModelRequest,
   type ModelResponse,
 } from '@factory/contracts';
-import { toSha256Digest } from '@factory/core';
+import { toSha256Digest } from '@factory/contracts';
 
 import type {
   CancellationToken,

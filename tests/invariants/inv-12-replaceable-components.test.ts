@@ -84,10 +84,10 @@ import {
   PostgresCursorStore,
   PostgresEventSource,
   PostgresProjectionStore,
-} from '../../packages/projections/src/index.ts';
+} from '../../packages/store/src/projections/index.ts';
 import {
   InMemoryEventSource,
-} from '../../packages/projections/src/fakes/index.ts';
+} from '../../packages/store/src/projections/fakes/index.ts';
 import {
   InMemoryInvocationStore,
   PostgresInvocationStore,
@@ -99,22 +99,22 @@ import {
 import {
   InMemoryCredentialLeaseStore,
   PostgresCredentialLeaseStore,
-} from '../../packages/credentials/src/index.ts';
+} from '../../packages/broker/src/credentials/index.ts';
 import {
   InMemoryObjectStore,
   InMemoryRunRecordStore,
   PostgresRunRecordStore,
   S3ObjectStore,
 } from '../../packages/artefacts/src/index.ts';
-import { PostgresEventLog } from '../../packages/eventlog/src/index.ts';
+import { PostgresEventLog } from '../../packages/store/src/eventlog/index.ts';
 import {
   createDatabase,
   destroyDatabase,
   migrate,
   type FactoryDatabase,
   type Kysely,
-} from '../../packages/db/src/index.ts';
-import type { CredentialLease } from '../../packages/credentials/src/index.ts';
+} from '../../packages/store/src/db/index.ts';
+import type { CredentialLease } from '../../packages/broker/src/credentials/index.ts';
 import type { InvocationRecord } from '../../packages/broker/src/index.ts';
 import type { ModelCallRecord } from '../../packages/gateway/src/index.ts';
 import type { RunIndexEntry } from '../../packages/artefacts/src/index.ts';
@@ -1434,7 +1434,7 @@ describe('INV-12 · the gaps — the named ports without a pair', () => {
     }[] = [
       {
         port: 'IsolationProvider',
-        package: 'packages/isolation',
+        package: 'packages/sandbox',
         markers: ['implements IsolationProvider', 'class IsolationProvider'],
       },
       {

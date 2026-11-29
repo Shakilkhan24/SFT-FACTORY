@@ -19,7 +19,7 @@ import {
   orphanedMigrations,
   status,
   type FactoryDatabase,
-} from '@factory/db';
+} from '@factory/store';
 import type { Kysely } from 'kysely';
 
 import { resolveMigrationDirectory } from './paths.js';

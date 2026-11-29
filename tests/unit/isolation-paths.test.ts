@@ -14,7 +14,7 @@ import {
   isSha,
   resolveInside,
   resolveLinkTarget,
-} from '../../packages/isolation/src/index.ts';
+} from '../../packages/sandbox/src/index.ts';
 
 const ROOT = '/snapshots';
 

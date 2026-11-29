@@ -6,7 +6,7 @@
  * by a file that happens to construct its own, subtly different, broker.
  */
 
-import { fixedClock, type Clock } from '@factory/core';
+import { fixedClock, type Clock } from '@factory/contracts';
 
 import {
   CredentialBroker,
@@ -14,7 +14,7 @@ import {
   InMemoryCredentialLeaseStore,
   RedactionRegistry,
   type CredentialBrokerOptions,
-} from '../../packages/credentials/src/index.ts';
+} from '../../packages/broker/src/credentials/index.ts';
 
 /**
  * A clock frozen at a known instant.

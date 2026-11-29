@@ -5,7 +5,7 @@
  *
  * The orchestrator owns the *stage*, not the world. It does not run the
  * tests (`packages/verify`), it does not sandbox the code
- * (`packages/isolation`), it does not call the model (`packages/gateway`),
+ * (`packages/sandbox`), it does not call the model (`packages/gateway`),
  * and it does not wait for a human (T-1.14's access point).
  *
  * If it held those implementations directly, then v1 could not be built:
@@ -14,7 +14,7 @@
  * the production implementations arrive in the tickets that own them.
  *
  * This is the same split `packages/broker` uses (a `Transport` port, with a
- * CLI adapter and a fake) and `packages/state` uses (a `StateMachineStore`
+ * CLI adapter and a fake) and `packages/domain/src/state` uses (a `StateMachineStore`
  * port, with a Postgres implementation and an in-memory double).
  *
  * ## The `StageInput`
@@ -353,7 +353,7 @@ export interface LeaseStore {
 /**
  * The environment registry — what to reclaim when a run ends.
  *
- * The T1 implementation is `packages/isolation`'s reclaimer; v1 talks to it
+ * The T1 implementation is `packages/sandbox`'s reclaimer; v1 talks to it
  * through this port so the orchestrator does not depend on the isolation
  * package's internals.
  */
@@ -379,7 +379,7 @@ export interface CredentialReclaimer {
 /**
  * The state sink — where the orchestrator's transitions go.
  *
- * The orchestrator does not implement the state machine; `@factory/state`
+ * The orchestrator does not implement the state machine; `@factory/domain`
  * owns it. This port is the seam, so the runner can be tested without a
  * database and the real machine can be dropped in.
  */

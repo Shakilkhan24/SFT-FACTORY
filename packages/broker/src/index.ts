@@ -154,3 +154,6 @@ export {
   PostgresInvocationStore,
   type PostgresInvocationStoreOptions,
 } from './postgres/invocation-store.js';
+
+// The credential broker and secret store the ToolBroker mints from.
+export * from './credentials/index.js';

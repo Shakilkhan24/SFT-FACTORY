@@ -44,7 +44,7 @@
  * mechanism does not know about budgets or failover.
  */
 
-import { factoryError, type FactoryError, type Result } from '@factory/core';
+import { factoryError, type FactoryError, type Result } from '@factory/contracts';
 
 import type {
   ModelRequest,

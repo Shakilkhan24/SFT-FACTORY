@@ -99,10 +99,8 @@ environment:
   XDG_CONFIG_HOME               where the CLI keeps its credentials
 `;
 
-export interface CliResult {
-  readonly lines: readonly string[];
-  readonly exitCode: number;
-}
+export type { CliResult } from './result.js';
+import type { CliResult } from './result.js';
 
 /**
  * The connection string the CLI uses for owner-role work.
@@ -180,8 +178,8 @@ const buildChainVerifier = async (
   if (connectionString === undefined) {
     return undefined;
   }
-  const { PostgresEventLog } = await import('@factory/eventlog');
-  const { createDatabase, destroyDatabase } = await import('@factory/db');
+  const { PostgresEventLog } = await import('@factory/store');
+  const { createDatabase, destroyDatabase } = await import('@factory/store');
   const db = createDatabase({
     connectionString,
     role: 'factory_projector',

@@ -32,7 +32,7 @@
  * credential, and an artefact can be a diff that has not been approved.
  */
 
-import type { RouteHandler } from '../app.js';
+import type { RouteHandler } from '../route-types.js';
 import type { ApiDeps } from '../ports.js';
 import { handled, refused } from '../ports.js';
 import { notFound } from './shared.js';

@@ -70,9 +70,9 @@ const cruise = async (root: string): Promise<CruiseResult> => {
 };
 
 interface WorkspaceMember {
-  /** The package directory relative to the workspace root, e.g. `packages/core`. */
+  /** The package directory relative to the workspace root, e.g. `packages/contracts/src/core`. */
   readonly dir: string;
-  /** The published package name, e.g. `@factory/core`. */
+  /** The published package name, e.g. `@factory/contracts`. */
   readonly name: string;
   /** The contents of `src/index.ts`. */
   readonly source: string;
@@ -172,8 +172,8 @@ describe('T-0.02 — dependency rules bite', () => {
     await withScratch(
       [
         {
-          dir: 'packages/core',
-          name: '@factory/core',
+          dir: 'packages/domain',
+          name: '@factory/domain',
           source: [
             "import { readFileSync } from 'node:fs';",
             '',
@@ -195,8 +195,8 @@ describe('T-0.02 — dependency rules bite', () => {
     await withScratch(
       [
         {
-          dir: 'packages/core',
-          name: '@factory/core',
+          dir: 'packages/domain',
+          name: '@factory/domain',
           source: ['export const read = (p: string): string => p;', ''].join('\n'),
         },
       ],
@@ -213,18 +213,18 @@ describe('T-0.02 — dependency rules bite', () => {
     await withScratch(
       [
         {
-          dir: 'packages/core',
-          name: '@factory/core',
+          dir: 'packages/domain',
+          name: '@factory/domain',
           source: [
-            "import { repo } from '@factory/db';",
+            "import { repo } from '@factory/store';",
             '',
             'export const r = repo;',
             '',
           ].join('\n'),
         },
         {
-          dir: 'packages/db',
-          name: '@factory/db',
+          dir: 'packages/store',
+          name: '@factory/store',
           source: ['export const repo = (): string => "repo";', ''].join('\n'),
         },
       ],
@@ -241,8 +241,8 @@ describe('T-0.02 — dependency rules bite', () => {
     await withScratch(
       [
         {
-          dir: 'packages/core',
-          name: '@factory/core',
+          dir: 'packages/domain',
+          name: '@factory/domain',
           source: [
             "import { appName } from '@factory/api';",
             '',

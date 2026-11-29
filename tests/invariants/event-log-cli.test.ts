@@ -12,7 +12,7 @@
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { PostgresEventLog } from '../../packages/eventlog/src/index.ts';
+import { PostgresEventLog } from '../../packages/store/src/eventlog/index.ts';
 import { run } from '../../apps/cli/src/index.ts';
 import {
   postgresAvailable,

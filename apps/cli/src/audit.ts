@@ -25,7 +25,7 @@
  * and runs in CI.
  *
  * But the *detection* logic is **pure**: `verifyChainLinks` in
- * `@factory/eventlog` takes the links and compares. `PostgresEventLog
+ * `@factory/store` takes the links and compares. `PostgresEventLog
  * .verifyChain` is a thin adapter — it SELECTs the rows and calls it. So
  * the in-memory verifier exercises the same function the Postgres one
  * does, and the tamper logic is proven without a database.
@@ -42,7 +42,7 @@ import {
   verifyChainLinks,
   type ChainLink,
   type ChainVerificationResult,
-} from '@factory/eventlog';
+} from '@factory/store';
 
 /**
  * The outcome of verifying one chain.

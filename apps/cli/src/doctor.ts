@@ -46,7 +46,7 @@
  * wiring lives in `index.ts`.
  */
 
-import type { CliResult } from './index.js';
+import type { CliResult } from './result.js';
 
 /**
  * The outcome of one check.

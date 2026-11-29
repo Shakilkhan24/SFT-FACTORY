@@ -30,7 +30,7 @@
  * real one (`postgres-job-queue.ts`); `InMemoryJobQueue` is a double that
  * makes the rules provable without a database.
  *
- * This split is the same one `packages/state` makes with its
+ * This split is the same one `packages/domain/src/state` makes with its
  * `StateMachineStore`, and for the same reason: pack 02 §3 keeps `state`
  * **pure** (no `pg`, no clock, no network) so the guards can be property-tested
  * everywhere. The scheduler is not itself pure — it needs a clock — but the

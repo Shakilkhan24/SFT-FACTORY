@@ -49,7 +49,7 @@ export interface ScopeInput {
 /**
  * Strip the markdown code fence from a declared path.
  *
- * The pack's own examples write the globs in backticks — `` `packages/core/**` `` — and
+ * The pack's own examples write the globs in backticks — `` `packages/contracts/src/core/**` `` — and
  * so does the PR template. A backtick is markdown, not part of the path: leaving it in
  * makes the glob match nothing, which silently turns the guard into "everything is out of
  * scope". The backticks are therefore removed, and a path that is *only* backticks is

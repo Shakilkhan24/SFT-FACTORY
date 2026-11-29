@@ -79,7 +79,7 @@
  * So this test supplies that writer itself, and says so plainly, rather
  * than pretending the product has it. What the test does **not** do is
  * assert against its own writer: the digests it compares come from
- * **product** code (`@factory/core`'s `sha256` over
+ * **product** code (`@factory/contracts`'s `sha256` over
  * `canonicalJsonOfUnknown`), the envelope's shape comes from the
  * **product**'s `ContextEnvelope` schema in `@factory/contracts`, the
  * record comes from the **product**'s `RunArtifactStore`, and the row
@@ -99,7 +99,7 @@
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { canonicalJsonOfUnknown, sha256 } from '../../packages/core/src/index.ts';
+import { canonicalJsonOfUnknown, sha256 } from '../../packages/contracts/src/core/index.ts';
 import { ContextEnvelope } from '../../packages/contracts/src/index.ts';
 import {
   InMemoryObjectStore,
@@ -110,7 +110,7 @@ import {
   type ObjectStore,
   type RunIndexEntry,
 } from '../../packages/artefacts/src/index.ts';
-import { sql } from '../../packages/db/src/index.ts';
+import { sql } from '../../packages/store/src/db/index.ts';
 import {
   postgresAvailable,
   createEventLogHarness,

@@ -23,7 +23,7 @@
  */
 
 import type { NewEvent } from '@factory/contracts';
-import { fixedClock, sequentialIds, type Clock } from '@factory/core';
+import { fixedClock, sequentialIds, type Clock } from '@factory/contracts';
 
 import type { Refusal } from './problem.js';
 import type {

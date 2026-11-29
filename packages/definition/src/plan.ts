@@ -30,7 +30,7 @@
  * the one that was planned.
  */
 
-import { canonicalJsonOfUnknown, sha256 } from '@factory/core';
+import { canonicalJsonOfUnknown, sha256 } from '@factory/contracts';
 
 import type { DefinitionBundle } from './documents.js';
 

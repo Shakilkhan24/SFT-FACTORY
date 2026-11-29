@@ -12,10 +12,8 @@
     "typecheck": "tsc --build"
   },
   "dependencies": {
+    "@factory/broker": "workspace:*",
     "@factory/contracts": "workspace:*",
-    "@factory/core": "workspace:*",
-    "@factory/credentials": "workspace:*",
-    "@factory/db": "workspace:*",
-    "@factory/eventlog": "workspace:*"
+    "@factory/store": "workspace:*"
   }
 }

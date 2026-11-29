@@ -9,40 +9,16 @@
   ],
   "references": [
     {
-      "path": "../contracts"
-    },
-    {
-      "path": "../core"
-    },
-    {
-      "path": "../policy"
-    },
-    {
-      "path": "../state"
-    },
-    {
-      "path": "../broker"
-    },
-    {
-      "path": "../credentials"
-    },
-    {
-      "path": "../gateway"
-    },
-    {
       "path": "../artefacts"
     },
     {
-      "path": "../isolation"
+      "path": "../contracts"
     },
     {
-      "path": "../db"
+      "path": "../domain"
     },
     {
-      "path": "../eventlog"
-    },
-    {
-      "path": "../definition"
+      "path": "../store"
     }
   ]
 }

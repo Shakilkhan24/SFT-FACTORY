@@ -15,14 +15,14 @@
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { PostgresEventLog } from '../../packages/eventlog/src/index.ts';
+import { PostgresEventLog } from '../../packages/store/src/eventlog/index.ts';
 import { PostgresStateMachineStore } from '../../packages/orchestrator/src/index.ts';
 import {
   StateMachine,
   replayTaskFrom,
   type GuardFacts,
   type TaskState,
-} from '../../packages/state/src/index.ts';
+} from '../../packages/domain/src/state/index.ts';
 import {
   postgresAvailable,
   createEventLogHarness,

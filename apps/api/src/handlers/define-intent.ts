@@ -28,7 +28,7 @@
  * became, not the intent itself.
  */
 
-import type { RouteHandler } from '../app.js';
+import type { RouteHandler } from '../route-types.js';
 import type { ApiDeps } from '../ports.js';
 import type { handled } from '../ports.js';
 import { refused } from '../ports.js';
