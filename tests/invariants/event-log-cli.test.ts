@@ -15,13 +15,13 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { PostgresEventLog } from '../../packages/eventlog/src/index.ts';
 import { run } from '../../apps/cli/src/index.ts';
 import {
-  containerRunning,
+  postgresAvailable,
   createEventLogHarness,
   insertTask,
   type EventLogHarness,
 } from '../helpers/eventlog.ts';
 
-const running = await containerRunning();
+const running = await postgresAvailable();
 
 describe('T-1.03 · the `factory events` commands', () => {
   let harness: EventLogHarness;

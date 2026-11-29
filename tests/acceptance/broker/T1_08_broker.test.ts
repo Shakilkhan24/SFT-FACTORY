@@ -48,7 +48,7 @@ import {
   type InvocationRequest,
 } from '../../../packages/broker/src/index.ts';
 import { evaluate } from '../../../packages/policy/src/index.ts';
-import { containerRunning, migrationsDir } from '../../helpers/eventlog.ts';
+import { postgresAvailable, migrationsDir } from '../../helpers/eventlog.ts';
 import { createPostgres, type Postgres } from '../../helpers/postgres.ts';
 import {
   CountingIdSource,
@@ -69,7 +69,7 @@ import {
  * suite runs in CI, where the daemon exists, and that is where the Postgres
  * path is proved.
  */
-const running = await containerRunning();
+const running = await postgresAvailable();
 
 /**
  * The counter that names the invocation ids.

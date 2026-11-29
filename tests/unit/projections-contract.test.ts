@@ -40,7 +40,7 @@ import {
 
 import type { CursorStore, ProjectionStore } from '@factory/projections';
 
-import { createEventLogHarness, containerRunning } from '../helpers/eventlog.ts';
+import { createEventLogHarness, postgresAvailable } from '../helpers/eventlog.ts';
 
 /**
  * The log the contract suite projects.
@@ -247,7 +247,7 @@ const storeContract = (
  * store. The suite runs in CI, where the daemon exists, and that is where
  * the Postgres path is proved.
  */
-const running = await containerRunning();
+const running = await postgresAvailable();
 
 // The in-memory half always runs.
 storeContract(

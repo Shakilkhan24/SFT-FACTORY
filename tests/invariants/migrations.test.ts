@@ -33,6 +33,9 @@ import {
 // (`run(['db'], {})`); the load was the cost.
 import { run } from '../../apps/cli/src/index.ts';
 import { createPostgres, type Postgres } from '../helpers/postgres.ts';
+import { postgresAvailable } from '../helpers/integration.ts';
+
+const available = await postgresAvailable();
 
 const repoRoot = resolve(import.meta.dirname, '..', '..');
 const migrationsDir = join(repoRoot, 'migrations');
@@ -52,7 +55,7 @@ const migrationFiles = (): string[] =>
     .filter((name) => name.endsWith('.sql'))
     .sort();
 
-describe('T-1.02 · the migration runner', () => {
+describe.skipIf(!available)('T-1.02 · the migration runner', () => {
   let pg: Postgres;
   let db: Kysely<FactoryDatabase>;
 
@@ -183,7 +186,7 @@ describe('T-1.02 · the migration runner', () => {
   }, 180_000);
 });
 
-describe('T-1.02 · the CLI', () => {
+describe.skipIf(!available)('T-1.02 · the CLI', () => {
   it('A1.13 `factory db` with no subcommand explains itself', async () => {
     const result = await run(['db'], {});
     expect(result.exitCode).toBe(2);

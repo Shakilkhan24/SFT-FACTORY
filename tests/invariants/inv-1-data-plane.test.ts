@@ -132,6 +132,8 @@ import { promisify } from 'node:util';
 import ts from 'typescript';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { dockerSuitesReady } from '../helpers/integration.ts';
+
 const execFileAsync = promisify(execFile);
 
 const repoRoot = resolve(import.meta.dirname, '..', '..');
@@ -425,27 +427,9 @@ const findDatabaseHandles = (
  * `postgres:16-alpine`), so no pull is needed — the network half runs
  * offline.
  */
-const dockerReady = async (): Promise<boolean> => {
-  try {
-    const { stdout } = await execFileAsync(
-      'docker',
-      ['images', '--format', '{{.Repository}}:{{.Tag}}'],
-      { encoding: 'utf8' },
-    );
-    const images = stdout.split('\n').map((line) => line.trim());
-    if (!images.includes('postgres:16-alpine')) {
-      return false;
-    }
-    await execFileAsync('docker', ['info', '--format', '{{.ServerVersion}}'], {
-      encoding: 'utf8',
-    });
-    return true;
-  } catch {
-    return false;
-  }
-};
-
-const running = await dockerReady();
+// The Docker half runs against the compose dev stack and is opt-in until
+// the T2 sandbox is rebuilt (revival plan RV-5).
+const running = await dockerSuitesReady();
 
 /**
  * The name of the network the control plane lives on.

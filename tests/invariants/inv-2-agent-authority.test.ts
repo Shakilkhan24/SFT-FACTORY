@@ -123,7 +123,7 @@ import {
   buildBroker,
 } from '../helpers/broker.ts';
 import { MemoryStateMachineStore } from '../helpers/state.ts';
-import { containerRunning } from '../helpers/eventlog.ts';
+import { postgresAvailable } from '../helpers/eventlog.ts';
 import { createPostgres, isError, isPermissionDenied, type Postgres } from '../helpers/postgres.ts';
 
 /**
@@ -132,7 +132,7 @@ import { createPostgres, isError, isPermissionDenied, type Postgres } from '../h
  * Where it is not, the DB layer **skips** rather than fails: the absence
  * of a Docker daemon is an environment limit, not a defect in the factory.
  */
-const running = await containerRunning();
+const running = await postgresAvailable();
 
 /**
  * The repository root.
