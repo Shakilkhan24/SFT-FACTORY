@@ -1,0 +1,28 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommits", "helpers:pinGitHubActionDigests"],
+  "timezone": "Asia/Dhaka",
+  "schedule": ["before 9am on monday"],
+  "rangeStrategy": "pin",
+  "lockFileMaintenance": { "enabled": true, "schedule": ["before 9am on monday"] },
+  "vulnerabilityAlerts": { "labels": ["security"], "schedule": ["at any time"] },
+  "packageRules": [
+    {
+      "description": "Group dev tooling minors and patches into one weekly PR.",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "dev tooling"
+    },
+    {
+      "description": "Runtime dependencies of the trust-bearing packages get their own PRs and are never automerged.",
+      "matchFileNames": ["packages/{domain,broker,store,sandbox,gateway}/package.json"],
+      "automerge": false,
+      "labels": ["risk:R3"]
+    },
+    {
+      "description": "Major upgrades need a human decision.",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}
