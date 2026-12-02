@@ -60,12 +60,8 @@ export default tseslint.config(
         process: 'readonly',
         console: 'readonly',
         Buffer: 'readonly',
-        // The standard globals Node provides. `URL` is here because
-        // `tools/compiled-resolver.mjs` builds its package URLs with it,
-        // and `no-undef` is **on** for these files — a script that
-        // referenced `URL` without declaring it would fail the lint, and
-        // the fix is to declare the global rather than to switch the
-        // rule off.
+        // The standard globals Node provides. `no-undef` is on for these
+        // files, so a global a script uses must be declared here.
         URL: 'readonly',
         URLSearchParams: 'readonly',
         TextEncoder: 'readonly',

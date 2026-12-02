@@ -50,15 +50,11 @@
  *
  * ```
  * FACTORY_OWNER_DATABASE_URL=postgresql://… \
- *   node --import ./tools/compiled-resolver.mjs ./tools/hello-run.ts <taskId>
+ *   node ./tools/hello-run.ts <taskId>      (after `pnpm typecheck` builds dist/)
  * ```
  *
- * The `--import` flag installs the workspace resolution hook, which maps
- * `@factory/<name>` onto the **compiled** `packages/<name>/dist/index.js`.
- * Without it Node resolves `@factory/store` to the package's TypeScript
- * source, whose own `.js` specifiers it does not rewrite — and the run
- * dies with `ERR_MODULE_NOT_FOUND` on `packages/store/src/db/connection.js`. See
- * `tools/compiled-resolver.mjs` for why the packages point at source.
+ * Bare `@factory/*` specifiers resolve through each package's `default`
+ * export condition to its compiled `dist/`, so build first.
  *
  * The database must already be migrated (`factory db migrate`).
  */
