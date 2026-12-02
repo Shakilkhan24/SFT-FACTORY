@@ -78,7 +78,8 @@ commands:
   definition apply --sha <sha> [--approval <id>]
                          apply a definition SHA (needs a bound approval)
 
-  doctor                 check the local environment and name every failure
+  doctor                 check the database, roles, projector and (with
+                         FACTORY_API_URL set) the API; name every failure
                          (exit 1 if any check failed)
 
   login --token fac_…    store a CLI token and prove it works
@@ -404,6 +405,9 @@ export const run = async (
         connectionString,
         migrationsDir: defaultMigrationsDir(environment),
         mode: ownerRoleMode(environment),
+        ...(environment['FACTORY_API_URL'] === undefined
+          ? {}
+          : { apiUrl: environment['FACTORY_API_URL'] }),
         ...(resolvedSchemasDir === undefined
           ? {}
           : { schemasDir: resolvedSchemasDir }),

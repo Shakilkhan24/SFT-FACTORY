@@ -30,9 +30,13 @@ import {
   type EventLogHealth,
 } from '@factory/store';
 import {
+  FACTORY_ROLES,
+  PROJECTOR_CURSOR,
   createDatabase,
   destroyDatabase,
+  measureStaleness,
   orphanedMigrations,
+  sql,
   status,
   type FactoryDatabase,
   type Kysely,
@@ -77,6 +81,15 @@ export interface DoctorCheckOptions {
    * operator is not left wondering whether the command hung.
    */
   readonly connectTimeoutMs?: number;
+  /**
+   * The API to check for readiness. Unset means "no API in this
+   * environment", and the check is left out rather than failed.
+   */
+  readonly apiUrl?: string;
+  /** Injected for tests; defaults to the global fetch. */
+  readonly fetch?: typeof fetch;
+  /** Injected for tests; defaults to the wall clock. */
+  readonly now?: () => Date;
 }
 
 /**
@@ -154,6 +167,123 @@ const migrationsCheck = (options: DoctorCheckOptions): DoctorCheck => ({
       }
       return { ok: true, detail: `${String(rows.length)} applied, none pending` };
     }),
+});
+
+/**
+ * The `roles` check — every runtime role exists and none can log in.
+ *
+ * The roles carry the grants; a process logs in as its own user and
+ * assumes the role it needs. A role that can log in directly is a shared
+ * credential for every process that uses it, and a missing role means a
+ * process will fail on its first query.
+ */
+const rolesCheck = (options: DoctorCheckOptions): DoctorCheck => ({
+  name: 'roles',
+  run: () =>
+    withDatabase(options, async (db) => {
+      const rows = await sql<{ rolname: string; rolcanlogin: boolean; rolsuper: boolean }>`
+        SELECT rolname, rolcanlogin, rolsuper FROM pg_roles WHERE rolname = ANY(${[...FACTORY_ROLES]})
+      `.execute(db);
+      const found = new Map(rows.rows.map((row) => [row.rolname, row]));
+      const missing = FACTORY_ROLES.filter((role) => !found.has(role));
+      if (missing.length > 0) {
+        return { ok: false, reason: `missing role(s): ${missing.join(', ')}` };
+      }
+      const loginable = rows.rows.filter((row) => row.rolcanlogin || row.rolsuper).map((row) => row.rolname);
+      if (loginable.length > 0) {
+        return {
+          ok: false,
+          reason: `role(s) that can log in directly or are superusers: ${loginable.join(', ')} — make them NOLOGIN NOSUPERUSER and log in through a member user`,
+        };
+      }
+      return { ok: true, detail: `${String(FACTORY_ROLES.length)} runtime roles, none can log in directly` };
+    }),
+});
+
+/**
+ * The `projector` check — the worker is keeping the projections current.
+ *
+ * A lag on its own is normal: events arrive between passes. What is not
+ * normal is an unprojected event older than the projection's staleness
+ * threshold, which means no worker is running or it is failing.
+ */
+const projectorCheck = (options: DoctorCheckOptions): DoctorCheck => ({
+  name: 'projector',
+  run: () =>
+    withDatabase(options, async (db) => {
+      const result = await sql<{ cursor: string | null; head: string | null; oldest: string | null }>`
+        WITH c AS (SELECT coalesce((SELECT last_seq FROM projection_cursors WHERE name = ${PROJECTOR_CURSOR}), 0) AS seq)
+        SELECT (SELECT seq FROM c)::text AS cursor,
+               (SELECT max(seq) FROM events)::text AS head,
+               (SELECT min(occurred_at) FROM events WHERE seq > (SELECT seq FROM c))::text AS oldest
+      `.execute(db);
+      const row = result.rows[0];
+      const cursor = Number(row?.cursor ?? 0);
+      const head = Number(row?.head ?? 0);
+      if (head <= cursor || row?.oldest === null || row?.oldest === undefined) {
+        return { ok: true, detail: `up to date at seq ${String(cursor)}` };
+      }
+      const verdict = measureStaleness(
+        'task_current',
+        new Date(row.oldest).toISOString(),
+        (options.now ?? ((): Date => new Date()))(),
+      );
+      if (verdict.stale) {
+        return {
+          ok: false,
+          reason: `${String(head - cursor)} event(s) unprojected for ${String(Math.round(verdict.ageMs / 1000))}s (threshold ${String(verdict.maxAgeMs / 1000)}s) — is the worker running?`,
+        };
+      }
+      return { ok: true, detail: `${String(head - cursor)} event(s) behind, within the threshold` };
+    }),
+});
+
+/**
+ * The `kill-switch` check — reports the switch; an engaged switch is a
+ * deliberate state, not a fault. A missing row is a fault: every reader
+ * treats it as engaged, and nothing would say why.
+ */
+const killSwitchCheck = (options: DoctorCheckOptions): DoctorCheck => ({
+  name: 'kill-switch',
+  run: () =>
+    withDatabase(options, async (db) => {
+      const row = await db
+        .selectFrom('kill_switch')
+        .select(['engaged', 'engaged_by', 'reason'])
+        .where('id', '=', 1)
+        .executeTakeFirst();
+      if (row === undefined) {
+        return { ok: false, reason: 'the kill_switch row is missing, so the factory reads as halted' };
+      }
+      return {
+        ok: true,
+        detail: row.engaged
+          ? `ENGAGED by ${row.engaged_by ?? 'unknown'}: ${row.reason ?? 'no reason recorded'}`
+          : 'released',
+      };
+    }),
+});
+
+/**
+ * The `api` check — the API answers and is ready.
+ */
+const apiCheck = (apiUrl: string, fetchImpl: typeof fetch): DoctorCheck => ({
+  name: 'api',
+  run: async (): Promise<CheckOutcome> => {
+    const url = `${apiUrl.replace(/\/+$/, '')}/readyz`;
+    try {
+      const response = await fetchImpl(url, { signal: AbortSignal.timeout(DEFAULT_DOCTOR_CONNECT_TIMEOUT_MS) });
+      if (response.status === 200) {
+        return { ok: true, detail: `${url} is ready` };
+      }
+      return { ok: false, reason: `${url} answered ${String(response.status)}` };
+    } catch (error) {
+      return {
+        ok: false,
+        reason: `${url} is unreachable: ${error instanceof Error ? error.message : String(error)}`,
+      };
+    }
+  },
 });
 
 /**
@@ -328,7 +458,11 @@ export const buildDoctorChecks = (
 ): readonly DoctorCheck[] => [
   databaseCheck(options),
   migrationsCheck(options),
+  rolesCheck(options),
   eventLogCheck(options),
   hashChainCheck(options),
+  projectorCheck(options),
+  killSwitchCheck(options),
+  ...(options.apiUrl === undefined ? [] : [apiCheck(options.apiUrl, options.fetch ?? fetch)]),
   schemasCheck(options),
 ];
