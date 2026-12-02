@@ -14,7 +14,7 @@ this log links them.
 | T-1.09 | GitHub installation-token wire facts unconfirmed (spike S-2). | RV-4, before the worker holds the App key | [history](history/escalations/T-1.09-github-installation-token-wire-facts.md) |
 | T-1.10 | Native structured output per provider unmeasured (spike S-6); the gateway uses the portable forced-tool path. | RV-4 | [history](history/escalations/T-1.10-structured-output-portability-spike-s6.md) |
 | T-1.11 | The `sensitive` retention class has no period. | RV-8, before any run touches personal or regulated data | [history](history/escalations/T-1.11-sensitive-retention-policy.md) |
-| RV-2 | The broker scores 60.2% under mutation; its CLI and HTTP adapters (the paths that execute external effects) score ~2%, i.e. are effectively untested. Its CI bar is a ratchet at 60%. | RV-4, which rebuilds those adapters, must lift it to 80% | `stryker.config.mjs` |
+| RV-2 | The broker scores 60.2% under mutation; its CLI and HTTP adapters (the paths that execute external effects) score ~2%, i.e. are effectively untested. Its CI bar is 58%, one point under its lowest measured score. | RV-4, which rebuilds those adapters, must lift it to 80% | `stryker.config.mjs` |
 | RV-1 | Owner commits are unsigned, so oracle edits need the `oracle-approved` label. | Owner's choice | Sign commits (SSH or GPG) to clear oracle-guard directly. |
 
 ## Decided
@@ -23,7 +23,7 @@ this log links them.
 |---|---|---|
 | 2026-12-02 | Deny entries in a grant take a trailing `*` (`prod.*`); allow entries take none. Before, `prod.*` matched only the literal string and denied nothing. | `packages/domain/src/policy/grants.ts` |
 | 2026-12-02 | The capability registry is not pruned: 19 of 21 entries are on Workflow B's path, `github-advisories-read` serves D-1 (v1 scope), and `mcp.fixture.echo` is the test fixture INV-7 allows. | revival plan RV-2 |
-| 2026-12-02 | Per-scope mutation thresholds replace line-coverage thresholds for the trust-bearing modules: domain and eventlog 80%, broker a 60% ratchet. | `stryker.config.mjs` |
+| 2026-12-02 | Per-scope mutation thresholds replace line-coverage thresholds for the trust-bearing modules: bars about one point under each scope's lowest measured score (domain 80, eventlog 79, broker 58), since identical runs vary by about ±0.4; the target for all three is 80%. | `stryker.config.mjs` |
 | 2026-12-02 | Test doubles live behind `@factory/<pkg>/testing`; the gateway's production factory has no `fake` kind. | ADR-0028 |
 | 2026-12-02 | One edge proxy for sandbox egress and model passthrough. | [ADR-0029](adr/0029-single-edge-proxy.md) |
 | 2026-12-02 | Vertical slice first; nine packages with enforced layers. | [ADR-0028](adr/0028-vertical-slice-and-consolidation.md) |
