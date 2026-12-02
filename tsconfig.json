@@ -39,6 +39,9 @@
     },
     {
       "path": "./tsconfig.tests.json"
+    },
+    {
+      "path": "apps/worker"
     }
   ]
 }

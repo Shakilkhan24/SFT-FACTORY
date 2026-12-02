@@ -145,6 +145,21 @@ importers:
         specifier: 6.0.5
         version: 6.0.5(@types/node@22.9.0)
 
+  apps/worker:
+    dependencies:
+      '@factory/orchestrator':
+        specifier: workspace:*
+        version: link:../../packages/orchestrator
+      '@factory/store':
+        specifier: workspace:*
+        version: link:../../packages/store
+      pino:
+        specifier: 10.4.0
+        version: 10.4.0
+      zod:
+        specifier: 3.23.8
+        version: 3.23.8
+
   packages/artefacts:
     dependencies:
       '@factory/broker':
