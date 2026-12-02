@@ -53,8 +53,9 @@ rule has a test that proves it fires.
 | `broker` | Capability registry, policy-checked tool invocation, credential leases and the secret store | Mutation-tested |
 | `artefacts` | Run records, the object-store port, redaction before anything is persisted | |
 | `orchestrator` | Job queue with leases and heartbeats, the stage runner, reclaimers, the `hello` workflow | Workflow B stages come in RV-6 |
-| `apps/api` | Access-point API: auth, idempotency, rate limits, SSE stream | Wired to Postgres in RV-3 |
-| `apps/cli` | `factory doctor`, `db migrate`, `projections rebuild`, `audit`, `definition` | |
+| `apps/api` | Access-point API on Postgres: auth, idempotency, rate limits, SSE stream; one transaction per mutating request | Browser login (OAuth) comes in RV-7 |
+| `apps/worker` | The projector and the lease reaper, each under its own role; a health endpoint | Claim/execute loop in RV-4/RV-5 |
+| `apps/cli` | `factory doctor`, `db migrate`, `token`, `intent`, `projections rebuild`, `audit`, `definition` | |
 | `apps/dashboard` | The operational view | |
 
 ## Testing
@@ -66,13 +67,22 @@ rule has a test that proves it fires.
 | `tests/invariants` | real Postgres (+ Docker, opt-in) | INV-1 … INV-12 |
 | `tests/redteam` | real Postgres | attack cases AT-* |
 | `tests/fault`, `tests/concurrency` | real Postgres, real processes | crash/resume, lease races |
+| `tests/integration` | real Postgres, the built API and worker | the production composition, process config and shutdown |
+| `tools/smoke.ts` (CI job `smoke`) | the built image under compose | an intent from the CLI reaches the dashboard's overview |
 | mutation (`pnpm mutation`) | Stryker over unit + acceptance + invariants + red-team | that the tests notice behaviour changes |
 
 CI requires every database-backed suite (`FACTORY_REQUIRE_INTEGRATION=1`).
 
 ## What is not built yet
 
-Runnable `api`/`worker` processes on Postgres (RV-3); real GitHub, provider
+Real GitHub, provider
 and object-store paths (RV-4); the T2 container sandbox and edge proxy
 (RV-5, ADR-0029); Workflow B's stages (RV-6). See `docs/decisions.md` for
 the open questions that gate them.
+
+## Running it
+
+`deploy/` holds the factory's image (`deploy/Dockerfile`) and a compose stack
+(`deploy/compose.yaml`): Postgres, a one-shot migration, the API and the
+worker. Each process logs in as its own database user and assumes only the
+roles it needs. See the README's "Run the factory".

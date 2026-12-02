@@ -16,7 +16,7 @@ in an append-only hash-chained event log, and **a human merges every change**
 | Area | State |
 |---|---|
 | Spine: contracts, domain (state machines + policy), store (Postgres, event log, projections), definition, broker, gateway, artefacts, T1 sandbox, orchestrator, API, CLI | Built and tested, including against real PostgreSQL 16 in CI; policy, state machines and event log mutation-tested at ≥ 80% |
-| Runnable processes (`api` / `worker` entrypoints) | Not yet; the API is still wired to in-memory ports |
+| Runnable processes (`api`, `worker`, CLI) and a compose deployment | Built (RV-3). An intent created with the CLI reaches the dashboard's overview; nothing executes it yet |
 | Real GitHub, model-provider and Docker-sandbox paths | Not yet exercised end to end |
 | Workflow B (issue → PR) stages: context, oracle, harness, verify, review, merge | Not yet built |
 
@@ -32,6 +32,21 @@ pnpm install
 just dev-up        # PostgreSQL 16 on 127.0.0.1:5432
 just ci            # everything CI runs
 ```
+
+## Run the factory
+
+```bash
+cp deploy/.env.example deploy/.env     # set every value
+just factory-up                        # build the image; start postgres, migrate, api, worker
+just factory token create --login <your-github-login>
+just factory login --token fac_…
+just factory doctor
+```
+
+The API listens on `127.0.0.1:3001` only. Two limits today, both recorded in
+`docs/decisions.md`: the dashboard has no browser login until RV-7, and a
+fresh deployment refuses intents until a definition is applied, which needs
+the SCM check from RV-4.
 
 ## Test environment policy
 

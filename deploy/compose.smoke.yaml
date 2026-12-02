@@ -1,0 +1,10 @@
+# Overrides for the CI smoke test (tools/smoke.ts): publish Postgres and the
+# worker's health endpoint on loopback so the test can seed and probe them.
+# Never use this file for a real deployment.
+services:
+  postgres:
+    ports:
+      - '127.0.0.1:55432:5432'
+  worker:
+    ports:
+      - '127.0.0.1:3002:3002'

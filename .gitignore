@@ -45,3 +45,4 @@ reports/
 .stryker-tmp/
 stryker-setup-*.js
 reports/mutation/
+!deploy/.env.example

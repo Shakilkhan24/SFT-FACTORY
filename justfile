@@ -105,3 +105,16 @@ up:
 
 down:
     docker compose -f docker-compose.dev.yml down
+
+# --- The factory, containerised (RV-3) -----------------------------------
+#   cp deploy/.env.example deploy/.env  (and fill it in) first
+
+factory-up:
+    docker compose -f deploy/compose.yaml --env-file deploy/.env up -d --build
+
+factory-down:
+    docker compose -f deploy/compose.yaml --env-file deploy/.env down
+
+# Operator CLI inside the stack, e.g. `just factory doctor`.
+factory *args:
+    docker compose -f deploy/compose.yaml --env-file deploy/.env run --rm cli {{ args }}

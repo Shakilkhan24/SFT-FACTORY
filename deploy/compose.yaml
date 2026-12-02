@@ -1,0 +1,109 @@
+# The factory, runnable: Postgres, a one-shot migration, the API and the
+# worker, all from one image (deploy/Dockerfile).
+#
+#   cp deploy/.env.example deploy/.env   # then set every value
+#   docker compose -f deploy/compose.yaml --env-file deploy/.env up -d --build
+#   docker compose -f deploy/compose.yaml run --rm cli doctor
+#
+# Only the API is published, and only on the host's loopback. Put a TLS
+# reverse proxy in front of it before exposing it anywhere.
+
+name: factory
+
+x-factory: &factory
+  image: ${FACTORY_IMAGE:-factory:local}
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+  environment: &factory-env
+    FACTORY_DB_ROLE_MODE: assume
+    LOG_LEVEL: ${LOG_LEVEL:-info}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      FACTORY_MIGRATOR_PASSWORD: ${FACTORY_MIGRATOR_PASSWORD:?set FACTORY_MIGRATOR_PASSWORD}
+      FACTORY_API_DB_PASSWORD: ${FACTORY_API_DB_PASSWORD:?set FACTORY_API_DB_PASSWORD}
+      FACTORY_WORKER_DB_PASSWORD: ${FACTORY_WORKER_DB_PASSWORD:?set FACTORY_WORKER_DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/init.sh:/docker-entrypoint-initdb.d/10-factory.sh:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d factory']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    <<: *factory
+    command: ['node', 'apps/cli/dist/bin.js', 'db', 'migrate']
+    environment:
+      <<: *factory-env
+      FACTORY_OWNER_DATABASE_URL: postgresql://factory_migrator:${FACTORY_MIGRATOR_PASSWORD}@postgres:5432/factory
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: 'no'
+
+  api:
+    <<: *factory
+    command: ['node', 'apps/api/dist/main.js']
+    environment:
+      <<: *factory-env
+      FACTORY_APP_DATABASE_URL: postgresql://factory_api:${FACTORY_API_DB_PASSWORD}@postgres:5432/factory
+      FACTORY_API_HOST: 0.0.0.0
+      FACTORY_API_PORT: '3001'
+      FACTORY_ALLOWED_LOGINS: ${FACTORY_ALLOWED_LOGINS:?set FACTORY_ALLOWED_LOGINS}
+    ports:
+      - '127.0.0.1:${FACTORY_API_PORT:-3001}:3001'
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:3001/readyz']
+      interval: 10s
+      timeout: 3s
+      retries: 6
+    stop_grace_period: 15s
+    restart: unless-stopped
+
+  worker:
+    <<: *factory
+    command: ['node', 'apps/worker/dist/main.js']
+    environment:
+      <<: *factory-env
+      FACTORY_APP_DATABASE_URL: postgresql://factory_worker:${FACTORY_WORKER_DB_PASSWORD}@postgres:5432/factory
+      FACTORY_WORKER_HEALTH_HOST: 0.0.0.0
+      FACTORY_WORKER_HEALTH_PORT: '3002'
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:3002/readyz']
+      interval: 10s
+      timeout: 3s
+      retries: 6
+    stop_grace_period: 15s
+    restart: unless-stopped
+
+  # The operator's CLI, for `docker compose run --rm cli <command>`. It holds
+  # the migrator login because `factory token` and `factory doctor` need it.
+  cli:
+    <<: *factory
+    entrypoint: ['/sbin/tini', '--', 'node', 'apps/cli/dist/bin.js']
+    command: ['--help']
+    environment:
+      <<: *factory-env
+      FACTORY_OWNER_DATABASE_URL: postgresql://factory_migrator:${FACTORY_MIGRATOR_PASSWORD}@postgres:5432/factory
+      FACTORY_API_URL: http://api:3001
+      XDG_CONFIG_HOME: /config
+    volumes:
+      - cli-config:/config
+    profiles: [tools]
+
+volumes:
+  pgdata:
+  cli-config:
