@@ -106,12 +106,21 @@ try {
   await until('the worker to be ready', 60_000, ready(workerUrl));
 
   step('doctor');
-  await cli(['doctor']).catch((error: unknown) => {
-    // The schemas check needs a source checkout; in an image it cannot run.
-    const output = String((error as { stdout?: string }).stdout ?? error);
-    const failures = output.split('\n').filter((line) => line.startsWith('FAIL') && !line.startsWith('FAIL  schemas'));
-    if (failures.length > 0) throw new Error(`doctor failed:\n${output}`);
-  });
+  // The schemas check compares against a source checkout, which an image does
+  // not have; every other check must pass. A run that printed no report at
+  // all (the CLI did not start) is a failure, not a pass.
+  const doctor = await cli(['doctor']).then(
+    (stdout) => ({ stdout, exited: 0 }),
+    (error: unknown) => {
+      const stdout = (error as { stdout?: unknown }).stdout;
+      return { stdout: typeof stdout === 'string' ? stdout : '', exited: 1, error };
+    },
+  );
+  const reported = /check\(s\) (passed|failed)/i.test(doctor.stdout);
+  const failures = doctor.stdout.split('\n').filter((line) => /^\s*FAIL\s/.test(line) && !/^\s*FAIL\s+schemas\b/.test(line));
+  if (!reported || failures.length > 0) {
+    throw new Error(`doctor failed:\n${doctor.stdout}${doctor.exited === 0 ? '' : `\n${String(doctor.error)}`}`);
+  }
 
   step('minting a token and logging in');
   const minted = await cli(['token', 'create', '--login', login, '--scopes', 'define-intent,inspect', '--ttl-days', '1']);

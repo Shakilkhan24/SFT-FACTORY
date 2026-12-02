@@ -173,7 +173,7 @@ jobs:
           FACTORY_SMOKE_API_URL: http://127.0.0.1:3001
           FACTORY_SMOKE_WORKER_URL: http://127.0.0.1:3002
           FACTORY_SMOKE_LOGIN: smoke-owner
-          FACTORY_SMOKE_CLI: '["docker","compose","-f","deploy/compose.yaml","-f","deploy/compose.smoke.yaml","run","--rm","--no-build","-T","cli"]'
+          FACTORY_SMOKE_CLI: '["docker","compose","-f","deploy/compose.yaml","-f","deploy/compose.smoke.yaml","run","--rm","-T","cli"]'
           FACTORY_OWNER_DATABASE_URL: postgresql://factory_migrator:ci-migrator-not-a-secret@127.0.0.1:55432/factory
           FACTORY_DB_ROLE_MODE: assume
         run: node tools/smoke.ts
