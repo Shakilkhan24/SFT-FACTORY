@@ -18,9 +18,11 @@ import { describe, expect, it } from 'vitest';
 import {
   CANONICAL_GIT_CONFIG,
   CleanWorktreeCreator,
+} from '../../packages/sandbox/src/index.ts';
+import {
   InMemoryWorkspaceStore,
   SpySpawn,
-} from '../../packages/sandbox/src/index.ts';
+} from '../../packages/sandbox/src/testing.ts';
 
 const SHA = 'a'.repeat(40);
 

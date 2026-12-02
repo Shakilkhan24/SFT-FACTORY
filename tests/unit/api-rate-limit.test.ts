@@ -40,7 +40,7 @@ import {
   buildHarness,
   cliHeaders,
   mutatingHeaders,
-} from '../../apps/api/src/harness.js';
+} from '../../apps/api/src/testing/harness.js';
 
 describe('the rate limit', () => {
   it('a caller over the limit is refused with a 429 and a retry-after', async () => {

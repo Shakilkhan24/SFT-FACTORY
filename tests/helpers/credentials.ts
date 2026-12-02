@@ -10,11 +10,13 @@ import { fixedClock, type Clock } from '@factory/contracts';
 
 import {
   CredentialBroker,
-  FakeCredentialProvider,
-  InMemoryCredentialLeaseStore,
   RedactionRegistry,
   type CredentialBrokerOptions,
 } from '../../packages/broker/src/credentials/index.ts';
+import {
+  FakeCredentialProvider,
+  InMemoryCredentialLeaseStore,
+} from '../../packages/broker/src/testing.ts';
 
 /**
  * A clock frozen at a known instant.

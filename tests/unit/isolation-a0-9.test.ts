@@ -27,15 +27,17 @@ import { describe, expect, it } from 'vitest';
 import { TERMINAL } from '../../packages/contracts/src/index.ts';
 import {
   CleanWorktreeCreator,
-  InMemorySnapshotRegistry,
-  InMemoryWorkspaceStore,
   SnapshotBuilder,
-  SpySpawn,
   WorkspaceReclaimer,
-  buildTar,
   type TaskState,
   type Workspace,
 } from '../../packages/sandbox/src/index.ts';
+import {
+  InMemorySnapshotRegistry,
+  InMemoryWorkspaceStore,
+  SpySpawn,
+  buildTar,
+} from '../../packages/sandbox/src/testing.ts';
 
 const SHA = 'a'.repeat(40);
 

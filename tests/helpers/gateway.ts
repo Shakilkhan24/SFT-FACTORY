@@ -17,15 +17,17 @@
 
 import type { ModelRequest, RoutingPolicy } from '../../packages/contracts/src/index.ts';
 import {
-  FakeBudgetLedger,
-  InMemoryModelCallStore,
   ModelGatewayImpl,
-  createAdapter,
-  type FakeAdapterOptions,
-  type FakeProvider,
   type ModelGatewayOptions,
   type PricingTable,
 } from '../../packages/gateway/src/index.ts';
+import {
+  createFakeAdapter,
+  FakeBudgetLedger,
+  InMemoryModelCallStore,
+  type FakeAdapterOptions,
+  type FakeProvider,
+} from '../../packages/gateway/src/testing.ts';
 
 /**
  * The clock the gateway's tests run on.
@@ -200,8 +202,8 @@ export const buildGateway = (
   // The factory returns the adapter the gateway holds, so the test's
   // handle and the gateway's adapter are the **same object**: a test
   // can then assert on what the provider was asked.
-  const alphaAdapter = createAdapter('fake', 'alpha', alphaOptions);
-  const betaAdapter = createAdapter('fake', 'beta', betaOptions);
+  const alphaAdapter = createFakeAdapter('alpha', alphaOptions);
+  const betaAdapter = createFakeAdapter('beta', betaOptions);
 
   const alpha = alphaAdapter as unknown as FakeProvider;
   const beta = betaAdapter as unknown as FakeProvider;

@@ -146,11 +146,6 @@ export {
 } from './mcp/protocol.js';
 
 export {
-  InMemoryInvocationStore,
-  type StoredInvocation,
-} from './fakes/in-memory-invocation-store.js';
-
-export {
   PostgresInvocationStore,
   type PostgresInvocationStoreOptions,
 } from './postgres/invocation-store.js';

@@ -66,27 +66,33 @@
 import { createDatabase, destroyDatabase, sql } from '@factory/store';
 import { PostgresEventLog } from '@factory/store';
 import {
-  InMemoryObjectStore,
-  InMemoryRunRecordStore,
   InMemorySpool,
   RunArtifactStore,
 } from '@factory/artefacts';
+import {
+  InMemoryObjectStore,
+  InMemoryRunRecordStore,
+} from '@factory/artefacts/testing';
 import { type RoutingPolicy } from '@factory/contracts';
 import {
-  FakeBudgetLedger,
-  InMemoryModelCallStore,
   ModelGatewayImpl,
-  createAdapter,
   type PricingTable,
 } from '@factory/gateway';
 import {
-  FakeCredentialReclaimer,
-  FakeEnvironmentRegistry,
-  InMemoryRunStore,
+  createFakeAdapter,
+  FakeBudgetLedger,
+  InMemoryModelCallStore,
+} from '@factory/gateway/testing';
+import {
   runHello,
   type HelloContext,
   type StateSink,
 } from '@factory/orchestrator';
+import {
+  FakeCredentialReclaimer,
+  FakeEnvironmentRegistry,
+  InMemoryRunStore,
+} from '@factory/orchestrator/testing';
 
 /**
  * The routing policy the run runs under.
@@ -297,10 +303,10 @@ const main = async (): Promise<void> => {
     // The gateway, with the **fake** providers built through the
     // factory — the same path a real adapter takes, so the runtime
     // guard is exercised here too.
-    const alpha = createAdapter('fake', 'alpha', {
+    const alpha = createFakeAdapter('alpha', {
       models: ['test-model-small', 'test-model-large'],
     });
-    const beta = createAdapter('fake', 'beta', {
+    const beta = createFakeAdapter('beta', {
       models: ['test-model-small', 'test-model-large'],
     });
 

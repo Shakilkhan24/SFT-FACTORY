@@ -42,10 +42,12 @@ import {
 } from '../../../packages/store/src/db/index.ts';
 import {
   CredentialBroker,
-  FakeCredentialProvider,
   PostgresCredentialLeaseStore,
   type CredentialLease,
 } from '../../../packages/broker/src/credentials/index.ts';
+import {
+  FakeCredentialProvider,
+} from '../../../packages/broker/src/testing.ts';
 import { postgresAvailable, migrationsDir } from '../../helpers/eventlog.ts';
 import { createPostgres, type Postgres } from '../../helpers/postgres.ts';
 import { THE_CLOCK } from '../../helpers/credentials.ts';

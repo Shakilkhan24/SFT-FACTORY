@@ -136,13 +136,6 @@ export {
 export { InMemorySpool } from './spool.js';
 
 export {
-  InMemoryObjectStore,
-  type InMemoryObjectStoreOptions,
-} from './fakes/in-memory-object-store.js';
-
-export { InMemoryRunRecordStore } from './fakes/in-memory-run-record-store.js';
-
-export {
   PostgresRunRecordStore,
   type PostgresRunRecordStoreOptions,
 } from './postgres/run-record-store.js';

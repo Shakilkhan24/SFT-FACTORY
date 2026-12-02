@@ -156,22 +156,5 @@ export {
   type StreamOptions,
 } from './handlers/stream.js';
 
-export {
-  InMemoryAllowList,
-  InMemoryApprovalPort,
-  InMemoryDefinitionPort,
-  InMemoryIntentIntake,
-  InMemoryInspectionPort,
-  InMemoryInterventionPort,
-  InMemoryKillSwitch,
-  InMemoryReviewPort,
-  InMemorySessionStore,
-  InMemoryTokenStore,
-  RecordingEventSink,
-  RecordingStreamSource,
-  testClock,
-  testIds,
-  type FakeApproval,
-} from './fakes.js';
 
 export { registerRoutes } from './handlers/index.js';

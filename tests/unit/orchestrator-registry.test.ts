@@ -11,7 +11,12 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { ExecutorRegistry, FakeExecutor } from '@factory/orchestrator';
+import {
+  ExecutorRegistry,
+} from '@factory/orchestrator';
+import {
+  FakeExecutor,
+} from '@factory/orchestrator/testing';
 
 describe('the executor registry', () => {
   it('resolves a stage kind to its registered executor', () => {

@@ -44,7 +44,6 @@ import {
   type CapProvider,
   type Clock,
   type ConcurrencyCaps,
-  InMemoryJobQueue,
   type JobQueue,
   type KillSwitch,
   type KillSwitchState,
@@ -53,6 +52,9 @@ import {
   type SchedulerEvent,
   type SchedulerEventSink,
 } from '../../packages/orchestrator/src/index.js';
+import {
+  InMemoryJobQueue,
+} from '../../packages/orchestrator/src/testing.js';
 
 /**
  * A clock the test moves by hand.

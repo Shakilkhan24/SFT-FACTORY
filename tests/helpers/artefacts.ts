@@ -19,14 +19,16 @@
 
 import { RedactionRegistry } from '../../packages/broker/src/credentials/index.ts';
 import {
-  InMemoryObjectStore,
-  InMemoryRunRecordStore,
   InMemorySpool,
   RunArtifactStore,
   buildRecord,
   type RecordParts,
   type RunRecord,
 } from '../../packages/artefacts/src/index.ts';
+import {
+  InMemoryObjectStore,
+  InMemoryRunRecordStore,
+} from '../../packages/artefacts/src/testing.ts';
 
 /**
  * The instant the fixtures' run starts.

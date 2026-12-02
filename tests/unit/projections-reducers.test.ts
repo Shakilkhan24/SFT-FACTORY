@@ -32,7 +32,10 @@ import {
   urgencyOf,
 } from '@factory/store';
 
-import { InMemoryEventSource, envelopeOf } from '@factory/store';
+import {
+  InMemoryEventSource,
+  envelopeOf,
+} from '@factory/store/testing';
 
 /**
  * Build an event envelope the reducers can read.

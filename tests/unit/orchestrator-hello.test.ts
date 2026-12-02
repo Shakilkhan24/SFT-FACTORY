@@ -57,18 +57,20 @@ import {
 } from '@factory/artefacts';
 import {
   ARTEFACT_STAGE,
-  FakeCredentialReclaimer,
-  FakeEnvironmentRegistry,
-  FakeStateSink,
   HELLO_STAGES,
   HELLO_WORKFLOW_ID,
   HELLO_WORKFLOW_VERSION,
-  InMemoryRunStore,
   RECORD_STAGE,
   SPECIFICATION_STAGE,
   runHello,
   type HelloContext,
 } from '@factory/orchestrator';
+import {
+  FakeCredentialReclaimer,
+  FakeEnvironmentRegistry,
+  FakeStateSink,
+  InMemoryRunStore,
+} from '@factory/orchestrator/testing';
 import {
   chainHash,
   verifyChainLinks,

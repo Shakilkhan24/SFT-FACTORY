@@ -87,11 +87,4 @@ export {
   type RedactionRule,
 } from './redaction.js';
 
-export {
-  FakeCredentialProvider,
-  type FakeCredentialProviderOptions,
-} from './fakes/fake-credential-provider.js';
-
-export { InMemoryCredentialLeaseStore } from './fakes/in-memory-lease-store.js';
-
 export { PostgresCredentialLeaseStore } from './postgres/lease-store.js';

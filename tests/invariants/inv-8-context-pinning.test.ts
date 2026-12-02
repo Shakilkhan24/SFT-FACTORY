@@ -102,14 +102,16 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { canonicalJsonOfUnknown, sha256 } from '../../packages/contracts/src/core/index.ts';
 import { ContextEnvelope } from '../../packages/contracts/src/index.ts';
 import {
-  InMemoryObjectStore,
-  InMemoryRunRecordStore,
   InMemorySpool,
   RunArtifactStore,
   recordKey,
   type ObjectStore,
   type RunIndexEntry,
 } from '../../packages/artefacts/src/index.ts';
+import {
+  InMemoryObjectStore,
+  InMemoryRunRecordStore,
+} from '../../packages/artefacts/src/testing.ts';
 import { sql } from '../../packages/store/src/db/index.ts';
 import {
   postgresAvailable,

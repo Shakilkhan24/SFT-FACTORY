@@ -39,7 +39,6 @@ import {
   type CapProvider,
   type Clock,
   type ConcurrencyCaps,
-  InMemoryJobQueue,
   type JobQueue,
   type KillSwitch,
   type KillSwitchState,
@@ -47,6 +46,9 @@ import {
   PostgresJobQueue,
   Scheduler,
 } from '../../../packages/orchestrator/src/index.ts';
+import {
+  InMemoryJobQueue,
+} from '../../../packages/orchestrator/src/testing.ts';
 
 /**
  * The clock the test moves by hand.

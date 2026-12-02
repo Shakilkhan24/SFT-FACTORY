@@ -74,13 +74,6 @@ import {
   CancelPath,
   ExecutionLoop,
   ExecutorRegistry,
-  FakeCredentialReclaimer,
-  FakeEnvironmentRegistry,
-  FakeExecutor,
-  FakeHarnessAdapter,
-  FakeStateSink,
-  InMemoryLeaseStore,
-  InMemoryRunStore,
   NEVER_CANCELLED,
   RESUME_FAILED_TRIGGER,
   ResumePath,
@@ -89,6 +82,15 @@ import {
   type ReadyNode,
   type StageRunRequest,
 } from '@factory/orchestrator';
+import {
+  FakeCredentialReclaimer,
+  FakeEnvironmentRegistry,
+  FakeExecutor,
+  FakeHarnessAdapter,
+  FakeStateSink,
+  InMemoryLeaseStore,
+  InMemoryRunStore,
+} from '@factory/orchestrator/testing';
 
 import {
   createDatabase,

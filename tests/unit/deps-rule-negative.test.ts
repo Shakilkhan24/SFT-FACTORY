@@ -76,6 +76,8 @@ interface WorkspaceMember {
   readonly name: string;
   /** The contents of `src/index.ts`. */
   readonly source: string;
+  /** Further files under src/, keyed by path relative to src/. */
+  readonly files?: Readonly<Record<string, string>>;
 }
 
 const pkgJson = (name: string): string =>
@@ -140,6 +142,10 @@ const scaffold = async (
     await mkdir(join(dir, 'src'), { recursive: true });
     await writeFile(join(dir, 'package.json'), pkgJson(member.name), 'utf8');
     await writeFile(join(dir, 'src', 'index.ts'), member.source, 'utf8');
+    for (const [rel, text] of Object.entries(member.files ?? {})) {
+      await mkdir(join(dir, 'src', rel, '..'), { recursive: true });
+      await writeFile(join(dir, 'src', rel), text, 'utf8');
+    }
   }
 
   // The workspace link farm: node_modules/@factory/<pkg> -> <dir>.
@@ -320,6 +326,117 @@ describe('T-0.02 — dependency rules bite', () => {
         const result = await cruise(root);
 
         expect(result.output).not.toContain('apps-never-import-apps');
+      },
+    );
+  }, 120_000);
+});
+
+describe('RV-2 — the layering rules bite', () => {
+  const contracts: WorkspaceMember = {
+    dir: 'packages/contracts',
+    name: '@factory/contracts',
+    source: 'export const id = 1;\n',
+  };
+
+  it('a lower layer importing a higher one FAILS (store -> domain)', async () => {
+    await withScratch(
+      [
+        contracts,
+        { dir: 'packages/domain', name: '@factory/domain', source: 'export const rule = 1;\n' },
+        {
+          dir: 'packages/store',
+          name: '@factory/store',
+          source: "import { rule } from '@factory/domain';\nexport const x = rule;\n",
+        },
+      ],
+      async (root) => {
+        const result = await cruise(root);
+        expect(result.exitCode).not.toBe(0);
+        expect(result.output).toContain('store-layer');
+      },
+    );
+  }, 120_000);
+
+  it('an allowed edge PASSES (store -> contracts)', async () => {
+    await withScratch(
+      [
+        contracts,
+        {
+          dir: 'packages/store',
+          name: '@factory/store',
+          source: "import { id } from '@factory/contracts';\nexport const x = id;\n",
+        },
+      ],
+      async (root) => {
+        const result = await cruise(root);
+        expect(result.output).not.toContain('store-layer');
+        expect(result.exitCode).toBe(0);
+      },
+    );
+  }, 120_000);
+
+  it('an import cycle FAILS', async () => {
+    await withScratch(
+      [
+        {
+          dir: 'apps/cli',
+          name: '@factory/cli',
+          source: "import { b } from './b.js';\nexport const a = () => b;\n",
+          files: { 'b.ts': "import { a } from './index.js';\nexport const b = () => a;\n" },
+        },
+      ],
+      async (root) => {
+        const result = await cruise(root);
+        expect(result.exitCode).not.toBe(0);
+        expect(result.output).toContain('no-circular');
+      },
+    );
+  }, 120_000);
+
+  it('production code importing a testing entrypoint FAILS', async () => {
+    await withScratch(
+      [
+        contracts,
+        {
+          dir: 'packages/store',
+          name: '@factory/store',
+          source: 'export const real = 1;\n',
+          files: { 'testing.ts': 'export const fake = 1;\n' },
+        },
+        {
+          dir: 'apps/api',
+          name: '@factory/api',
+          source: "import { fake } from '../../../packages/store/src/testing.js';\nexport const x = fake;\n",
+        },
+      ],
+      async (root) => {
+        const result = await cruise(root);
+        expect(result.exitCode).not.toBe(0);
+        expect(result.output).toContain('production-never-imports-test-doubles');
+      },
+    );
+  }, 120_000);
+
+  it('importing another package\'s internals FAILS', async () => {
+    await withScratch(
+      [
+        contracts,
+        {
+          dir: 'packages/store',
+          name: '@factory/store',
+          source: 'export const real = 1;\n',
+          files: { 'internal.ts': 'export const secret = 1;\n' },
+        },
+        {
+          dir: 'apps/api',
+          name: '@factory/api',
+          source: "import { secret } from '../../../packages/store/src/internal.js';\nexport const x = secret;\n",
+        },
+      ],
+      async (root) => {
+        const result = await cruise(root);
+        expect(result.exitCode).not.toBe(0);
+        expect(result.output).toContain('no-deep-imports-across-packages');
       },
     );
   }, 120_000);

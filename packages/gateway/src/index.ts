@@ -144,20 +144,12 @@ export {
   readRoutingPolicy,
 } from './definition.js';
 
-export { InMemoryModelCallStore } from './fakes/in-memory-model-call-store.js';
-
-export {
-  FakeBudgetLedger,
-  type FakeBudgetLedgerOptions,
-} from './fakes/fake-budget-ledger.js';
-
 export {
   PostgresModelCallStore,
   type PostgresModelCallStoreOptions,
 } from './postgres/model-call-store.js';
 
 export {
-  ADAPTER_TOKEN,
   createAdapter,
   guard,
   isConstructed,
@@ -165,17 +157,7 @@ export {
   type AdapterOptions,
   type AnthropicAdapterOptions,
   type ConstructedAdapter,
-  type FakeAdapterOptions,
   type OpenAiCompatibleAdapterOptions,
 } from './providers/factory.js';
-
-// The fake provider is re-exported so a test can inspect what it was
-// asked. It is the **only** adapter a consumer may hold directly — the
-// real ones are constructed by the factory and handed to the gateway.
-export {
-  FakeProvider,
-  type FakeCall,
-  type FakeProviderOptions,
-} from './providers/fake.js';
 
 export const packageName = 'gateway';

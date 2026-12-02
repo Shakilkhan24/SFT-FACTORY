@@ -98,13 +98,6 @@ export {
 } from './scratch-store.js';
 
 export {
-  InMemoryCursorStore,
-  InMemoryEventSource,
-  ReplayingEventSource,
-  envelopeOf,
-} from './fakes/index.js';
-
-export {
   PERSISTED_PROJECTIONS,
   PostgresProjectionStore,
   SHELL_PROJECTIONS,

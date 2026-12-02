@@ -89,23 +89,31 @@ import {
   InMemoryEventSource,
 } from '../../packages/store/src/projections/fakes/index.ts';
 import {
-  InMemoryInvocationStore,
   PostgresInvocationStore,
 } from '../../packages/broker/src/index.ts';
 import {
-  InMemoryModelCallStore,
+  InMemoryInvocationStore,
+} from '../../packages/broker/src/testing.ts';
+import {
   PostgresModelCallStore,
 } from '../../packages/gateway/src/index.ts';
 import {
-  InMemoryCredentialLeaseStore,
+  InMemoryModelCallStore,
+} from '../../packages/gateway/src/testing.ts';
+import {
   PostgresCredentialLeaseStore,
 } from '../../packages/broker/src/credentials/index.ts';
 import {
-  InMemoryObjectStore,
-  InMemoryRunRecordStore,
+  InMemoryCredentialLeaseStore,
+} from '../../packages/broker/src/testing.ts';
+import {
   PostgresRunRecordStore,
   S3ObjectStore,
 } from '../../packages/artefacts/src/index.ts';
+import {
+  InMemoryObjectStore,
+  InMemoryRunRecordStore,
+} from '../../packages/artefacts/src/testing.ts';
 import { PostgresEventLog } from '../../packages/store/src/eventlog/index.ts';
 import {
   createDatabase,

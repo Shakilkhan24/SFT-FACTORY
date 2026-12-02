@@ -27,16 +27,20 @@ import { describe, expect, it } from 'vitest';
 import {
   brokerCredentialProvider,
   CredentialBroker,
-  InMemoryCredentialLeaseStore,
   RedactionRegistry,
 } from '../../packages/broker/src/credentials/index.ts';
 import {
+  InMemoryCredentialLeaseStore,
+} from '../../packages/broker/src/testing.ts';
+import {
   InMemoryCapabilityRegistry,
-  InMemoryInvocationStore,
   ToolBroker,
   type BrokerClock,
   type BrokerIdSource,
 } from '../../packages/broker/src/index.ts';
+import {
+  InMemoryInvocationStore,
+} from '../../packages/broker/src/testing.ts';
 import {
   aCapability,
   aContext,

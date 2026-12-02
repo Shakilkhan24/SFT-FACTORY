@@ -27,8 +27,6 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  InMemoryCursorStore,
-  InMemoryEventSource,
   InMemoryProjectionStore,
   PROJECTOR_CURSOR,
   PostgresCursorStore,
@@ -37,6 +35,10 @@ import {
   rebuild,
   rowsDigest,
 } from '@factory/store';
+import {
+  InMemoryCursorStore,
+  InMemoryEventSource,
+} from '@factory/store/testing';
 
 import type { CursorStore, ProjectionStore } from '@factory/store';
 

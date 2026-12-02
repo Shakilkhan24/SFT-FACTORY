@@ -28,12 +28,14 @@ import { describe, expect, it } from 'vitest';
 
 import {
   CredentialBroker,
-  FakeCredentialProvider,
-  InMemoryCredentialLeaseStore,
   REDACTION_PLACEHOLDER,
   RedactionRegistry,
   type CredentialLease,
 } from '../../packages/broker/src/credentials/index.ts';
+import {
+  FakeCredentialProvider,
+  InMemoryCredentialLeaseStore,
+} from '../../packages/broker/src/testing.ts';
 import {
   aCredentialCapability,
   anInvocationContext,

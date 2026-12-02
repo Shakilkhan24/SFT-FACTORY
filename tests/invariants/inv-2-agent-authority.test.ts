@@ -112,9 +112,9 @@ import {
   buildHarness,
   cliHeaders,
   mutatingHeaders,
-} from '../../apps/api/src/harness.ts';
+} from '../../apps/api/src/testing/harness.ts';
 import { hashToken } from '../../apps/api/src/auth.ts';
-import type { Harness } from '../../apps/api/src/harness.ts';
+import type { Harness } from '../../apps/api/src/testing/harness.ts';
 import {
   aCapability,
   aContext,

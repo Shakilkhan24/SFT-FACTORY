@@ -50,11 +50,6 @@ export {
 } from './scheduler/scheduler.js';
 
 export {
-  InMemoryJobQueue,
-  type RecordingJobQueue,
-} from './scheduler/in-memory-job-queue.js';
-
-export {
   PostgresJobQueue,
   rowToJob,
   type PostgresJobQueueOptions,
@@ -180,21 +175,6 @@ export {
   type CancelDeps,
   type CancelOutcome,
 } from './runtime/cancel.js';
-
-export { InMemoryRunStore } from './runtime/fakes/in-memory-run-store.js';
-
-export { InMemoryLeaseStore } from './runtime/fakes/in-memory-lease-store.js';
-
-export {
-  FakeExecutor,
-  FakeHarnessAdapter,
-} from './runtime/fakes/fake-executor.js';
-
-export {
-  FakeCredentialReclaimer,
-  FakeEnvironmentRegistry,
-  FakeStateSink,
-} from './runtime/fakes/fake-reclaimers.js';
 
 /* -------------------------------------------------------------------------- */
 /* The `H.hello` workflow (checklist 03, T-1.17)                             */

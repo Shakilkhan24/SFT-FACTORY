@@ -111,6 +111,7 @@ export default tseslint.config(
       // `providers/`. The barrel is the *public* path; the rule exists
       // to stop a consumer reaching the *private* one.
       'packages/gateway/src/index.ts',
+      'packages/gateway/src/testing.ts',
     ],
     rules: {
       'no-restricted-imports': [

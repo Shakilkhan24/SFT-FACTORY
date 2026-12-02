@@ -7,7 +7,7 @@
  * are not this ticket's to build. So the API's ports have no production
  * implementation yet, and the tests need doubles.
  *
- * They live in `apps/api/src/fakes.ts` rather than in a `packages/` tree
+ * They live in `apps/api/src/testing/fakes.ts` rather than in a `packages/` tree
  * because a **fake of a port the app declares** is part of the app. The
  * moment a real package implements a port, the fake is deleted — and
  * `packages/` would then own a package that duplicates an app.
@@ -25,7 +25,7 @@
 import type { NewEvent } from '@factory/contracts';
 import { fixedClock, sequentialIds, type Clock } from '@factory/contracts';
 
-import type { Refusal } from './problem.js';
+import type { Refusal } from '../problem.js';
 import type {
   AllowList,
   ApprovalPort,
@@ -42,8 +42,8 @@ import type {
   StreamEvent,
   StreamSource,
   TokenStore,
-} from './ports.js';
-import { classify } from './stream.js';
+} from '../ports.js';
+import { classify } from '../stream.js';
 
 /**
  * The recording event sink.

@@ -26,7 +26,7 @@
  * same contract, and CI proves the two agree.
  */
 
-import type { JobQueue } from './ports.js';
+import type { JobQueue } from '../ports.js';
 import {
   attemptOf,
   type ClaimOutcome,
@@ -40,7 +40,7 @@ import {
   type JobStatus,
   type ReapOutcome,
   type RequeuedJob,
-} from './types.js';
+} from '../types.js';
 
 /**
  * A job row, mutable.

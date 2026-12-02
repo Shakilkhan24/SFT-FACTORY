@@ -47,12 +47,14 @@ import { postgresAvailable, migrationsDir } from '../../helpers/eventlog.ts';
 import { createPostgres, type Postgres } from '../../helpers/postgres.ts';
 import { PostgresEventLog } from '../../../packages/store/src/eventlog/index.ts';
 import {
-  createAdapter,
-  FakeBudgetLedger,
   ModelGatewayImpl,
   PostgresModelCallStore,
   type PricingTable,
 } from '../../../packages/gateway/src/index.ts';
+import {
+  createFakeAdapter,
+  FakeBudgetLedger,
+} from '../../../packages/gateway/src/testing.ts';
 
 import type { RoutingPolicy } from '../../../packages/contracts/src/index.ts';
 
@@ -205,7 +207,7 @@ describe('T-1.10 · the gateway against Postgres', () => {
   } => {
     const settings = options ?? {};
 
-    const alpha = createAdapter('fake', 'alpha', {
+    const alpha = createFakeAdapter('alpha', {
       models: ['test-model-small'],
       usage: { tokensIn: 1000, tokensOut: 1000 },
       ...(settings.alphaError === undefined
@@ -213,7 +215,7 @@ describe('T-1.10 · the gateway against Postgres', () => {
         : { error: settings.alphaError }),
     });
 
-    const beta = createAdapter('fake', 'beta', {
+    const beta = createFakeAdapter('beta', {
       models: ['test-model-small'],
       usage: { tokensIn: 1000, tokensOut: 1000 },
     });

@@ -629,7 +629,7 @@ const withScratch = async (
 };
 
 const BAD_IMPORT = [
-  "import { fake } from '../../packages/gateway/src/providers/fake.js';",
+  "import { AnthropicProvider as fake } from '../../packages/gateway/src/providers/anthropic.js';",
   '',
   'export const use = fake;',
   '',
@@ -846,7 +846,7 @@ describe("INV-9 · no dependency on one model provider", () => {
       // gateway itself would not build — so this is proved on the real
       // tree.
       const result = await lint(repoRoot, [
-        'packages/gateway/src/providers/fake.ts',
+        'packages/gateway/src/providers/anthropic.ts',
       ]);
 
       expect(result.output).not.toContain('no-restricted-imports');

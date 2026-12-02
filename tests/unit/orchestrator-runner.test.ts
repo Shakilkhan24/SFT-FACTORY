@@ -15,15 +15,17 @@ import { describe, expect, it } from 'vitest';
 
 import {
   ExecutorRegistry,
-  FakeCredentialReclaimer,
-  FakeEnvironmentRegistry,
-  FakeExecutor,
-  InMemoryRunStore,
   NEVER_CANCELLED,
   StageRunner,
   cancelledToken,
   type StageRunRequest,
 } from '@factory/orchestrator';
+import {
+  FakeCredentialReclaimer,
+  FakeEnvironmentRegistry,
+  FakeExecutor,
+  InMemoryRunStore,
+} from '@factory/orchestrator/testing';
 
 /**
  * A stage run request with sensible defaults.

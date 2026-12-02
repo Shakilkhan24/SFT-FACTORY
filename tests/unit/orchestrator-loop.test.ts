@@ -15,16 +15,18 @@ import { describe, expect, it } from 'vitest';
 import {
   ExecutionLoop,
   ExecutorRegistry,
-  FakeCredentialReclaimer,
-  FakeEnvironmentRegistry,
-  FakeExecutor,
-  FakeStateSink,
-  InMemoryRunStore,
   NEVER_CANCELLED,
   StageRunner,
   cancelledToken,
   type ReadyNode,
 } from '@factory/orchestrator';
+import {
+  FakeCredentialReclaimer,
+  FakeEnvironmentRegistry,
+  FakeExecutor,
+  FakeStateSink,
+  InMemoryRunStore,
+} from '@factory/orchestrator/testing';
 
 /**
  * A ready node with sensible defaults.

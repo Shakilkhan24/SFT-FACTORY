@@ -21,9 +21,9 @@
  * them out of the response.
  */
 
-import { buildApp } from './app.js';
-import type { AppDeps } from './app.js';
-import { hashToken } from './auth.js';
+import { buildApp } from '../app.js';
+import type { AppDeps } from '../app.js';
+import { hashToken } from '../auth.js';
 import {
   InMemoryAllowList,
   InMemoryApprovalPort,
@@ -40,9 +40,9 @@ import {
   testClock,
   testIds,
 } from './fakes.js';
-import { InMemoryIdempotencyStore } from './idempotency.js';
-import { FixedWindowRateLimiter } from './rate-limit.js';
-import type { AccessPointScope, ApiDeps } from './ports.js';
+import { InMemoryIdempotencyStore } from '../idempotency.js';
+import { FixedWindowRateLimiter } from '../rate-limit.js';
+import type { AccessPointScope, ApiDeps } from '../ports.js';
 import type { FastifyInstance } from 'fastify';
 
 /**

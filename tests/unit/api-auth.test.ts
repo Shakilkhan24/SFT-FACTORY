@@ -35,7 +35,7 @@ import {
   buildHarness,
   cliHeaders,
   mutatingHeaders,
-} from '../../apps/api/src/harness.js';
+} from '../../apps/api/src/testing/harness.js';
 
 /**
  * A body the intents route accepts.

@@ -37,11 +37,14 @@ import { promisify } from 'node:util';
 import { describe, expect, it } from 'vitest';
 
 import {
-  createAdapter,
-  FakeProvider,
   guard,
   isConstructed,
 } from '../../packages/gateway/src/index.ts';
+import * as gatewayPublic from '../../packages/gateway/src/index.ts';
+import {
+  createFakeAdapter,
+  FakeProvider,
+} from '../../packages/gateway/src/testing.ts';
 
 import type { ProviderResponse } from '../../packages/contracts/src/index.ts';
 
@@ -219,7 +222,7 @@ const withScratch = async (
 };
 
 const BAD_IMPORT = [
-  "import { fake } from '../../packages/gateway/src/providers/fake.js';",
+  "import { AnthropicProvider as fake } from '../../packages/gateway/src/providers/anthropic.js';",
   '',
   'export const use = fake;',
   '',
@@ -270,7 +273,7 @@ describe('T-1.10 — INV-9’s provider boundary', () => {
       // gateway itself would not build — so this is proved on the real
       // tree.
       const result = await lint(repoRoot, [
-        'packages/gateway/src/providers/fake.ts',
+        'packages/gateway/src/providers/anthropic.ts',
       ]);
 
       expect(result.output).not.toContain('no-restricted-imports');
@@ -280,7 +283,7 @@ describe('T-1.10 — INV-9’s provider boundary', () => {
 
   describe('the runtime half', () => {
     it('a provider built by the FACTORY is accepted', () => {
-      const adapter = createAdapter('fake', 'alpha', {
+      const adapter = createFakeAdapter('alpha', {
         models: ['a-model'],
       });
 
@@ -330,6 +333,24 @@ describe('T-1.10 — INV-9’s provider boundary', () => {
       );
 
       expect(source).toContain('guard(provider)');
+    });
+  });
+
+  describe('RV-2 — the public API cannot produce a callable fake', () => {
+    it('the brand symbol and the branding function are not exported', () => {
+      // If the symbol were public, `Object.assign(x, { [ADAPTER_TOKEN]: true })`
+      // would forge a "factory-constructed" adapter from any object.
+      expect(Object.keys(gatewayPublic)).not.toContain('ADAPTER_TOKEN');
+      expect(Object.keys(gatewayPublic)).not.toContain('brandAdapter');
+      expect(Object.keys(gatewayPublic)).not.toContain('FakeProvider');
+    });
+
+    it('the production factory refuses the fake kind', () => {
+      // A routing policy that names `adapter: fake` cannot route a deployed
+      // factory's traffic to a fake model.
+      expect(() =>
+        gatewayPublic.createAdapter('fake' as never, 'alpha', {} as never),
+      ).toThrow(/no provider adapter named "fake"/);
     });
   });
 });

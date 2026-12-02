@@ -68,14 +68,26 @@
       }
     },
     {
-      "name": "production-never-imports-testkit",
+      "name": "production-never-imports-test-doubles",
       "severity": "error",
-      "comment": "Fakes live in @factory/testkit and may only be used by tests and tools.",
+      "comment": "Fakes are reachable only through each package's `testing` entrypoint, and only tests and tools may use it.",
       "from": {
-        "path": "^(packages/(?!testkit/)|apps/)"
+        "path": "^(packages|apps)/",
+        "pathNot": "(^packages/[^/]+/src/testing\\.ts$|^apps/[^/]+/src/testing/|/fakes/)"
       },
       "to": {
-        "path": "^packages/testkit/"
+        "path": "(^packages/[^/]+/src/testing\\.ts$|^apps/[^/]+/src/testing/|/fakes/)"
+      }
+    },
+    {
+      "name": "no-deep-imports-across-packages",
+      "severity": "error",
+      "comment": "Other packages are used through their barrel (index.ts) only, so internals such as the gateway's adapter branding stay private.",
+      "from": {
+        "path": "^(packages|apps)/([^/]+)/"
+      },
+      "to": {
+        "path": "^packages/(?!$2/)[^/]+/src/(?!index\\.ts$)"
       }
     },
     {
