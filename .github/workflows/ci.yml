@@ -112,6 +112,9 @@ jobs:
       - name: Concurrency tests
         run: pnpm test:concurrency $VITEST_REPORT --outputFile.junit=reports/concurrency.xml
 
+      - name: Integration tests (API and processes on Postgres)
+        run: pnpm test:integration $VITEST_REPORT --outputFile.junit=reports/integration.xml
+
       - name: Requirement coverage
         run: pnpm coverage-check
 
@@ -123,6 +126,74 @@ jobs:
           path: reports/
           if-no-files-found: warn
           retention-days: 14
+
+  smoke:
+    # RV-3's "done when": the factory image builds, the compose stack starts,
+    # and an intent created through the CLI reaches the dashboard's overview.
+    # No fakes: the built image, real Postgres, the real CLI.
+    name: smoke (compose)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      # Throwaway values for an ephemeral CI database; nothing real.
+      POSTGRES_PASSWORD: ci-postgres-not-a-secret
+      FACTORY_MIGRATOR_PASSWORD: ci-migrator-not-a-secret
+      FACTORY_API_DB_PASSWORD: ci-api-not-a-secret
+      FACTORY_WORKER_DB_PASSWORD: ci-worker-not-a-secret
+      FACTORY_ALLOWED_LOGINS: smoke-owner
+      FACTORY_IMAGE: factory:ci
+      COMPOSE: docker compose -f deploy/compose.yaml -f deploy/compose.smoke.yaml
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.8.1
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      # The smoke script runs on the host and seeds through @factory/store.
+      - name: Install and build the smoke driver
+        run: pnpm install --frozen-lockfile && pnpm typecheck
+
+      - name: Build the factory image
+        run: docker build -f deploy/Dockerfile --build-arg VCS_REF=${{ github.sha }} -t factory:ci .
+
+      - name: Start the stack
+        run: $COMPOSE up -d --no-build postgres migrate api worker
+
+      - name: Smoke test
+        env:
+          FACTORY_SMOKE_API_URL: http://127.0.0.1:3001
+          FACTORY_SMOKE_WORKER_URL: http://127.0.0.1:3002
+          FACTORY_SMOKE_LOGIN: smoke-owner
+          FACTORY_SMOKE_CLI: '["docker","compose","-f","deploy/compose.yaml","-f","deploy/compose.smoke.yaml","run","--rm","-T","cli"]'
+          FACTORY_OWNER_DATABASE_URL: postgresql://factory_migrator:ci-migrator-not-a-secret@127.0.0.1:55432/factory
+          FACTORY_DB_ROLE_MODE: assume
+        run: node tools/smoke.ts
+
+      - name: Graceful stop
+        run: |
+          $COMPOSE stop -t 20 api worker
+          for service in api worker; do
+            code=$($COMPOSE ps -a --format '{{.ExitCode}}' "$service")
+            echo "$service exited $code"
+            test "$code" = 0
+          done
+
+      - name: Logs
+        if: failure()
+        run: $COMPOSE logs --no-color
+
+      - name: Tear down
+        if: always()
+        run: $COMPOSE down -v
 
   oracle-guard:
     name: oracle-guard

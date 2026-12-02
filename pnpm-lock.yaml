@@ -65,6 +65,9 @@ importers:
       fast-check:
         specifier: 3.22.0
         version: 3.22.0
+      fastify:
+        specifier: 5.12.8
+        version: 5.12.8
       js-yaml:
         specifier: 4.1.0
         version: 4.1.0
@@ -86,6 +89,15 @@ importers:
       '@factory/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@factory/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
+      '@factory/orchestrator':
+        specifier: workspace:*
+        version: link:../../packages/orchestrator
+      '@factory/store':
+        specifier: workspace:*
+        version: link:../../packages/store
       '@fastify/cookie':
         specifier: ^11.1.5
         version: 11.1.5
@@ -132,6 +144,21 @@ importers:
       vite:
         specifier: 6.0.5
         version: 6.0.5(@types/node@22.9.0)
+
+  apps/worker:
+    dependencies:
+      '@factory/orchestrator':
+        specifier: workspace:*
+        version: link:../../packages/orchestrator
+      '@factory/store':
+        specifier: workspace:*
+        version: link:../../packages/store
+      pino:
+        specifier: 10.4.0
+        version: 10.4.0
+      zod:
+        specifier: 3.23.8
+        version: 3.23.8
 
   packages/artefacts:
     dependencies:

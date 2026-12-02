@@ -382,6 +382,39 @@ export interface TaskCurrentTable {
   summary: Generated<Json>;
 }
 
+/** Browser sessions for the dashboard (migration 0003). */
+export interface ApiSessionsTable {
+  id: string;
+  login: string;
+  csrf_token: string;
+  expires_at: Timestamp;
+  created_at: Generated<Timestamp>;
+}
+
+/** CLI tokens, stored only as `sha256:<hex>` (migration 0003). */
+export interface CliTokensTable {
+  id: string;
+  token_hash: string;
+  login: string;
+  scopes: TextArray;
+  expires_at: Timestamp;
+  revoked_at: Timestamp | null;
+  created_by: string;
+  created_at: Generated<Timestamp>;
+}
+
+/** The recorded result of an Idempotency-Key request (migration 0003). */
+export interface ApiIdempotencyTable {
+  login: string;
+  key: string;
+  method: string;
+  path: string;
+  status: number;
+  body: Json;
+  request_id: string;
+  created_at: Generated<Timestamp>;
+}
+
 /**
  * The `factory` schema, as Kysely sees it.
  */
@@ -408,6 +441,9 @@ export interface FactoryDatabase {
   kill_switch: KillSwitchTable;
   projection_cursors: ProjectionCursorsTable;
   task_current: TaskCurrentTable;
+  api_sessions: ApiSessionsTable;
+  cli_tokens: CliTokensTable;
+  api_idempotency: ApiIdempotencyTable;
 }
 
 export type SelectedEvents = Selectable<EventsTable>;

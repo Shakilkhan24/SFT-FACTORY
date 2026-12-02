@@ -9,7 +9,7 @@
     "node": ">=22.0.0"
   },
   "scripts": {
-    "ci": "pnpm typecheck && pnpm lint && pnpm lint:deps && pnpm schemas:check && pnpm capabilities:check && pnpm ddl:check && pnpm ddl:oracle && pnpm test && pnpm test:acceptance && pnpm test:invariants && pnpm test:redteam && pnpm test:fault && pnpm test:concurrency && pnpm coverage-check",
+    "ci": "pnpm typecheck && pnpm lint && pnpm lint:deps && pnpm schemas:check && pnpm capabilities:check && pnpm ddl:check && pnpm ddl:oracle && pnpm test && pnpm test:acceptance && pnpm test:invariants && pnpm test:redteam && pnpm test:fault && pnpm test:concurrency && pnpm test:integration && pnpm coverage-check",
     "lint": "eslint .",
     "lint:deps": "depcruise --config .dependency-cruiser.json .",
     "typecheck": "tsc --build --verbose",
@@ -26,6 +26,7 @@
     "test:redteam": "vitest run tests/redteam --passWithNoTests",
     "test:fault": "vitest run tests/fault --passWithNoTests",
     "test:concurrency": "vitest run tests/concurrency --passWithNoTests",
+    "test:integration": "vitest run tests/integration --passWithNoTests",
     "test:e2e": "vitest run tests/e2e --passWithNoTests",
     "test:e2e:browser": "playwright test",
     "coverage-check": "node tools/coverage-check.mjs",
@@ -51,6 +52,7 @@
     "dependency-cruiser": "18.7.2",
     "eslint": "9.15.0",
     "fast-check": "3.22.0",
+    "fastify": "5.12.8",
     "js-yaml": "4.1.0",
     "typescript": "5.6.3",
     "typescript-eslint": "8.15.0",

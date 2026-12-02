@@ -287,7 +287,11 @@ export interface KillSwitch {
  * `202 {taskId}`".
  */
 export interface IntentIntake {
-  /** Record an intent and return the task id. */
+  /**
+   * Record an intent as a new task. Refuses when the factory cannot accept
+   * work (for example, no definition is applied). Returns what the task was
+   * created with, so the access-point event can carry it.
+   */
   record(intent: {
     readonly repo: string;
     readonly source:
@@ -295,7 +299,18 @@ export interface IntentIntake {
       | { readonly kind: 'manual'; readonly title: string; readonly body: string };
     readonly workflow?: string;
     readonly budgetUsdMicros?: number;
-  }): Promise<{ readonly taskId: string }>;
+    /** The human who asked. */
+    readonly identity: string;
+    /** The request id, which becomes the task's correlation id. */
+    readonly correlationId: string;
+  }): Promise<PortResult<RecordedIntent>>;
+}
+
+/** The task an intent created. */
+export interface RecordedIntent {
+  readonly taskId: string;
+  readonly workflow: string;
+  readonly budgetUsdMicros: number;
 }
 
 /**

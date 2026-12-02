@@ -23,6 +23,11 @@
       "description": "Major upgrades need a human decision.",
       "matchUpdateTypes": ["major"],
       "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Pin container base images by digest (deploy/Dockerfile, the toolchain Dockerfile, compose), so a build is reproducible.",
+      "matchDatasources": ["docker"],
+      "pinDigests": true
     }
   ]
 }

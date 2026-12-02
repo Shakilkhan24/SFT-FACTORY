@@ -1,0 +1,16 @@
+# Only what deploy/Dockerfile copies is needed; everything else stays out of
+# the build context (faster builds, and nothing local leaks into an image).
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+.git
+.github
+reports
+baselines
+calibration
+docs
+tests
+tools
+schemas
+**/.env
+**/.env.*

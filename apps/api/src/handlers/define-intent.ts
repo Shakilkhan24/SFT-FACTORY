@@ -53,13 +53,18 @@ interface IntentAccepted {
   readonly taskId: string;
 }
 
+interface Recorded extends IntentAccepted {
+  readonly workflow: string;
+  readonly budgetUsdMicros: number;
+}
+
 /**
  * Build AP-1's handler.
  *
  * @param deps the app's dependencies
  */
 export const defineIntent = (deps: ApiDeps): RouteHandler => {
-  return async (ctx): Promise<ReturnType<typeof handled<IntentAccepted>>> => {
+  return async (ctx): Promise<ReturnType<typeof handled<Recorded>>> => {
     // ---- the kill switch ------------------------------------------------
     //
     // Checked first: an engaged switch refuses intake, and a refusal must
@@ -85,19 +90,21 @@ export const defineIntent = (deps: ApiDeps): RouteHandler => {
           source: body.source.kind,
           repo: body.repo,
           taskId: value.taskId,
+          workflow: value.workflow,
+          budgetUsdMicros: value.budgetUsdMicros,
         }),
       },
-      async () => {
-        const recorded = await deps.intents.record({
+      async () =>
+        deps.intents.record({
           repo: body.repo,
           source: body.source,
           ...(body.workflow === undefined ? {} : { workflow: body.workflow }),
           ...(body.budgetUsdMicros === undefined
             ? {}
             : { budgetUsdMicros: body.budgetUsdMicros }),
-        });
-        return { ok: true, value: { taskId: recorded.taskId } };
-      },
+          identity: ctx.login,
+          correlationId: ctx.requestId,
+        }),
       202,
     );
   };
