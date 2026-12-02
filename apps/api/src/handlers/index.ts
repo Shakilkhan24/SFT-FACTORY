@@ -205,7 +205,20 @@ const healthz = (): RegisteredRoute['handler'] => {
  */
 const readyz = (deps: ApiDeps): RegisteredRoute['handler'] => {
   return async (): Promise<ReturnType<typeof handled>> => {
-    const engaged = await deps.killSwitch.isEngaged();
+    let engaged: boolean;
+    try {
+      engaged = await deps.killSwitch.isEngaged();
+    } catch {
+      // The switch could not be read, so neither can anything else the
+      // process needs: up, but not ready.
+      return refused({
+        type: 'about:blank',
+        title: 'Dependency unavailable',
+        status: 503,
+        detail: 'the database is unreachable — this process is up but cannot serve',
+        code: 'conflict',
+      });
+    }
     if (engaged) {
       return refused({
         type: 'about:blank',

@@ -112,6 +112,9 @@ jobs:
       - name: Concurrency tests
         run: pnpm test:concurrency $VITEST_REPORT --outputFile.junit=reports/concurrency.xml
 
+      - name: Integration tests (API and processes on Postgres)
+        run: pnpm test:integration $VITEST_REPORT --outputFile.junit=reports/integration.xml
+
       - name: Requirement coverage
         run: pnpm coverage-check
 

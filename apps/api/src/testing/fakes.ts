@@ -35,6 +35,8 @@ import type {
   EventSink,
   InspectionPort,
   IntentIntake,
+  PortResult,
+  RecordedIntent,
   InterventionPort,
   KillSwitch,
   ReviewPort,
@@ -245,6 +247,7 @@ export class InMemoryIntentIntake implements IntentIntake {
     readonly source: unknown;
     readonly workflow?: string;
     readonly budgetUsdMicros?: number;
+    readonly identity: string;
   }[] = [];
 
   #next = 1;
@@ -254,14 +257,22 @@ export class InMemoryIntentIntake implements IntentIntake {
     readonly source: unknown;
     readonly workflow?: string;
     readonly budgetUsdMicros?: number;
-  }): Promise<{ readonly taskId: string }> {
+    readonly identity: string;
+    readonly correlationId: string;
+  }): Promise<PortResult<RecordedIntent>> {
     this.#recorded.push(intent);
     const taskId = `task-${String(this.#next).padStart(6, '0')}`;
     this.#next += 1;
-    return Promise.resolve({ taskId });
+    return Promise.resolve({
+      ok: true,
+      value: {
+        taskId,
+        workflow: intent.workflow ?? 'feature',
+        budgetUsdMicros: intent.budgetUsdMicros ?? 0,
+      },
+    });
   }
 
-  /** The intents that were recorded. */
   public get recorded(): readonly {
     readonly repo: string;
     readonly source: unknown;

@@ -147,6 +147,26 @@ export class MigrationChecksumMismatchError extends Error {
 export const migrate = async (
   db: Kysely<FactoryDatabase>,
   directory: string,
+): Promise<MigrateResult> =>
+  // Concurrent deploys must not race: each would see a migration as pending
+  // and the loser would fail on the ledger's primary key. A session-level
+  // advisory lock, held on one dedicated connection for the whole run,
+  // serialises them; the second run then finds everything already applied.
+  db.connection().execute(async (connection) => {
+    await sql`SELECT pg_advisory_lock(hashtext(${MIGRATION_LOCK}))`.execute(connection);
+    try {
+      return await migrateLocked(connection, directory);
+    } finally {
+      await sql`SELECT pg_advisory_unlock(hashtext(${MIGRATION_LOCK}))`.execute(connection);
+    }
+  });
+
+/** The advisory-lock name every migration run takes. */
+export const MIGRATION_LOCK = 'factory.migrations';
+
+const migrateLocked = async (
+  db: Kysely<FactoryDatabase>,
+  directory: string,
 ): Promise<MigrateResult> => {
   await ensureLedger(db);
 

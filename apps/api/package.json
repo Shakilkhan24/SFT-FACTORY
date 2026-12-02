@@ -18,12 +18,19 @@
     }
   },
   "scripts": {
-    "typecheck": "tsc --build"
+    "typecheck": "tsc --build",
+    "start": "node dist/main.js"
   },
   "dependencies": {
     "@factory/contracts": "workspace:*",
+    "@factory/domain": "workspace:*",
+    "@factory/orchestrator": "workspace:*",
+    "@factory/store": "workspace:*",
     "@fastify/cookie": "^11.1.5",
     "fastify": "5.12.8",
     "zod": "3.23.8"
+  },
+  "bin": {
+    "factory-api": "./dist/main.js"
   }
 }
