@@ -27,7 +27,7 @@
  *
  * This environment has no Docker daemon, so the Postgres-backed test
  * **skips** locally and runs in CI. The detection logic is **pure** —
- * `verifyChainLinks` in `@factory/eventlog` — so it is proven here
+ * `verifyChainLinks` in `@factory/store` — so it is proven here
  * without one. The Postgres verifier is a SELECT followed by a call to
  * the same function, so the two differ only in where the links come
  * from.
@@ -43,7 +43,7 @@ import {
   verdictLines,
   type ChainVerdict,
 } from '../../apps/cli/src/audit.ts';
-import { chainHash } from '@factory/eventlog';
+import { chainHash } from '@factory/store';
 
 /**
  * An event envelope, in the shape the chain hashes.
@@ -158,7 +158,7 @@ const verify = async (
     readonly envelope: Record<string, unknown>;
   }[],
 ): Promise<ChainVerdict> => {
-  const { verifyChainLinks } = await import('@factory/eventlog');
+  const { verifyChainLinks } = await import('@factory/store');
   const result = verifyChainLinks(links);
   return {
     ok: result.ok,

@@ -13,11 +13,13 @@ import { describe, expect, it } from 'vitest';
 
 import {
   CANONICAL_GIT_CONFIG,
-  InMemoryWorkspaceStore,
   SnapshotBuilder,
+} from '../../packages/sandbox/src/index.ts';
+import {
+  InMemoryWorkspaceStore,
   SpySpawn,
   buildTar,
-} from '../../packages/isolation/src/index.ts';
+} from '../../packages/sandbox/src/testing.ts';
 
 const SHA = 'a'.repeat(40);
 const OTHER_SHA = 'b'.repeat(40);

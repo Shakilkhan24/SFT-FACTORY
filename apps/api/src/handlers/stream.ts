@@ -60,7 +60,7 @@
  * Node response, and its `close` event is the signal.
  */
 
-import type { RouteHandler } from '../app.js';
+import type { RouteHandler } from '../route-types.js';
 import type { ApiDeps } from '../ports.js';
 import { hijacked } from '../ports.js';
 import type { ClassifiedEvent, StreamSource } from '../stream.js';

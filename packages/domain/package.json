@@ -1,0 +1,22 @@
+{
+  "name": "@factory/domain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "development": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --build"
+  },
+  "description": "Pure domain logic: task/node state machines and the deterministic policy engine. No I/O.",
+  "dependencies": {
+    "@factory/contracts": "workspace:*"
+  }
+}

@@ -23,7 +23,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { RedactionRegistry } from '../../packages/credentials/src/index.ts';
+import { RedactionRegistry } from '../../packages/broker/src/credentials/index.ts';
 
 import {
   STRUCTURAL_RULE,

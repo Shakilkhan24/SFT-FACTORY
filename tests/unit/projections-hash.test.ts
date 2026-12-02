@@ -16,7 +16,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { rowDigest, rowsDigest } from '@factory/projections';
+import { rowDigest, rowsDigest } from '@factory/store';
 
 describe('projections · the digest', () => {
   it('is stable for the same rows', () => {

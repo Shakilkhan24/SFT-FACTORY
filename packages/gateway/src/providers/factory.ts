@@ -30,11 +30,9 @@
 import type { ProviderAdapter } from '@factory/contracts';
 
 import { AnthropicProvider } from './anthropic.js';
-import { FakeProvider } from './fake.js';
 import { OpenAiCompatibleProvider } from './openai-compatible.js';
 
 export { AnthropicProvider } from './anthropic.js';
-export { FakeProvider } from './fake.js';
 export { OpenAiCompatibleProvider } from './openai-compatible.js';
 
 /**
@@ -61,7 +59,7 @@ export interface ConstructedAdapter extends ProviderAdapter {
  * `providers:` map (pack 03 §4.6: `providers: { anthropic: { adapter:
  * anthropic } }`).
  */
-export type AdapterKind = 'anthropic' | 'openai-compatible' | 'fake';
+export type AdapterKind = 'anthropic' | 'openai-compatible';
 
 /**
  * The options for the Anthropic adapter.
@@ -90,49 +88,11 @@ export interface OpenAiCompatibleAdapterOptions {
 }
 
 /**
- * The options for the fake adapter.
- */
-export interface FakeAdapterOptions {
-  /**
-   * The model ids the fake offers.
-   *
-   * Optional: a test that does not care about the catalogue gets the
-   * **default** list, which is the corpus's example ids. A test that
-   * *does* care — the models check, say — names its own, and the
-   * gateway then refuses the models the fake does not offer.
-   */
-  readonly models?: readonly string[];
-  readonly usage?: {
-    readonly tokensIn: number;
-    readonly tokensOut: number;
-    readonly cacheRead?: number;
-    readonly cacheWrite?: number;
-  };
-  readonly error?: Error;
-  readonly nativeStructuredOutput?: boolean;
-  readonly structuredAnswer?: unknown;
-  readonly health?: 'healthy' | 'degraded' | 'unavailable';
-}
-
-/**
- * The model ids the fake offers when a test does not name any.
- *
- * These are the corpus's **example** ids — they are test fixtures, not
- * real models, and they live here because the fake is the test's
- * adapter. The gateway's own source names no model id (INV-9).
- */
-export const DEFAULT_FAKE_MODELS: readonly string[] = [
-  'test-model-small',
-  'test-model-large',
-];
-
-/**
  * The options for one adapter.
  */
 export type AdapterOptions =
   | AnthropicAdapterOptions
-  | OpenAiCompatibleAdapterOptions
-  | FakeAdapterOptions;
+  | OpenAiCompatibleAdapterOptions;
 
 /**
  * Construct an adapter.
@@ -174,24 +134,6 @@ export const createAdapter = (
           apiKey: o.apiKey,
           transport: o.transport,
           ...(o.maxTokens === undefined ? {} : { maxTokens: o.maxTokens }),
-        }),
-      );
-    }
-    case 'fake': {
-      const o = options as FakeAdapterOptions;
-      return withToken(
-        new FakeProvider({
-          id,
-          models: o.models ?? DEFAULT_FAKE_MODELS,
-          ...(o.usage === undefined ? {} : { usage: o.usage }),
-          ...(o.error === undefined ? {} : { error: o.error }),
-          ...(o.nativeStructuredOutput === undefined
-            ? {}
-            : { nativeStructuredOutput: o.nativeStructuredOutput }),
-          ...(o.structuredAnswer === undefined
-            ? {}
-            : { structuredAnswer: o.structuredAnswer }),
-          ...(o.health === undefined ? {} : { health: o.health }),
         }),
       );
     }
@@ -243,3 +185,14 @@ export const isConstructed = (adapter: ProviderAdapter): boolean =>
   typeof adapter === 'object' &&
   adapter !== null &&
   (adapter as Partial<ConstructedAdapter>)[ADAPTER_TOKEN] === true;
+
+/**
+ * Brand an adapter as factory-constructed.
+ *
+ * Exists only for the gateway's own `testing` entrypoint, which builds the
+ * fake provider. It is not re-exported from the package barrel, and the
+ * dependency rules forbid other packages from deep-importing this module,
+ * so production code outside the gateway cannot reach it.
+ */
+export const brandAdapter = <T extends ProviderAdapter>(adapter: T): ConstructedAdapter =>
+  withToken(adapter);

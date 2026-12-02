@@ -74,13 +74,6 @@ import {
   CancelPath,
   ExecutionLoop,
   ExecutorRegistry,
-  FakeCredentialReclaimer,
-  FakeEnvironmentRegistry,
-  FakeExecutor,
-  FakeHarnessAdapter,
-  FakeStateSink,
-  InMemoryLeaseStore,
-  InMemoryRunStore,
   NEVER_CANCELLED,
   RESUME_FAILED_TRIGGER,
   ResumePath,
@@ -89,6 +82,15 @@ import {
   type ReadyNode,
   type StageRunRequest,
 } from '@factory/orchestrator';
+import {
+  FakeCredentialReclaimer,
+  FakeEnvironmentRegistry,
+  FakeExecutor,
+  FakeHarnessAdapter,
+  FakeStateSink,
+  InMemoryLeaseStore,
+  InMemoryRunStore,
+} from '@factory/orchestrator/testing';
 
 import {
   createDatabase,
@@ -97,7 +99,7 @@ import {
   type FactoryDatabase,
   type Kysely,
   sql,
-} from '../../packages/db/src/index.ts';
+} from '../../packages/store/src/db/index.ts';
 import { PostgresRunRecordStore } from '../../packages/artefacts/src/index.ts';
 import { postgresAvailable, migrationsDir } from '../helpers/eventlog.ts';
 import { createPostgres, type Postgres } from '../helpers/postgres.ts';
@@ -118,21 +120,12 @@ const repoRoot = resolve(import.meta.dirname, '..', '..');
  *
  * The worker is a **source** file, run by Node's native type-stripping. It
  * imports the packages by their bare `@factory/*` specifiers, which
- * `tools/compiled-resolver.mjs` maps to the compiled `dist/` output — so
- * the packages must have been built. When the build has not run, the kill
+ * resolve through each package's `default` export condition to its compiled
+ * `dist/` output — so the packages must have been built. When the build has not run, the kill
  * half **skips** rather than failing: a missing build is a missing
  * prerequisite, and the suite says so instead of pretending.
  */
 const workerPath = join(repoRoot, 'tools', 'fault-worker.ts');
-
-/**
- * The resolver hook.
- *
- * Without it, `@factory/db` resolves to `packages/db/src/index.ts`, whose
- * own `./connection.js` specifiers Node does not rewrite — so the worker
- * would die before it started, and the kill would be measuring nothing.
- */
-const resolverPath = join(repoRoot, 'tools', 'compiled-resolver.mjs');
 
 /**
  * The lease the killed worker holds.
@@ -263,8 +256,6 @@ describe('A0.5 · a worker killed mid-run leaves an explicit, not a silent, stat
     const child = spawn(
       process.execPath,
       [
-        '--import',
-        resolverPath,
         workerPath,
         '--connection-string',
         postgres.superuserUrl,
@@ -545,8 +536,6 @@ describe('A0.5 · a worker killed mid-run leaves an explicit, not a silent, stat
     const child = spawn(
       process.execPath,
       [
-        '--import',
-        resolverPath,
         workerPath,
         '--connection-string',
         postgres.superuserUrl,

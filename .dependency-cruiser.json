@@ -3,102 +3,200 @@
   "forbidden": [
     {
       "name": "pure-packages-have-no-io",
-      "comment": "HR-7 / pack 02 section 3: contracts, core, policy, state, context/assembler, review scorer+panel and merge rules are PURE. No node:fs/net/child_process, no pg, no network, no clock, no randomness except injected.",
+      "severity": "error",
+      "comment": "contracts and domain are pure: no filesystem, network or process access.",
       "from": {
-        "path": "^packages/(contracts|core|policy|state|context|review|merge)/"
+        "path": "^packages/(contracts|domain)/"
       },
       "to": {
         "path": "^(node:)?(fs|net|child_process|dgram|http|https|tls|dns|zlib|worker_threads)$"
-      },
-      "severity": "error"
+      }
     },
     {
       "name": "pure-packages-have-no-io-subpaths",
-      "comment": "HR-7: the same ban, including subpath imports such as node:fs/promises.",
+      "severity": "error",
+      "comment": "Same as above, for subpath imports such as node:fs/promises.",
       "from": {
-        "path": "^packages/(contracts|core|policy|state|context|review|merge)/"
+        "path": "^packages/(contracts|domain)/"
       },
       "to": {
         "path": "^(node:)?(fs|net|child_process|dgram|http|https|tls|dns|zlib|worker_threads)/"
-      },
-      "severity": "error"
+      }
     },
     {
       "name": "pure-packages-have-no-db-client",
-      "comment": "HR-7: a pure package may not depend on a database driver or the event log.",
+      "severity": "error",
+      "comment": "Pure code never reaches the persistence layer.",
       "from": {
-        "path": "^packages/(contracts|core|policy|state|context|review|merge)/"
+        "path": "^packages/(contracts|domain)/"
       },
       "to": {
-        "path": "^packages/(db|eventlog)/"
-      },
-      "severity": "error"
+        "path": "^packages/store/"
+      }
     },
     {
       "name": "pure-packages-no-external-dependencies",
-      "comment": "HR-7: a pure package may not import a third-party module that performs I/O (network clients, fs wrappers, SDK clients).",
+      "severity": "error",
+      "comment": "Pure code takes no runtime dependency on drivers or HTTP clients.",
       "from": {
-        "path": "^packages/(contracts|core|policy|state|context|review|merge)/"
+        "path": "^packages/(contracts|domain)/"
       },
       "to": {
         "path": "^(pg|kysely|axios|node-fetch|undici|dockerode|ioredis|redis)$"
-      },
-      "severity": "error"
+      }
     },
     {
       "name": "packages-never-import-apps",
-      "comment": "pack 02 section 3: packages never import apps/*.",
+      "severity": "error",
+      "comment": "Apps compose packages, never the reverse.",
       "from": {
         "path": "^packages/"
       },
       "to": {
         "path": "^apps/"
-      },
-      "severity": "error"
+      }
     },
     {
       "name": "apps-never-import-apps",
-      "comment": "pack 02 section 3: apps/* wire packages together; they do not import each other. An app MAY import its OWN modules — `$1` is the source app's name, so only a DIFFERENT app is forbidden.",
+      "severity": "error",
+      "comment": "Each app is a separate process; share code through packages.",
       "from": {
         "path": "^apps/([^/]+)/"
       },
       "to": {
         "path": "^apps/(?!$1/)"
+      }
+    },
+    {
+      "name": "production-never-imports-test-doubles",
+      "severity": "error",
+      "comment": "Fakes are reachable only through each package's `testing` entrypoint, and only tests and tools may use it.",
+      "from": {
+        "path": "^(packages|apps)/",
+        "pathNot": "(^packages/[^/]+/src/testing\\.ts$|^apps/[^/]+/src/testing/|/fakes/)"
       },
-      "severity": "error"
+      "to": {
+        "path": "(^packages/[^/]+/src/testing\\.ts$|^apps/[^/]+/src/testing/|/fakes/)"
+      }
+    },
+    {
+      "name": "no-deep-imports-across-packages",
+      "severity": "error",
+      "comment": "Other packages are used through their barrel (index.ts) only, so internals such as the gateway's adapter branding stay private.",
+      "from": {
+        "path": "^(packages|apps)/([^/]+)/"
+      },
+      "to": {
+        "path": "^packages/(?!$2/)[^/]+/src/(?!index\\.ts$)"
+      }
+    },
+    {
+      "name": "no-circular",
+      "severity": "error",
+      "comment": "Import cycles between modules make initialisation order fragile.",
+      "from": {},
+      "to": {
+        "circular": true
+      }
     },
     {
       "name": "contracts-imports-nothing-internal",
-      "comment": "pack 02 section 3: contracts imports nothing internal. `contracts` may import its OWN modules — the rule forbids it depending on any OTHER package, not on itself.",
+      "severity": "error",
+      "comment": "contracts is layer 0.",
       "from": {
         "path": "^packages/contracts/"
       },
       "to": {
         "path": "^packages/(?!contracts/)"
-      },
-      "severity": "error"
+      }
     },
     {
-      "name": "core-only-depends-on-contracts",
-      "comment": "pack 02 section 3: core -> contracts. core depends on no other internal package.",
+      "name": "domain-layer",
+      "severity": "error",
+      "comment": "Layer 1: pure domain logic over the contracts.",
       "from": {
-        "path": "^packages/core/"
+        "path": "^packages/domain/"
       },
       "to": {
-        "path": "^packages/(?!core/|contracts/)"
-      },
-      "severity": "error"
+        "path": "^packages/(?!(domain|contracts)/)"
+      }
     },
     {
-      "name": "orchestrator-may-not-import-apps",
-      "comment": "pack 02 section 3: orchestrator may import everything except apps.",
+      "name": "store-layer",
+      "severity": "error",
+      "comment": "Layer 1: persistence depends only on the contracts.",
+      "from": {
+        "path": "^packages/store/"
+      },
+      "to": {
+        "path": "^packages/(?!(store|contracts)/)"
+      }
+    },
+    {
+      "name": "sandbox-layer",
+      "severity": "error",
+      "comment": "Layer 1: isolation depends only on the contracts.",
+      "from": {
+        "path": "^packages/sandbox/"
+      },
+      "to": {
+        "path": "^packages/(?!(sandbox|contracts)/)"
+      }
+    },
+    {
+      "name": "gateway-layer",
+      "severity": "error",
+      "comment": "Layer 2: the model gateway records calls in the store.",
+      "from": {
+        "path": "^packages/gateway/"
+      },
+      "to": {
+        "path": "^packages/(?!(gateway|contracts|store)/)"
+      }
+    },
+    {
+      "name": "definition-layer",
+      "severity": "error",
+      "comment": "Layer 2: the definition store validates bundles with domain policy.",
+      "from": {
+        "path": "^packages/definition/"
+      },
+      "to": {
+        "path": "^packages/(?!(definition|contracts|domain|store)/)"
+      }
+    },
+    {
+      "name": "broker-layer",
+      "severity": "error",
+      "comment": "Layer 2: the tool and credential broker.",
+      "from": {
+        "path": "^packages/broker/"
+      },
+      "to": {
+        "path": "^packages/(?!(broker|contracts|domain|store)/)"
+      }
+    },
+    {
+      "name": "artefacts-layer",
+      "severity": "error",
+      "comment": "Layer 3: run artefacts (redaction uses the secret store).",
+      "from": {
+        "path": "^packages/artefacts/"
+      },
+      "to": {
+        "path": "^packages/(?!(artefacts|contracts|store|broker)/)"
+      }
+    },
+    {
+      "name": "orchestrator-layer",
+      "severity": "error",
+      "comment": "Layer 4: the orchestrator composes everything below it.",
       "from": {
         "path": "^packages/orchestrator/"
       },
       "to": {
-        "path": "^apps/"
-      },
-      "severity": "error"
+        "path": "^packages/(?!(orchestrator|contracts|domain|store|artefacts|broker|gateway|sandbox|definition)/)"
+      }
     }
   ],
   "options": {
@@ -106,7 +204,7 @@
       "path": "node_modules"
     },
     "exclude": {
-      "path": "(^|/)(node_modules|dist|coverage|\\.git|build/extract)/"
+      "path": "(^|/)(node_modules|dist|coverage|\\.git|build/extract)/|^docs/"
     },
     "tsPreCompilationDeps": true,
     "enhancedResolveOptions": {

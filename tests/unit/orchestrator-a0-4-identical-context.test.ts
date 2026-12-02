@@ -62,13 +62,15 @@ import { describe, expect, it } from 'vitest';
 import type { RoutingPolicy } from '@factory/contracts';
 import type { RunRecord } from '@factory/artefacts';
 import {
+  runHello,
+  type HelloContext,
+} from '@factory/orchestrator';
+import {
   FakeCredentialReclaimer,
   FakeEnvironmentRegistry,
   FakeStateSink,
   InMemoryRunStore,
-  runHello,
-  type HelloContext,
-} from '@factory/orchestrator';
+} from '@factory/orchestrator/testing';
 
 import { harness as artefactHarness } from '../helpers/artefacts.ts';
 import { THE_POLICY, buildGateway } from '../helpers/gateway.ts';

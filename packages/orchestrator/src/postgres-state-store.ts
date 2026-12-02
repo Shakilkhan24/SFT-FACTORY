@@ -14,13 +14,13 @@
  *    rolls back both. blueprint `09` §6: "State transitions and their events
  *    are written in one transaction."
  *
- * ## Why this file is not in `packages/state`
+ * ## Why this file is not in `packages/domain/src/state`
  *
  * pack 02 §3: "`policy`, `state`, `context`(assembler), `review`(scorer,
  * panel), `merge`(rules) are **pure**: no `node:fs/net/child_process`, no
  * `pg`, no network, no clock/randomness except injected".
  *
- * `packages/state` holds the machine — the tables, the guards, and
+ * `packages/domain/src/state` holds the machine — the tables, the guards, and
  * `transition()` — and the machine talks to storage through an interface
  * (`StateMachineStore`). This file is the Postgres implementation of that
  * interface, and it lives here because `orchestrator` "may import
@@ -33,19 +33,19 @@
  */
 
 import type { EventEnvelope, NewEvent, TaskState } from '@factory/contracts';
-import { type FactoryDatabase, type Kysely, sql, type Transaction } from '@factory/db';
-import { PostgresEventLog } from '@factory/eventlog';
+import { type FactoryDatabase, type Kysely, sql, type Transaction } from '@factory/store';
+import { PostgresEventLog } from '@factory/store';
 import type {
   LockedTaskContext,
   StateMachineStore,
-} from '@factory/state';
+} from '@factory/domain';
 
 export type {
   LockedTaskContext,
   StateMachineStore,
   TransitionOutcome,
   TransitionRequest,
-} from '@factory/state';
+} from '@factory/domain';
 
 /**
  * The options for a {@link PostgresStateMachineStore}.

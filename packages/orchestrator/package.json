@@ -3,10 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "main": "./src/index.ts",
+  "main": "./dist/index.js",
   "types": "./src/index.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "types": "./src/index.ts",
+      "development": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./src/testing.ts",
+      "development": "./src/testing.ts",
+      "default": "./dist/testing.js"
+    }
   },
   "scripts": {
     "typecheck": "tsc --build"
@@ -14,9 +23,7 @@
   "dependencies": {
     "@factory/artefacts": "workspace:*",
     "@factory/contracts": "workspace:*",
-    "@factory/core": "workspace:*",
-    "@factory/db": "workspace:*",
-    "@factory/eventlog": "workspace:*",
-    "@factory/state": "workspace:*"
+    "@factory/domain": "workspace:*",
+    "@factory/store": "workspace:*"
   }
 }

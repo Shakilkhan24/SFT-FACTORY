@@ -18,7 +18,7 @@
 
 import type { Approval } from '@factory/contracts';
 
-import { createDatabase, destroyDatabase, type FactoryRole } from '@factory/db';
+import { createDatabase, destroyDatabase, type FactoryRole } from '@factory/store';
 import {
   PostgresApprovalReader,
   PostgresDefinitionVersionStore,

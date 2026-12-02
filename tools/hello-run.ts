@@ -50,43 +50,45 @@
  *
  * ```
  * FACTORY_OWNER_DATABASE_URL=postgresql://… \
- *   node --import ./tools/compiled-resolver.mjs ./tools/hello-run.ts <taskId>
+ *   node ./tools/hello-run.ts <taskId>      (after `pnpm typecheck` builds dist/)
  * ```
  *
- * The `--import` flag installs the workspace resolution hook, which maps
- * `@factory/<name>` onto the **compiled** `packages/<name>/dist/index.js`.
- * Without it Node resolves `@factory/db` to the package's TypeScript
- * source, whose own `.js` specifiers it does not rewrite — and the run
- * dies with `ERR_MODULE_NOT_FOUND` on `packages/db/src/connection.js`. See
- * `tools/compiled-resolver.mjs` for why the packages point at source.
+ * Bare `@factory/*` specifiers resolve through each package's `default`
+ * export condition to its compiled `dist/`, so build first.
  *
  * The database must already be migrated (`factory db migrate`).
  */
 
-import { createDatabase, destroyDatabase, sql } from '@factory/db';
-import { PostgresEventLog } from '@factory/eventlog';
+import { createDatabase, destroyDatabase, sql } from '@factory/store';
+import { PostgresEventLog } from '@factory/store';
 import {
-  InMemoryObjectStore,
-  InMemoryRunRecordStore,
   InMemorySpool,
   RunArtifactStore,
 } from '@factory/artefacts';
+import {
+  InMemoryObjectStore,
+  InMemoryRunRecordStore,
+} from '@factory/artefacts/testing';
 import { type RoutingPolicy } from '@factory/contracts';
 import {
-  FakeBudgetLedger,
-  InMemoryModelCallStore,
   ModelGatewayImpl,
-  createAdapter,
   type PricingTable,
 } from '@factory/gateway';
 import {
-  FakeCredentialReclaimer,
-  FakeEnvironmentRegistry,
-  InMemoryRunStore,
+  createFakeAdapter,
+  FakeBudgetLedger,
+  InMemoryModelCallStore,
+} from '@factory/gateway/testing';
+import {
   runHello,
   type HelloContext,
   type StateSink,
 } from '@factory/orchestrator';
+import {
+  FakeCredentialReclaimer,
+  FakeEnvironmentRegistry,
+  InMemoryRunStore,
+} from '@factory/orchestrator/testing';
 
 /**
  * The routing policy the run runs under.
@@ -297,10 +299,10 @@ const main = async (): Promise<void> => {
     // The gateway, with the **fake** providers built through the
     // factory — the same path a real adapter takes, so the runtime
     // guard is exercised here too.
-    const alpha = createAdapter('fake', 'alpha', {
+    const alpha = createFakeAdapter('alpha', {
       models: ['test-model-small', 'test-model-large'],
     });
-    const beta = createAdapter('fake', 'beta', {
+    const beta = createFakeAdapter('beta', {
       models: ['test-model-small', 'test-model-large'],
     });
 

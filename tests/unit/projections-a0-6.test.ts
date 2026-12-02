@@ -31,15 +31,17 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  InMemoryCursorStore,
-  InMemoryEventSource,
   InMemoryProjectionStore,
   PROJECTOR_CURSOR,
   Projector,
-  ReplayingEventSource,
   rebuild,
   rowsDigest,
-} from '@factory/projections';
+} from '@factory/store';
+import {
+  InMemoryCursorStore,
+  InMemoryEventSource,
+  ReplayingEventSource,
+} from '@factory/store/testing';
 
 /**
  * A log with enough in it to exercise every projection.

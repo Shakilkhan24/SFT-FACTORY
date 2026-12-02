@@ -146,11 +146,9 @@ export {
 } from './mcp/protocol.js';
 
 export {
-  InMemoryInvocationStore,
-  type StoredInvocation,
-} from './fakes/in-memory-invocation-store.js';
-
-export {
   PostgresInvocationStore,
   type PostgresInvocationStoreOptions,
 } from './postgres/invocation-store.js';
+
+// The credential broker and secret store the ToolBroker mints from.
+export * from './credentials/index.js';

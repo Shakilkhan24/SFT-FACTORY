@@ -9,19 +9,13 @@
   ],
   "references": [
     {
+      "path": "../broker"
+    },
+    {
       "path": "../contracts"
     },
     {
-      "path": "../core"
-    },
-    {
-      "path": "../credentials"
-    },
-    {
-      "path": "../db"
-    },
-    {
-      "path": "../eventlog"
+      "path": "../store"
     }
   ]
 }

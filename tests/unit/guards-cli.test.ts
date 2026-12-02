@@ -93,7 +93,7 @@ describe('the guards at the CLI boundary (T-0.03)', () => {
   });
 
   it('A0.43 oracle-guard ACCEPTS a PR that touches no oracle path at all', async () => {
-    const result = await runCli(oracleGuard, ['--changed', 'packages/core/src/hash.ts'], {
+    const result = await runCli(oracleGuard, ['--changed', 'packages/contracts/src/core/hash.ts'], {
       HUMAN_AUTHORED: 'false',
       PR_LABELS: '',
     });
@@ -107,14 +107,14 @@ describe('the guards at the CLI boundary (T-0.03)', () => {
       const bodyFile = join(work, 'body.md');
       await writeFile(
         bodyFile,
-        ['## Ticket', '', '`T-1.01` — Contracts and core', '', '## Allowed-paths:', '', '- `packages/core/**`', ''].join(
+        ['## Ticket', '', '`T-1.01` — Contracts and core', '', '## Allowed-paths:', '', '- `packages/contracts/src/core/**`', ''].join(
           '\n',
         ),
         'utf8',
       );
 
       const result = await runCli(scopeGuard, ['--body-file', bodyFile], {
-        CHANGED_PATHS: 'packages/core/src/hash.ts\npackages/contracts/src/index.ts',
+        CHANGED_PATHS: 'packages/contracts/src/core/hash.ts\npackages/contracts/src/index.ts',
       });
 
       expect(result.exitCode).not.toBe(0);
@@ -130,12 +130,12 @@ describe('the guards at the CLI boundary (T-0.03)', () => {
       const bodyFile = join(work, 'body.md');
       await writeFile(
         bodyFile,
-        ['## Allowed-paths:', '', '- `packages/core/**`', '- `packages/contracts/**`', ''].join('\n'),
+        ['## Allowed-paths:', '', '- `packages/contracts/src/core/**`', '- `packages/contracts/**`', ''].join('\n'),
         'utf8',
       );
 
       const result = await runCli(scopeGuard, ['--body-file', bodyFile], {
-        CHANGED_PATHS: 'packages/core/src/hash.ts\npackages/contracts/src/index.ts',
+        CHANGED_PATHS: 'packages/contracts/src/core/hash.ts\npackages/contracts/src/index.ts',
       });
 
       expect(result.exitCode).toBe(0);
@@ -151,7 +151,7 @@ describe('the guards at the CLI boundary (T-0.03)', () => {
       await writeFile(bodyFile, ['## Ticket', '', '`T-1.01` — Contracts and core', ''].join('\n'), 'utf8');
 
       const result = await runCli(scopeGuard, ['--body-file', bodyFile], {
-        CHANGED_PATHS: 'packages/core/src/hash.ts',
+        CHANGED_PATHS: 'packages/contracts/src/core/hash.ts',
       });
 
       // A missing scope is an unbounded scope.

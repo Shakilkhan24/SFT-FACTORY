@@ -17,16 +17,18 @@
  * is missing.
  */
 
-import { RedactionRegistry } from '../../packages/credentials/src/index.ts';
+import { RedactionRegistry } from '../../packages/broker/src/credentials/index.ts';
 import {
-  InMemoryObjectStore,
-  InMemoryRunRecordStore,
   InMemorySpool,
   RunArtifactStore,
   buildRecord,
   type RecordParts,
   type RunRecord,
 } from '../../packages/artefacts/src/index.ts';
+import {
+  InMemoryObjectStore,
+  InMemoryRunRecordStore,
+} from '../../packages/artefacts/src/testing.ts';
 
 /**
  * The instant the fixtures' run starts.
@@ -121,7 +123,7 @@ export const THE_PARTS: RecordParts = {
     {
       kind: 'prompt',
       role: 'user',
-      text: 'Fix the failing test in packages/core.',
+      text: 'Fix the failing test in packages/contracts/src/core.',
       sha256: `sha256:${'d'.repeat(64)}`,
     },
     {

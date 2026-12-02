@@ -13,10 +13,12 @@ import { describe, expect, it } from 'vitest';
 
 import {
   CancelPath,
+} from '@factory/orchestrator';
+import {
   FakeCredentialReclaimer,
   FakeEnvironmentRegistry,
   FakeHarnessAdapter,
-} from '@factory/orchestrator';
+} from '@factory/orchestrator/testing';
 
 /**
  * A cancel path wired to the fakes.

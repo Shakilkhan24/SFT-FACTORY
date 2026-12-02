@@ -16,7 +16,7 @@ import { resolve } from 'node:path';
 
 import yaml from 'js-yaml';
 
-import { loadPolicyBundle, type LoadedPolicyBundle } from '@factory/policy';
+import { loadPolicyBundle, type LoadedPolicyBundle } from '@factory/domain';
 
 /**
  * The repository's `definition/` directory.

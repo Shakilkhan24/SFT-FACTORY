@@ -19,14 +19,16 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  InMemoryCursorStore,
-  InMemoryEventSource,
   InMemoryProjectionStore,
   PROJECTOR_CURSOR,
   Projector,
   rebuild,
   rowsDigest,
-} from '@factory/projections';
+} from '@factory/store';
+import {
+  InMemoryCursorStore,
+  InMemoryEventSource,
+} from '@factory/store/testing';
 
 /**
  * A log with a task's life, an approval and a model call in it.

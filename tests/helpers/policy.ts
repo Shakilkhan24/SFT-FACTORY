@@ -11,7 +11,7 @@ import { resolve } from 'node:path';
 
 import yaml from 'js-yaml';
 
-import { loadPolicyBundle, type LoadedPolicyBundle } from '../../packages/policy/src/index.ts';
+import { loadPolicyBundle, type LoadedPolicyBundle } from '../../packages/domain/src/policy/index.ts';
 
 const repoRoot = resolve(import.meta.dirname, '..', '..');
 

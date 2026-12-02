@@ -42,7 +42,7 @@
  * to it afterwards.
  */
 
-import { canonicalJsonOfUnknown, sha256 } from '@factory/core';
+import { canonicalJsonOfUnknown, sha256 } from '@factory/contracts';
 
 import type {
   RunRecord,

@@ -12,16 +12,13 @@
       "path": "../../packages/contracts"
     },
     {
-      "path": "../../packages/core"
+      "path": "../../packages/store"
     },
     {
-      "path": "../../packages/db"
+      "path": "../../packages/domain"
     },
     {
-      "path": "../../packages/definition"
-    },
-    {
-      "path": "../../packages/eventlog"
+      "path": "../../packages/orchestrator"
     }
   ]
 }

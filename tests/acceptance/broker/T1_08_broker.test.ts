@@ -41,13 +41,13 @@ import {
   type FactoryDatabase,
   type Kysely,
   sql,
-} from '../../../packages/db/src/index.ts';
+} from '../../../packages/store/src/db/index.ts';
 import {
   PostgresInvocationStore,
   ToolBroker,
   type InvocationRequest,
 } from '../../../packages/broker/src/index.ts';
-import { evaluate } from '../../../packages/policy/src/index.ts';
+import { evaluate } from '../../../packages/domain/src/policy/index.ts';
 import { postgresAvailable, migrationsDir } from '../../helpers/eventlog.ts';
 import { createPostgres, type Postgres } from '../../helpers/postgres.ts';
 import {

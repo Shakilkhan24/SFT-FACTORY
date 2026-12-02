@@ -41,7 +41,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { buildHarness } from '../../apps/api/src/harness.js';
+import { buildHarness } from '../../apps/api/src/testing/harness.js';
 import { bind } from '../../apps/api/src/handlers/index.js';
 import { handled } from '../../apps/api/src/ports.js';
 import type { RegisteredRoute } from '../../apps/api/src/app.js';

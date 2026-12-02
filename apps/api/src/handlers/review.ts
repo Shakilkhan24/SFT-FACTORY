@@ -32,7 +32,7 @@
  * is the largest artefact and the least often needed.
  */
 
-import type { RouteHandler } from '../app.js';
+import type { RouteHandler } from '../route-types.js';
 import type { ApiDeps } from '../ports.js';
 import { handled, refused } from '../ports.js';
 import { emitFor, notFound } from './shared.js';

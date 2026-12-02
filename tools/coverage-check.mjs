@@ -47,7 +47,7 @@ const locatePack = (explicit) => {
     ? [explicit]
     : [
         join(repoRoot, 'docs', 'pack'),
-        join(repoRoot, 'software-factory-pack', 'software-factory-pack'),
+        join(repoRoot, 'docs', 'blueprint'),
       ];
   for (const candidate of candidates) {
     if (existsSync(join(candidate, '06_MASTER_CHECKLIST_AND_COVERAGE.md'))) {
@@ -117,7 +117,7 @@ const main = async () => {
 
   const packDir = locatePack(argValue('--pack'));
   if (!packDir) {
-    console.error('FAIL  cannot locate the pack (docs/pack or software-factory-pack/software-factory-pack)');
+    console.error('FAIL  cannot locate the pack (docs/pack or docs/blueprint)');
     process.exit(1);
   }
 

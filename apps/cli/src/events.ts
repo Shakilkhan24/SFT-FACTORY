@@ -21,11 +21,11 @@ import {
   PostgresEventLog,
   checkEventLogHealth,
   type EventLogHealth,
-} from '@factory/eventlog';
+} from '@factory/store';
 
 import type { EventEnvelope } from '@factory/contracts';
 
-import { createDatabase, destroyDatabase } from '@factory/db';
+import { createDatabase, destroyDatabase } from '@factory/store';
 
 /**
  * The options for the `events` command group.

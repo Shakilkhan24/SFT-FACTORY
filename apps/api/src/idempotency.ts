@@ -30,7 +30,7 @@
  * route's result.
  */
 
-import { sha256 } from '@factory/core';
+import { sha256 } from '@factory/contracts';
 
 /**
  * The header name.

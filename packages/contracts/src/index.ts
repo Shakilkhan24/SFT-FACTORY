@@ -32,3 +32,6 @@ export * from './definitions.js';
 export * from './json-schema.js';
 export * from './schema-registry.js';
 export * from './export.js';
+
+// Shared, dependency-free utilities (ids, hashing, canonical JSON, clocks).
+export * from './core/index.js';

@@ -8,7 +8,7 @@
  * state machine's storage interface — the row lock, and the one transaction
  * that carries the state change and its event.
  *
- * The *machine* itself is in `@factory/state`, which is a **pure** package
+ * The *machine* itself is in `@factory/domain`, which is a **pure** package
  * (pack 02 §3): no `pg`, no network, no clock. The separation is what makes
  * the guards testable without a database.
  *
@@ -48,11 +48,6 @@ export {
   capsFromDefinition,
   type SchedulerOptions,
 } from './scheduler/scheduler.js';
-
-export {
-  InMemoryJobQueue,
-  type RecordingJobQueue,
-} from './scheduler/in-memory-job-queue.js';
 
 export {
   PostgresJobQueue,
@@ -180,21 +175,6 @@ export {
   type CancelDeps,
   type CancelOutcome,
 } from './runtime/cancel.js';
-
-export { InMemoryRunStore } from './runtime/fakes/in-memory-run-store.js';
-
-export { InMemoryLeaseStore } from './runtime/fakes/in-memory-lease-store.js';
-
-export {
-  FakeExecutor,
-  FakeHarnessAdapter,
-} from './runtime/fakes/fake-executor.js';
-
-export {
-  FakeCredentialReclaimer,
-  FakeEnvironmentRegistry,
-  FakeStateSink,
-} from './runtime/fakes/fake-reclaimers.js';
 
 /* -------------------------------------------------------------------------- */
 /* The `H.hello` workflow (checklist 03, T-1.17)                             */

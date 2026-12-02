@@ -27,8 +27,6 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  InMemoryCursorStore,
-  InMemoryEventSource,
   InMemoryProjectionStore,
   PROJECTOR_CURSOR,
   PostgresCursorStore,
@@ -36,9 +34,13 @@ import {
   Projector,
   rebuild,
   rowsDigest,
-} from '@factory/projections';
+} from '@factory/store';
+import {
+  InMemoryCursorStore,
+  InMemoryEventSource,
+} from '@factory/store/testing';
 
-import type { CursorStore, ProjectionStore } from '@factory/projections';
+import type { CursorStore, ProjectionStore } from '@factory/store';
 
 import { createEventLogHarness, postgresAvailable } from '../helpers/eventlog.ts';
 

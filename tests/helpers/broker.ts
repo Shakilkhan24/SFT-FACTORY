@@ -25,10 +25,9 @@ import type {
   ResolvedCredential,
   ToolCapability,
 } from '../../packages/contracts/src/index.ts';
-import { evaluate } from '../../packages/policy/src/index.ts';
+import { evaluate } from '../../packages/domain/src/policy/index.ts';
 import {
   InMemoryCapabilityRegistry,
-  InMemoryInvocationStore,
   ToolBroker,
   type BrokerClock,
   type BrokerEvent,
@@ -36,6 +35,9 @@ import {
   type InvocationRequest,
   type RegistryEntry,
 } from '../../packages/broker/src/index.ts';
+import {
+  InMemoryInvocationStore,
+} from '../../packages/broker/src/testing.ts';
 
 /**
  * The steps the broker reports, in the order it ran them.

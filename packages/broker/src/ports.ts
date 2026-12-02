@@ -203,7 +203,7 @@ export interface BrokerEvent {
  * The policy evaluation seam — broker step 5.
  *
  * The broker does not own the policy engine; the engine is pure and lives in
- * `@factory/policy`. But the broker must be able to **fail closed** if the
+ * `@factory/domain`. But the broker must be able to **fail closed** if the
  * engine misbehaves, so the seam is a narrow interface rather than a direct
  * call: a test can supply an engine that throws, and the broker must deny.
  */
@@ -303,7 +303,7 @@ export interface BrokerClock {
  * deterministic in tests and keeps the `inv` prefix in one place.
  *
  * It is the contracts' own `IdSource` shape, re-declared structurally so
- * that the broker does not depend on `@factory/core` for a one-method
+ * that the broker does not depend on `@factory/contracts` for a one-method
  * interface.
  */
 export interface BrokerIdSource {

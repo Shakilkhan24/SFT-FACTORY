@@ -36,8 +36,8 @@ import {
   buildHarness,
   cliHeaders,
   mutatingHeaders,
-} from '../../apps/api/src/harness.js';
-import type { Harness } from '../../apps/api/src/harness.js';
+} from '../../apps/api/src/testing/harness.js';
+import type { Harness } from '../../apps/api/src/testing/harness.js';
 
 /**
  * A pending approval, with the approver `alice`.

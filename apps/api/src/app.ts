@@ -32,7 +32,7 @@
  */
 
 import Fastify from 'fastify';
-import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
+import type { FastifyInstance, FastifyReply, FastifyRequest, FastifyServerOptions } from 'fastify';
 import cookie from '@fastify/cookie';
 import { z } from 'zod';
 
@@ -41,7 +41,7 @@ import { emit } from './events.js';
 import { IDEMPOTENCY_HEADER_NAME, type IdempotencyStore } from './idempotency.js';
 import { refusal, toProblemDocument, unauthenticated } from './problem.js';
 import type { Refusal } from './problem.js';
-import type { ApiDeps, HandlerResult } from './ports.js';
+import type { ApiDeps } from './ports.js';
 import { handled, refused } from './ports.js';
 import type { RateLimiter } from './rate-limit.js';
 import type { RouteSpec } from './routes.js';
@@ -59,50 +59,24 @@ export interface AppDeps {
   readonly rateLimiter: RateLimiter;
   /** The request id source — injected, so a test can pin it. */
   readonly nextRequestId: () => string;
+  /**
+   * Runs a mutating request's action, its event and its idempotency record
+   * as one unit (a database transaction in production). Defaults to running
+   * the work directly, which is what the in-memory test harness wants.
+   */
+  readonly unitOfWork?: <T>(work: () => Promise<T>) => Promise<T>;
 }
 
-/**
- * The request context the handlers receive.
- */
-export interface RequestContext {
-  /** The caller. */
-  readonly login: string;
-  /** How the caller authenticated. */
-  readonly via: 'session' | 'token';
-  /** The request id. */
-  readonly requestId: string;
-  /** The route's path parameters. */
-  readonly params: Readonly<Record<string, string>>;
-  /** The validated body, for the routes that take one. */
-  readonly body: unknown;
-  /** The query parameters. */
-  readonly query: Readonly<Record<string, unknown>>;
-  /** The raw request, for the SSE route. */
-  readonly request: FastifyRequest;
-  /** The reply, for the SSE route. */
-  readonly reply: FastifyReply;
-}
-
-/**
- * A route handler.
- */
-export type RouteHandler = (
-  ctx: RequestContext,
-) => Promise<HandlerResult<unknown>> | HandlerResult<unknown>;
-
-/**
- * The registered route, with its handler.
- */
-export interface RegisteredRoute extends RouteSpec {
-  readonly handler: RouteHandler;
-}
+export type { RegisteredRoute, RequestContext, RouteHandler } from './route-types.js';
+import type { RegisteredRoute } from './route-types.js';
 
 /**
  * The app's options.
  */
 export interface AppOptions {
   /** The logger. */
-  readonly logger?: boolean;
+  /** Fastify's logger: `false`, `true`, or pino options (level, redact, …). */
+  readonly logger?: FastifyServerOptions['logger'];
   /**
    * A hook called for each route the app registers.
    *
@@ -128,7 +102,12 @@ export const buildApp = async (
   deps: AppDeps,
   options: AppOptions = {},
 ): Promise<FastifyInstance> => {
-  const app = Fastify({ logger: options.logger ?? false });
+  const app = Fastify({
+    logger: options.logger ?? false,
+    // One id per request, used by the log lines and by the problem
+    // documents and events the request produces, so they can be joined.
+    genReqId: () => deps.nextRequestId(),
+  });
 
   // The cookie plugin — the browser's session credential is a cookie, so
   // the app must be able to read it. Registered before the routes, so
@@ -156,6 +135,11 @@ export const buildApp = async (
   app.setErrorHandler((error, request, reply) => {
     const requestId = requestIdOf(request);
     const refusalForError = refusalFor(error);
+    if (refusalForError.status >= 500) {
+      // A server fault: the client gets a problem document, and the
+      // operator gets the cause.
+      request.log.error({ err: error, requestId }, 'request failed');
+    }
     reply
       .status(refusalForError.status)
       .header('content-type', 'application/problem+json')
@@ -252,7 +236,7 @@ const registerOne = (
     method: route.method,
     url: toRouterPath(route.path),
     handler: async (request: FastifyRequest, reply: FastifyReply) => {
-      const requestId = deps.nextRequestId();
+      const requestId = request.id;
       (request as FastifyRequest & { requestId?: string }).requestId = requestId;
 
       // ---- 1. the rate limit ----------------------------------------
@@ -374,15 +358,28 @@ const registerOne = (
             return;
           }
 
-          const result = await route.handler({
-            login: auth.identity.login,
-            via: auth.identity.via,
-            requestId,
-            params: request.params as Record<string, string>,
-            body: parsed.value,
-            query: request.query as Record<string, unknown>,
-            request,
-            reply,
+          // The action, its access-point event and the idempotency record
+          // commit together or not at all.
+          const unitOfWork = deps.unitOfWork ?? (<T>(work: () => Promise<T>): Promise<T> => work());
+          const result = await unitOfWork(async () => {
+            const outcome = await route.handler({
+              login: auth.identity.login,
+              via: auth.identity.via,
+              requestId,
+              params: request.params as Record<string, string>,
+              body: parsed.value,
+              query: request.query as Record<string, unknown>,
+              request,
+              reply,
+            });
+            if (outcome.ok) {
+              await deps.idempotency.put(identity, {
+                status: outcome.status,
+                body: outcome.value,
+                requestId,
+              });
+            }
+            return outcome;
           });
 
           if (!result.ok) {
@@ -392,12 +389,6 @@ const registerOne = (
               .send(toProblemDocument(result.refusal, requestId));
             return;
           }
-
-          await deps.idempotency.put(identity, {
-            status: result.status,
-            body: result.value,
-            requestId,
-          });
           if (result.hijacked === true) {
             // The handler wrote the response itself. Sending a body
             // now would append a second document after its frames.

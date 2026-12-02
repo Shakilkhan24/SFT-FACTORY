@@ -31,6 +31,8 @@
  * the part a script would want to match on.
  */
 
+import { randomUUID } from 'node:crypto';
+
 /**
  * The base URL of the API.
  *
@@ -180,18 +182,13 @@ export interface ApiClient {
 }
 
 /**
- * The default idempotency key.
+ * The default idempotency key: a random UUID per call.
  *
- * A counter plus a random suffix. It has to be unique per **call**, not
- * per process — two calls in one process must not share a key, or the
- * second would be a replay of the first.
+ * The API keeps keys (per login) across restarts, so a key must never repeat
+ * across invocations either. A repeated key on the same route is a replay:
+ * the caller gets the old response and the new action silently never runs.
  */
-const defaultIdempotencyKey = (): string => {
-  const random = Math.random().toString(36).slice(2, 10);
-  const counter = (defaultIdempotencyKey as unknown as { count?: number }).count ?? 0;
-  (defaultIdempotencyKey as unknown as { count?: number }).count = counter + 1;
-  return `cli-${String(counter)}-${random}`;
-};
+const defaultIdempotencyKey = (): string => `cli-${randomUUID()}`;
 
 /**
  * Build the client.

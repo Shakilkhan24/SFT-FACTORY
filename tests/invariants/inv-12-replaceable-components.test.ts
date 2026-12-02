@@ -74,6 +74,7 @@
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
@@ -83,37 +84,45 @@ import {
   PostgresCursorStore,
   PostgresEventSource,
   PostgresProjectionStore,
-} from '../../packages/projections/src/index.ts';
+} from '../../packages/store/src/projections/index.ts';
 import {
   InMemoryEventSource,
-} from '../../packages/projections/src/fakes/index.ts';
+} from '../../packages/store/src/projections/fakes/index.ts';
 import {
-  InMemoryInvocationStore,
   PostgresInvocationStore,
 } from '../../packages/broker/src/index.ts';
 import {
-  InMemoryModelCallStore,
+  InMemoryInvocationStore,
+} from '../../packages/broker/src/testing.ts';
+import {
   PostgresModelCallStore,
 } from '../../packages/gateway/src/index.ts';
 import {
-  InMemoryCredentialLeaseStore,
-  PostgresCredentialLeaseStore,
-} from '../../packages/credentials/src/index.ts';
+  InMemoryModelCallStore,
+} from '../../packages/gateway/src/testing.ts';
 import {
-  InMemoryObjectStore,
-  InMemoryRunRecordStore,
+  PostgresCredentialLeaseStore,
+} from '../../packages/broker/src/credentials/index.ts';
+import {
+  InMemoryCredentialLeaseStore,
+} from '../../packages/broker/src/testing.ts';
+import {
   PostgresRunRecordStore,
   S3ObjectStore,
 } from '../../packages/artefacts/src/index.ts';
-import { PostgresEventLog } from '../../packages/eventlog/src/index.ts';
+import {
+  InMemoryObjectStore,
+  InMemoryRunRecordStore,
+} from '../../packages/artefacts/src/testing.ts';
+import { PostgresEventLog } from '../../packages/store/src/eventlog/index.ts';
 import {
   createDatabase,
   destroyDatabase,
   migrate,
   type FactoryDatabase,
   type Kysely,
-} from '../../packages/db/src/index.ts';
-import type { CredentialLease } from '../../packages/credentials/src/index.ts';
+} from '../../packages/store/src/db/index.ts';
+import type { CredentialLease } from '../../packages/broker/src/credentials/index.ts';
 import type { InvocationRecord } from '../../packages/broker/src/index.ts';
 import type { ModelCallRecord } from '../../packages/gateway/src/index.ts';
 import type { RunIndexEntry } from '../../packages/artefacts/src/index.ts';
@@ -1379,7 +1388,7 @@ describe('INV-12 · the gaps — the named ports without a pair', () => {
         markers: ['implements ScmAdapter', 'class ScmAdapter'],
         implementations: 0,
         reason:
-          '`packages/scm-github` is still the scaffold checklist 01 (T-0.02) left behind — it exports only `packageName`',
+          'the GitHub SCM adapter does not exist yet (revival plan RV-4)',
       },
       {
         port: 'CredentialBroker',
@@ -1393,7 +1402,7 @@ describe('INV-12 · the gaps — the named ports without a pair', () => {
         markers: ['implements ApprovalService', 'class ApprovalService'],
         implementations: 0,
         reason:
-          '`packages/approvals` is still the scaffold checklist 01 (T-0.02) left behind — it exports only `packageName`',
+          'the approval service does not exist yet (revival plan RV-7)',
       },
     ];
 
@@ -1433,7 +1442,7 @@ describe('INV-12 · the gaps — the named ports without a pair', () => {
     }[] = [
       {
         port: 'IsolationProvider',
-        package: 'packages/isolation',
+        package: 'packages/sandbox',
         markers: ['implements IsolationProvider', 'class IsolationProvider'],
       },
       {
@@ -1456,16 +1465,11 @@ describe('INV-12 · the gaps — the named ports without a pair', () => {
       ).toBe(0);
     }
 
-    // And two of the three are **scaffolds**: the package's `index.ts`
-    // exports only the package's name. That is what "not implemented"
-    // looks like in this repository, and the assertion proves the fact
-    // rather than trusting a hand-written list.
+    // The empty scaffold packages were deleted (revival plan RV-2) rather
+    // than left as placeholders, so "not implemented" now means the package
+    // does not exist. Assert that, so a half-created package is noticed.
     for (const packageName of ['scm-github', 'approvals']) {
-      const source = await readFile(
-        join(root, 'packages', packageName, 'src', 'index.ts'),
-        'utf8',
-      );
-      expect(source).toContain(`packageName = '${packageName}'`);
+      expect(existsSync(join(root, 'packages', packageName))).toBe(false);
     }
   });
 });

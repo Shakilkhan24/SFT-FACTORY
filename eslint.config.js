@@ -8,9 +8,7 @@ export default tseslint.config(
       '**/node_modules/**',
       '**/coverage/**',
       'build/extract/**',
-      'visualizer/**',
-      'software-factory-pack/**',
-      'checklists/**',
+      'docs/**',
     ],
   },
   js.configs.recommended,
@@ -39,7 +37,6 @@ export default tseslint.config(
     files: [
       'tools/scope-guard.ts',
       'tools/oracle-guard.ts',
-      'tools/context-bundle',
       'tools/export-schemas.ts',
       'tools/extract-pack-ddl.ts',
       'tools/hello-run.ts',
@@ -55,7 +52,7 @@ export default tseslint.config(
   },
   {
     // Node scripts that are not part of any tsconfig project.
-    files: ['tools/**/*.{js,mjs}', 'eslint.config.js'],
+    files: ['tools/**/*.{js,mjs}', 'eslint.config.js', 'stryker.config.mjs'],
     languageOptions: {
       ecmaVersion: 2023,
       sourceType: 'module',
@@ -63,12 +60,8 @@ export default tseslint.config(
         process: 'readonly',
         console: 'readonly',
         Buffer: 'readonly',
-        // The standard globals Node provides. `URL` is here because
-        // `tools/compiled-resolver.mjs` builds its package URLs with it,
-        // and `no-undef` is **on** for these files — a script that
-        // referenced `URL` without declaring it would fail the lint, and
-        // the fix is to declare the global rather than to switch the
-        // rule off.
+        // The standard globals Node provides. `no-undef` is on for these
+        // files, so a global a script uses must be declared here.
         URL: 'readonly',
         URLSearchParams: 'readonly',
         TextEncoder: 'readonly',
@@ -114,6 +107,7 @@ export default tseslint.config(
       // `providers/`. The barrel is the *public* path; the rule exists
       // to stop a consumer reaching the *private* one.
       'packages/gateway/src/index.ts',
+      'packages/gateway/src/testing.ts',
     ],
     rules: {
       'no-restricted-imports': [

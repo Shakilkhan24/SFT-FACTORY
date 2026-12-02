@@ -16,14 +16,16 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  InMemoryCursorStore,
-  InMemoryEventSource,
   InMemoryProjectionStore,
   PROJECTOR_CURSOR,
   Projector,
-  ReplayingEventSource,
   rowsDigest,
-} from '@factory/projections';
+} from '@factory/store';
+import {
+  InMemoryCursorStore,
+  InMemoryEventSource,
+  ReplayingEventSource,
+} from '@factory/store/testing';
 
 /**
  * A log with a task's life in it.

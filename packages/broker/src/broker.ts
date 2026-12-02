@@ -56,7 +56,7 @@ import type {
   PolicyResource,
   ToolCapability,
 } from '@factory/contracts';
-import { matchesGlob } from '@factory/policy';
+import { matchesGlob } from '@factory/domain';
 
 import { argsDigest, idempotencyKeyFor } from './idempotency.js';
 import type {

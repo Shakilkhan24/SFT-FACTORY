@@ -56,14 +56,12 @@
  * package's `src` entry would not resolve at runtime under Node's native
  * type-stripping (it does not rewrite `./dep.js` to `./dep.ts`).
  *
- * And the workspace packages declare `"exports": { ".": "./src/index.ts" }`,
- * so a bare `@factory/db` resolves to the **source** — which then fails on
- * its own `.js` specifiers. `tools/compiled-resolver.mjs` is the hook that
- * maps `@factory/<name>` to `packages/<name>/dist/index.js`, and the
- * worker is launched through it:
+ * Bare `@factory/*` specifiers resolve through each package's `default`
+ * export condition to `packages/<name>/dist/index.js`, so the worker runs
+ * the **built** packages:
  *
  * ```
- * node --import ./tools/compiled-resolver.mjs tools/fault-worker.ts …
+ * node tools/fault-worker.ts …
  * ```
  *
  * So the worker runs the **built** packages — the artifacts that ship —
@@ -71,7 +69,7 @@
  * the CI chain runs it before the suites).
  */
 
-import { createDatabase, type FactoryDatabase, type Kysely, sql } from '@factory/db';
+import { createDatabase, type FactoryDatabase, type Kysely, sql } from '@factory/store';
 import { PostgresRunRecordStore } from '@factory/artefacts';
 
 /**

@@ -67,14 +67,14 @@ import {
   StateMachine,
   evaluateGuard,
   type GuardFacts,
-} from '@factory/state';
+} from '@factory/domain';
 
 import { MemoryStateMachineStore } from '../helpers/state.ts';
 import {
   buildHarness,
   cliHeaders,
   mutatingHeaders,
-} from '../../apps/api/src/harness.ts';
+} from '../../apps/api/src/testing/harness.ts';
 
 /**
  * The canary — a fake provider key.

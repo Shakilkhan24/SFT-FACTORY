@@ -9,67 +9,16 @@
   ],
   "references": [
     {
-      "path": "../contracts"
-    },
-    {
-      "path": "../core"
-    },
-    {
-      "path": "../policy"
-    },
-    {
-      "path": "../state"
-    },
-    {
-      "path": "../context"
-    },
-    {
-      "path": "../broker"
-    },
-    {
-      "path": "../credentials"
-    },
-    {
-      "path": "../gateway"
-    },
-    {
       "path": "../artefacts"
     },
     {
-      "path": "../isolation"
+      "path": "../contracts"
     },
     {
-      "path": "../harness"
+      "path": "../domain"
     },
     {
-      "path": "../oracle"
-    },
-    {
-      "path": "../verify"
-    },
-    {
-      "path": "../review"
-    },
-    {
-      "path": "../approvals"
-    },
-    {
-      "path": "../merge"
-    },
-    {
-      "path": "../scm-github"
-    },
-    {
-      "path": "../db"
-    },
-    {
-      "path": "../eventlog"
-    },
-    {
-      "path": "../definition"
-    },
-    {
-      "path": "../calibration"
+      "path": "../store"
     }
   ]
 }

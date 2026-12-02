@@ -40,7 +40,7 @@
  * widened by a caller who writes a bigger number.
  */
 
-import type { RouteHandler } from '../app.js';
+import type { RouteHandler } from '../route-types.js';
 import type { ApiDeps } from '../ports.js';
 import type { handled } from '../ports.js';
 import { emitFor } from './shared.js';

@@ -166,8 +166,8 @@ describe('T-1.05 · the policy package is pure, and the rule bites', () => {
     await withScratch(
       [
         {
-          dir: 'packages/policy',
-          name: '@factory/policy',
+          dir: 'packages/domain',
+          name: '@factory/domain',
           source: [
             "import { readFileSync } from 'node:fs';",
             '',
@@ -189,8 +189,8 @@ describe('T-1.05 · the policy package is pure, and the rule bites', () => {
     await withScratch(
       [
         {
-          dir: 'packages/policy',
-          name: '@factory/policy',
+          dir: 'packages/domain',
+          name: '@factory/domain',
           source: ['export const read = (p: string): string => p;', ''].join('\n'),
         },
       ],
@@ -207,8 +207,8 @@ describe('T-1.05 · the policy package is pure, and the rule bites', () => {
     await withScratch(
       [
         {
-          dir: 'packages/policy',
-          name: '@factory/policy',
+          dir: 'packages/domain',
+          name: '@factory/domain',
           source: [
             "import { Pool } from 'pg';",
             '',
@@ -230,18 +230,18 @@ describe('T-1.05 · the policy package is pure, and the rule bites', () => {
     await withScratch(
       [
         {
-          dir: 'packages/policy',
-          name: '@factory/policy',
+          dir: 'packages/domain',
+          name: '@factory/domain',
           source: [
-            "import { repo } from '@factory/db';",
+            "import { repo } from '@factory/store';",
             '',
             'export const r = repo;',
             '',
           ].join('\n'),
         },
         {
-          dir: 'packages/db',
-          name: '@factory/db',
+          dir: 'packages/store',
+          name: '@factory/store',
           source: ['export const repo = (): string => "repo";', ''].join('\n'),
         },
       ],
@@ -261,8 +261,8 @@ describe('T-1.05 · the policy package is pure, and the rule bites', () => {
     await withScratch(
       [
         {
-          dir: 'packages/policy',
-          name: '@factory/policy',
+          dir: 'packages/domain',
+          name: '@factory/domain',
           source: [
             "import { request } from 'node:https';",
             '',

@@ -24,7 +24,7 @@ import {
   status,
   type FactoryDatabase,
   type Kysely,
-} from '../../packages/db/src/index.ts';
+} from '../../packages/store/src/db/index.ts';
 // The CLI's `run` is imported **statically**, not with a dynamic
 // `import()` inside each test. The dynamic form put the module-graph
 // load *inside* the test's 5 s timeout budget, and under load — 13

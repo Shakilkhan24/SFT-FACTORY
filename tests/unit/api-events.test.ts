@@ -40,7 +40,7 @@ import {
   buildHarness,
   cliHeaders,
   mutatingHeaders,
-} from '../../apps/api/src/harness.js';
+} from '../../apps/api/src/testing/harness.js';
 import { ROUTES } from '../../apps/api/src/routes.js';
 
 /**

@@ -21,7 +21,7 @@
 
 import { join, resolve } from 'node:path';
 
-import { createDatabase, destroyDatabase, migrate, type FactoryDatabase, type Kysely } from '../../packages/db/src/index.ts';
+import { createDatabase, destroyDatabase, migrate, type FactoryDatabase, type Kysely } from '../../packages/store/src/db/index.ts';
 import { createPostgres, type Postgres } from './postgres.ts';
 
 const repoRoot = resolve(import.meta.dirname, '..', '..');

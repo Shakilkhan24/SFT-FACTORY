@@ -29,7 +29,7 @@ import {
   REDACTION_PLACEHOLDER,
   RedactionRegistry,
   SECRET_WORDS,
-} from '../../packages/credentials/src/index.ts';
+} from '../../packages/broker/src/credentials/index.ts';
 
 describe('T-1.09 — the redaction set', () => {
   describe('the exact-match layer', () => {

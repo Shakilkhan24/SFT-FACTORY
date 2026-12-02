@@ -44,7 +44,7 @@
  * not stored is a lie the factory would later audit and find.
  */
 
-import { canonicalJsonOfUnknown, sha256 } from '@factory/core';
+import { canonicalJsonOfUnknown, sha256 } from '@factory/contracts';
 
 import { assertComplete, incompletenessMessage } from './completeness.js';
 import { buildRecord } from './record.js';

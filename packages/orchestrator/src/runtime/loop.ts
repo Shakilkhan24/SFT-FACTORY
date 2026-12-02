@@ -26,7 +26,7 @@
  * The loop is the part that owns **ordering** and **the between-steps
  * cancellation check**. The stage itself is the runner's; the context
  * assembly and the policy evaluation are ports, because their packages
- * (`packages/context`, `packages/policy`) are not all built yet.
+ * (`packages/context`, `packages/domain/src/policy`) are not all built yet.
  *
  * The loop does four things the runner cannot:
  *

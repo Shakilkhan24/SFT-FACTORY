@@ -34,7 +34,7 @@ import {
   MAX_CREDENTIAL_TTL_SECONDS,
   narrowPermissionsToGrant,
   toCredentialScope,
-} from '../../packages/credentials/src/index.ts';
+} from '../../packages/broker/src/credentials/index.ts';
 
 describe('T-1.09 — the credential scope', () => {
   describe('the intersection', () => {

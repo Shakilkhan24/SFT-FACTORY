@@ -26,6 +26,8 @@
  * The CLI never imports another app (pack 02 §3) — it wires packages together.
  */
 
+import { runIntentCommand } from './intent.js';
+import { runTokenCommand } from './token.js';
 import { runDbCommand } from './db.js';
 import { defaultMigrationsDir } from './db.js';
 import { runDefinitionCommand } from './definition.js';
@@ -76,7 +78,8 @@ commands:
   definition apply --sha <sha> [--approval <id>]
                          apply a definition SHA (needs a bound approval)
 
-  doctor                 check the local environment and name every failure
+  doctor                 check the database, roles, projector and (with
+                         FACTORY_API_URL set) the API; name every failure
                          (exit 1 if any check failed)
 
   login --token fac_…    store a CLI token and prove it works
@@ -86,6 +89,13 @@ commands:
   tasks show <taskId>    show one task
   kill-switch on|off --reason <why>
                          engage or release the factory's kill switch
+  intent create --repo <owner/name> (--issue <ref> | --title <t> --body <b>)
+                         hand the factory a piece of work (via the API)
+
+  token create --login <github-login> [--scopes a,b] [--ttl-days N]
+                         mint a CLI token (owner role; shown once)
+  token revoke <token-id>
+                         revoke a CLI token (owner role)
 
 environment:
   FACTORY_OWNER_DATABASE_URL   connection string for the factory_owner role
@@ -99,10 +109,8 @@ environment:
   XDG_CONFIG_HOME               where the CLI keeps its credentials
 `;
 
-export interface CliResult {
-  readonly lines: readonly string[];
-  readonly exitCode: number;
-}
+export type { CliResult } from './result.js';
+import type { CliResult } from './result.js';
 
 /**
  * The connection string the CLI uses for owner-role work.
@@ -180,8 +188,8 @@ const buildChainVerifier = async (
   if (connectionString === undefined) {
     return undefined;
   }
-  const { PostgresEventLog } = await import('@factory/eventlog');
-  const { createDatabase, destroyDatabase } = await import('@factory/db');
+  const { PostgresEventLog } = await import('@factory/store');
+  const { createDatabase, destroyDatabase } = await import('@factory/store');
   const db = createDatabase({
     connectionString,
     role: 'factory_projector',
@@ -397,6 +405,9 @@ export const run = async (
         connectionString,
         migrationsDir: defaultMigrationsDir(environment),
         mode: ownerRoleMode(environment),
+        ...(environment['FACTORY_API_URL'] === undefined
+          ? {}
+          : { apiUrl: environment['FACTORY_API_URL'] }),
         ...(resolvedSchemasDir === undefined
           ? {}
           : { schemasDir: resolvedSchemasDir }),
@@ -445,6 +456,32 @@ export const run = async (
       lines: [`unknown subcommand \`factory tasks ${subcommand}\``, 'usage: factory tasks ls | show <taskId>'],
       exitCode: 2,
     };
+  }
+
+  if (command === 'intent') {
+    const [subcommand, ...subArgs] = rest;
+    const parsed = parseArgs(subArgs);
+    return runIntentCommand(subcommand, parsed.flags, accessPointOptions(environment));
+  }
+
+  if (command === 'token') {
+    const [subcommand, ...subArgs] = rest;
+    const connectionString = ownerConnectionString(environment);
+    if (connectionString === undefined) {
+      return {
+        lines: [
+          'FACTORY_OWNER_DATABASE_URL is not set.',
+          'Tokens are minted as the owner role, directly in the database: the API can read them but never write them.',
+        ],
+        exitCode: 2,
+      };
+    }
+    const parsed = parseArgs(subArgs);
+    return runTokenCommand(subcommand, parsed.flags, parsed.positional, {
+      connectionString,
+      mode: ownerRoleMode(environment),
+      actor: environment['USER'] ?? 'owner',
+    });
   }
 
   if (command === 'kill-switch') {

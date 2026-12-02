@@ -57,8 +57,8 @@ import {
   browserHeaders,
   buildHarness,
   cliHeaders,
-} from '../../apps/api/src/harness.js';
-import type { Harness } from '../../apps/api/src/harness.js';
+} from '../../apps/api/src/testing/harness.js';
+import type { Harness } from '../../apps/api/src/testing/harness.js';
 
 /**
  * A raw log event.

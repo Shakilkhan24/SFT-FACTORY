@@ -90,7 +90,7 @@ import {
   buildHarness,
   cliHeaders,
   mutatingHeaders,
-} from '../../apps/api/src/harness.ts';
+} from '../../apps/api/src/testing/harness.ts';
 import {
   postgresAvailable,
   createEventLogHarness,

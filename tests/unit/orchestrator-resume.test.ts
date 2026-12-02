@@ -13,13 +13,15 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  FakeStateSink,
-  InMemoryLeaseStore,
-  InMemoryRunStore,
   RESUME_FAILED_TRIGGER,
   ResumePath,
   isKnownEscalationTrigger,
 } from '@factory/orchestrator';
+import {
+  FakeStateSink,
+  InMemoryLeaseStore,
+  InMemoryRunStore,
+} from '@factory/orchestrator/testing';
 
 /**
  * A resume path wired to the fakes.
