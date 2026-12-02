@@ -17,10 +17,11 @@ SCOPES.all = [...SCOPES.domain, ...SCOPES.eventlog, ...SCOPES.broker];
 const EXCLUDE = ['!packages/**/index.ts', '!packages/**/testing.ts', '!packages/**/fakes/**'];
 const scope = process.env.STRYKER_SCOPE ?? 'all';
 
-// The score below which a scope fails. `null` reports without failing: the
-// broker has 2,348 mutants and has not had a full measured run yet, so its
-// bar is set from the first CI measurement rather than guessed.
-const BREAK = { domain: 80, eventlog: 80, broker: null, all: null };
+// The score below which a scope fails. The broker's bar is a ratchet at its
+// first measured score (60.15% in CI, 2026-12-02): its CLI and HTTP adapters
+// are almost untested (~2%) and are rebuilt against the real systems in RV-4,
+// which must bring it to 80%. `all` mixes scopes, so it only reports.
+const BREAK = { domain: 80, eventlog: 80, broker: 60, all: null };
 const fail = (name) => {
   throw new Error(`unknown STRYKER_SCOPE "${name}"; use one of ${Object.keys(SCOPES).join(', ')}`);
 };
