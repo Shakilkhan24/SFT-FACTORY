@@ -6,14 +6,16 @@ implementation, every consequential action is policy-checked and recorded
 in an append-only hash-chained event log, and **a human merges every change**
 (autonomy L2).
 
-The original design pack lives in `docs/blueprint/` (read-only reference;
-start with `docs/blueprint/01_MISSION_SCOPE_AND_DECISIONS.md`).
+- **How it is built:** [`ARCHITECTURE.md`](ARCHITECTURE.md)
+- **Open questions and decisions:** [`docs/decisions.md`](docs/decisions.md), ADRs in [`docs/adr/`](docs/adr/)
+- **Rules for AI agents working here:** [`AGENTS.md`](AGENTS.md)
+- **The original design pack** (read-only reference): `docs/blueprint/`, starting with `01_MISSION_SCOPE_AND_DECISIONS.md`
 
 ## Status
 
 | Area | State |
 |---|---|
-| Spine: contracts, schema, event log, state machines, policy, definition store, scheduler, broker, credentials, gateway, artefacts, T1 isolation, stage runner, API, projections, CLI | Built and tested, including against real PostgreSQL 16 in CI |
+| Spine: contracts, domain (state machines + policy), store (Postgres, event log, projections), definition, broker, gateway, artefacts, T1 sandbox, orchestrator, API, CLI | Built and tested, including against real PostgreSQL 16 in CI; policy, state machines and event log mutation-tested at ≥ 80% |
 | Runnable processes (`api` / `worker` entrypoints) | Not yet; the API is still wired to in-memory ports |
 | Real GitHub, model-provider and Docker-sandbox paths | Not yet exercised end to end |
 | Workflow B (issue → PR) stages: context, oracle, harness, verify, review, merge | Not yet built |
@@ -49,3 +51,4 @@ works).
 | `pnpm test:acceptance` / `test:invariants` / `test:redteam` | oracle suites |
 | `pnpm test:fault` / `test:concurrency` | crash-resume and lease concurrency |
 | `pnpm ddl:oracle` | the pack's own DDL oracle against the real server |
+| `STRYKER_SCOPE=domain pnpm mutation` | mutation testing (`domain`, `eventlog`, `broker`) |

@@ -43,3 +43,5 @@ npm-debug.log*
 pnpm-debug.log*
 reports/
 .stryker-tmp/
+stryker-setup-*.js
+reports/mutation/
