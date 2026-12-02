@@ -261,6 +261,23 @@ const repoMatches = (grantRepo: string, resourceRef: string): boolean => {
 };
 
 /**
+ * Whether a deny entry covers a scope or capability id.
+ *
+ * Deny entries accept everything an allow entry does, plus a trailing `*`
+ * as a prefix wildcard (`prod.*` denies `prod.deploy`). Specs write deny
+ * lists that way, and before this a `prod.*` entry matched only the literal
+ * string `prod.*`, so it silently denied nothing. Allow entries deliberately
+ * do NOT take wildcards: an unrecognised allow pattern grants nothing, which
+ * is the fail-closed direction.
+ */
+const denyCovers = (entry: string, value: string): boolean => {
+  if (entry.endsWith('*')) {
+    return value.startsWith(entry.slice(0, -1));
+  }
+  return scopeCovers(entry, value);
+};
+
+/**
  * The grant check for one grant.
  *
  * The grant's `deny` list is checked **first** and a match is terminal
@@ -287,8 +304,8 @@ export const checkGrant = (
 
   // Deny first, at every level. A match is terminal. A deny entry may name
   // a scope or a capability id, so both are checked.
-  const deniedByScope = grant.deny.some((entry) => scopeAllowed([entry], requiredScope));
-  const deniedByCapability = grant.deny.some((entry) => entry === capabilityId);
+  const deniedByScope = grant.deny.some((entry) => denyCovers(entry, requiredScope));
+  const deniedByCapability = grant.deny.some((entry) => denyCovers(entry, capabilityId));
   if (deniedByScope || deniedByCapability) {
     return {
       granted: false,
