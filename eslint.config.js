@@ -52,7 +52,7 @@ export default tseslint.config(
   },
   {
     // Node scripts that are not part of any tsconfig project.
-    files: ['tools/**/*.{js,mjs}', 'eslint.config.js'],
+    files: ['tools/**/*.{js,mjs}', 'eslint.config.js', 'stryker.config.mjs'],
     languageOptions: {
       ecmaVersion: 2023,
       sourceType: 'module',

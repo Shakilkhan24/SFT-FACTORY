@@ -28,7 +28,8 @@
     "test:concurrency": "vitest run tests/concurrency --passWithNoTests",
     "test:e2e": "vitest run tests/e2e --passWithNoTests",
     "test:e2e:browser": "playwright test",
-    "coverage-check": "node tools/coverage-check.mjs"
+    "coverage-check": "node tools/coverage-check.mjs",
+    "mutation": "stryker run"
   },
   "devDependencies": {
     "@eslint/js": "9.15.0",
@@ -42,6 +43,9 @@
     "@factory/sandbox": "workspace:*",
     "@factory/store": "workspace:*",
     "@playwright/test": "1.63.0",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/typescript-checker": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
     "@types/js-yaml": "4.0.9",
     "@types/node": "22.9.0",
     "dependency-cruiser": "18.7.2",

@@ -42,3 +42,4 @@ Thumbs.db
 npm-debug.log*
 pnpm-debug.log*
 reports/
+.stryker-tmp/
